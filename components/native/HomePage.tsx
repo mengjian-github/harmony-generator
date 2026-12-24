@@ -21,11 +21,7 @@ export default function HomePage({
       <a className="ss-skip" href="#tool">
         {chrome.skipToTool}
       </a>
-      <SiteHeader
-        brand={config.brandName}
-        brandLogo={config.brandLogo}
-        nav={config.nav}
-      />
+      <SiteHeader config={config} />
       <main id="main">
         <section id="tool" className="hg-stage" aria-labelledby="hg-title">
           <div className="hg-shell">
@@ -48,11 +44,7 @@ export default function HomePage({
           </section>
         </div>
       </main>
-      <SiteFooter
-        brand={config.brandName}
-        footerGroups={config.footerGroups}
-        footerNote={config.footerNote}
-      />
+      <SiteFooter config={config} />
       <SiteEvents />
     </div>
   );

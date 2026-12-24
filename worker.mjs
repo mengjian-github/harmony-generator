@@ -21,6 +21,14 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
+// Platform kit, mounted first: Google sign-in (auth) and the verified payment
+// relay, before the site's own /api dispatch and any static fallback
+// (owner-accounts.md). fulfillStripeEvent in backend/api.mjs is the one
+// idempotent grant path both the webhook and the relay share.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
 // adds that host to the header's connect-src or script-src; the measurement
@@ -203,8 +211,16 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const url = new URL(request.url);
+    // Platform kit mounts, before the site's own /api dispatch and any static
+    // fallback (owner-accounts.md): Google sign-in first, then the verified
+    // payment relay, which shares backend/api.mjs's fulfillStripeEvent grant.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     if (url.pathname.startsWith("/api/")) {
-      const apiResponse = await handleApi(request, env, url);
+      const apiResponse = (await handleApi(request, env, url)) ??
+        new Response(JSON.stringify({ error: "not_found" }), { status: 404, headers: { "Content-Type": "application/json; charset=utf-8" } });
       const apiHeaders = new Headers(apiResponse.headers);
       apiHeaders.set("X-Content-Type-Options", "nosniff");
       apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");

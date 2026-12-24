@@ -19,7 +19,7 @@ export default function RefundPage({
   const t = uiStringsFor("en");
   return (
     <>
-      <SiteHeader brand={config.brandName} brandLogo={config.brandLogo} nav={config.nav} />
+      <SiteHeader config={config} />
       <main id="main" className="hg-page">
         <section className="hg-prose-band">
           <div className="hg-prose-col">
@@ -68,11 +68,7 @@ export default function RefundPage({
           </div>
         </section>
       </main>
-      <SiteFooter
-        brand={config.brandName}
-        footerGroups={config.footerGroups}
-        footerNote={config.footerNote}
-      />
+      <SiteFooter config={config} />
     </>
   );
 }

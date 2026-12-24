@@ -21,7 +21,7 @@ export default function ContactPage({
       <a className="ss-skip" href="#main">
         {strings.skipToTool}
       </a>
-      <SiteHeader brand={config.brandName} brandLogo={config.brandLogo} nav={config.nav} />
+      <SiteHeader config={config} />
       <main id="main" className="hg-body hg-shell">
         <div className="hg-contact-grid">
           <div className="hg-contact-copy">
@@ -37,11 +37,7 @@ export default function ContactPage({
           </aside>
         </div>
       </main>
-      <SiteFooter
-        brand={config.brandName}
-        footerGroups={config.footerGroups}
-        footerNote={config.footerNote}
-      />
+      <SiteFooter config={config} />
       <SiteEvents />
     </div>
   );

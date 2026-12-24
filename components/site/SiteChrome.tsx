@@ -9,24 +9,25 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig } from "@/lib/site-config";
 
 type NavLink = { label: string; href: string };
-type FooterGroup = { title: string; links: NavLink[] };
 
 export function SiteHeader({
-  brand,
-  brandLogo,
-  nav,
+  config,
+  currentPath,
 }: {
-  brand: string;
-  brandLogo?: string | null;
-  nav: NavLink[];
+  config: SiteConfig;
+  currentPath?: string;
 }) {
-  const t = uiStringsFor("en");
+  const brand = config.brandName;
+  const brandLogo = config.brandLogo ?? null;
+  const nav: NavLink[] = config.nav;
+  const t = uiStringsFor(config.language);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const current = (href: string) => {
-    const p = pathname || "/";
+    const p = currentPath ?? pathname ?? "/";
     return href === "/" ? p === "/" : p.startsWith(href);
   };
   return (
@@ -39,7 +40,7 @@ export function SiteHeader({
         >
           {brandLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={brandLogo} alt="" width={30} height={30} />
+            <img src={brandLogo} alt="" width={30} height={30} className="brand-logo" />
           ) : (
             <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
               <rect x="3" y="12" width="4" height="9" rx="1.5" fill="var(--amber)" />
@@ -96,15 +97,10 @@ export function SiteHeader({
   );
 }
 
-export function SiteFooter({
-  brand,
-  footerGroups,
-  footerNote,
-}: {
-  brand: string;
-  footerGroups?: FooterGroup[];
-  footerNote?: string | null;
-}) {
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const brand = config.brandName;
+  const footerGroups = config.footerGroups ?? [];
+  const footerNote = config.footerNote ?? null;
   const year = new Date().getFullYear();
   return (
     <footer className="hg-foot">

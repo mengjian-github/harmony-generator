@@ -184,6 +184,12 @@ async function handlePayWebhook(request, env) {
   if (!(await verifyStripeSignature(request, raw, secret))) return json({ error: "invalid_signature" }, 400);
   let event;
   try { event = JSON.parse(raw); } catch { return json({ error: "invalid_payload" }, 400); }
+  return fulfillStripeEvent(event, env);
+}
+
+// Shared with the platform relay (worker.mjs): both deliveries run the same
+// idempotent dedupe and grant, so neither path can double-grant or miss one.
+export async function fulfillStripeEvent(event, env) {
   const kind = event?.type ?? "unknown";
   if (event?.id) {
     const seen = await env.DB.prepare("SELECT event_id FROM webhook_events WHERE event_id=?")
@@ -309,10 +315,54 @@ async function handleAuthLogout(request, env) {
   });
 }
 
+// Server-only events (owner-accounts.md): only the payment handler writes
+// these, straight into shipsite_events with an "evs_" id. A browser POST
+// carrying one of these names is refused with 400 and stores nothing.
+const SERVER_ONLY_EVENTS = new Set([
+  "purchase", "refund", "paid_task", "checkout_started",
+  "checkout_completed", "checkout_expired", "payment_failed",
+]);
+
+async function handleSiteEvents(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "invalid_body" }, 400); }
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return json({ error: "invalid_name" }, 400);
+  if (SERVER_ONLY_EVENTS.has(name)) return json({ error: "server_only_event" }, 400);
+  const path = typeof body?.path === "string" ? body.path.slice(0, 512) : "/";
+  let props = body?.props;
+  if (props === null || typeof props !== "object" || Array.isArray(props)) props = {};
+  // Probe and QA-visit events are marked even if the page missed the flag;
+  // Shipsite never counts them.
+  if (request.headers.get("x-shipsite-probe") === "1" || request.headers.has("x-shipsite-qa-visit")) {
+    props = { ...props, probe: 1 };
+  }
+  // Aggregate mode sends no sid: never retain one the page did not send.
+  const sid = typeof body?.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : null;
+  // Modest per-visitor rate limit (the contact form's pattern).
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  const since = Date.now() - 300000;
+  const recent = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip=? AND created_at_ms>?"
+  ).bind(ip, since).first();
+  if ((recent?.n ?? 0) >= 120) return json({ error: "rate_limited" }, 429);
+  const id = "evt_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  await env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?,?,?,?,?,?)"
+  ).bind(id, name, path, JSON.stringify(props), new Date().toISOString(), sid).run();
+  return json({ ok: true });
+}
+
 export async function handleApi(request, env, url) {
   const path = url.pathname;
   if (path === "/api/auth/config" || path === "/api/auth/google/start" || path === "/api/auth/google/callback") {
-    return handleShipsiteAuth(request, env);
+    // The kit answers only with bridge bindings present; without them it
+    // returns null and the legacy state serves: sign-in not ready.
+    const kitResponse = await handleShipsiteAuth(request, env);
+    if (kitResponse) return kitResponse;
+    if (path === "/api/auth/config") return json({ sign_in_ready: false, unified_broker: false });
+    return json({ error: "auth_not_configured" }, 503);
   }
   if (path === "/api/auth/me") return handleAuthMe(request, env);
   if (path === "/api/auth/logout") return handleAuthLogout(request, env);
@@ -322,5 +372,6 @@ export async function handleApi(request, env, url) {
   if (path === "/api/pay/plan") return handlePayPlan(request, env);
   if (path === "/api/pay/portal") return handlePayPortal(request, env);
   if (path === "/api/_site/contact") return handleContact(request, env);
+  if (path === "/api/_site/events") return handleSiteEvents(request, env);
   return json({ error: "not_found" }, 404);
 }
