@@ -1,0 +1,16 @@
+{
+  "name": "Harmony Generator",
+  "short_name": "Harmony Generator",
+  "description": "Shipsite generated site for Harmony Generator",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4f1e9",
+  "theme_color": "#f4f1e9",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

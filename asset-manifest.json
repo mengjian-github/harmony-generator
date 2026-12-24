@@ -1,0 +1,12 @@
+{
+  "available": [
+    "/images/entities/c-major-third-c4.svg",
+    "/images/entities/c-major-third-e4.svg",
+    "/images/entities/c-major-third-g4.svg",
+    "/images/entities/c-major-third-a4.svg",
+    "/images/entities/parts-row.svg",
+    "/images/entities/length-row.svg",
+    "/images/entities/export-row.svg"
+  ],
+  "missing": []
+}

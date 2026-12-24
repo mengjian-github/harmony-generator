@@ -1,0 +1,34 @@
+{
+  "title": "Cookie Policy | Harmony Generator",
+  "description": "Which cookies Harmony Generator sets, what they are for, and how to refuse them without losing the tool.",
+  "h1": "Cookie policy",
+  "heroText": "This page lists the cookies Harmony Generator sets, what each one is for, and how to turn them off in your browser.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "necessary-cookies",
+      "title": "Necessary cookies",
+      "body": "These keep the site working: they remember your consent choice and hold your session while you move between pages. Without them the tool cannot run or remember what you agreed to."
+    },
+    {
+      "id": "measurement-cookies",
+      "title": "Measurement cookies",
+      "body": "These tell us which pages and guides people actually read, so we can improve the ones that are not helping. They do not identify you personally, and they are not used to build a profile of what you sing or look for."
+    },
+    {
+      "id": "how-to-refuse",
+      "title": "How to refuse them",
+      "body": "Every cookie in your browser can be blocked or deleted from its settings. Refusing the measurement cookies does not stop the tool, the guides or the download from working; it only means we see less about which pages are useful."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

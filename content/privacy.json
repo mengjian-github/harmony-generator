@@ -1,0 +1,39 @@
+{
+  "title": "Privacy Policy | Harmony Generator",
+  "description": "What Harmony Generator collects, what stays in your browser, and how to ask about your data.",
+  "h1": "Privacy policy",
+  "heroText": "Harmony Generator is built so that your recording never has to leave your device. This page says what the site does collect, why, and how to ask about it.",
+  "ctas": [
+    {
+      "label": "Read the terms",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-site-reads",
+      "title": "What the site reads",
+      "body": "The tool processes your recording in your browser, so the audio itself is not sent to our servers. The site reads the standard technical details any web page reads, such as your browser type and the pages you visit, to keep the site working and to see which guides people find useful. The audio work itself is local processing: the pitch shifting happens on your device, so no copy of your recording exists on our side to delete."
+    },
+    {
+      "id": "what-we-keep",
+      "title": "What we keep",
+      "body": "If you buy a plan, our payment provider handles the card details and sends us a receipt, the plan you bought and the dates. If you send a message through the contact form, we keep it so we can reply. We do not build profiles of what you sing or what you search for."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can ask what we hold about you, or ask us to delete it, through the form on the contact page. Refusing cookies in your browser does not stop the tool from working; it only limits what we can measure about visits."
+    },
+    {
+      "id": "who-runs-the-site",
+      "title": "Who runs the site",
+      "body": "Harmony Generator is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any brand or product it names in its guides or comparisons."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

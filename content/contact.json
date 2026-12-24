@@ -1,0 +1,52 @@
+{
+  "title": "Contact Harmony Generator",
+  "description": "Write to Harmony Generator with a wrong result, a missing feature, a billing question or a privacy request, and what to include so we can act on it.",
+  "h1": "Contact Harmony Generator",
+  "heroText": "Every message on this page goes through the form beside it and reaches the person who runs this site. Tell us what you were doing, what happened, and what you expected instead, and we will read it and reply.",
+  "ctas": [
+    {
+      "label": "Send your message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What visitors write about",
+      "body": "Most messages fall into four kinds. Pick the one closest to yours and include the details listed for it, so the reply can be useful the first time.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say which file you used, the key and scale you chose, and the harmony step you selected. Then describe what you heard and what you expected instead, including where in the recording it happens."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the job you were trying to finish and what the tool does instead. If another tool already does it, say which one and what it gives you."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Tell us which plan on the [pricing page](/pricing/) you are looking at or paying for and what the question is about, such as a charge, a change of plan or a renewal."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed or explained, and enough about your account or your visit for us to find it. Requests about your own data are handled the same way as any other message."
+        }
+      ]
+    },
+    {
+      "id": "what-to-expect",
+      "title": "What to expect",
+      "body": "Messages are read by the person who runs this site, not by an automated queue. A reply comes to the address you write from, so double-check it before you send. Questions about a specific result are answered fastest when the input and the expected result are both in the first message."
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "We cannot recover a file you no longer have, restore a recording that was overwritten, or troubleshoot a song you did not record yourself. We also cannot settle questions about music you do not have the rights to, or promise that a harmony will sound right in a mix we have not heard. For anything about your account or a payment, use the form above rather than a public post."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage"
+  }
+}

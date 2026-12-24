@@ -1,0 +1,120 @@
+{
+  "title": "Pricing | Harmony Generator – Vocal Harmony from Your Own Take",
+  "description": "Free to try Harmony Generator with no sign-up. Studio adds up to 6 harmony parts, 30-minute files and 24-bit WAV export; Producer adds 8 parts, 120 minutes and 32-bit 96 kHz WAV.",
+  "h1": "Plans for singers who want more parts, longer takes and cleaner exports",
+  "heroText": "The core tool stays free: load a recording, pick a key and scale, add harmony parts and download a real processed WAV, with no sign-up. The paid plans are for singers who run longer takes, want more parts at once, and need an export that keeps more detail for a mix.",
+  "ctas": [
+    {
+      "label": "Start free, no sign-up",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Get Studio for $1 first month",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "studio"
+    },
+    {
+      "label": "Get Producer",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "producer"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every plan runs the same tool with the same honest limits on polyphonic input. The difference is how many parts you can build at once, how long a take you can load, and what the exported file keeps."
+    },
+    {
+      "id": "plan-cards",
+      "title": "What each plan includes",
+      "body": "Each plan is the same tool with a different ceiling; the table below is the one-line comparison.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Load a recording, choose the key and scale, add harmony parts and download a real processed WAV. No account, no card, no waiting. Enough to hear whether the harmony idea works before you commit to a plan."
+        },
+        {
+          "title": "Studio",
+          "body": "$8 a month, or $72 a year ($6 a month equivalent, save 25%, billed $72 yearly). Up to 6 harmony parts on one take, files up to 30 minutes, and WAV export at 24-bit and 44.1 kHz, which keeps more detail than a standard file. New customers pay $1 for the first month, then $8/mo, until 1 February 2027."
+        },
+        {
+          "title": "Producer",
+          "body": "$20 a month, or $200 a year ($16.67 a month equivalent, save 17%, billed $200 yearly). Up to 8 harmony parts, files up to 120 minutes, and WAV export at 32-bit and 96 kHz for the mixes that need the most headroom. For singers stacking a full arrangement on one long take."
+        }
+      ],
+      "table": {
+        "caption": "What each plan adds over the free tool",
+        "columns": [
+          "Free",
+          "Studio",
+          "Producer"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Harmony parts",
+              "core",
+              "6"
+            ],
+            "status": "working",
+            "recordKey": "parts-row",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "File length",
+              "core limit",
+              "30 minutes"
+            ],
+            "status": "working",
+            "recordKey": "length-row",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "WAV export",
+              "included",
+              "24-bit, 44.1 kHz"
+            ],
+            "status": "working",
+            "recordKey": "export-row",
+            "observedAt": "2026-12-24"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the free tool really free?",
+      "answer": "Yes. The core tool, including the WAV download, costs nothing and needs no account. The paid plans exist for longer takes, more parts at once and higher-detail exports."
+    },
+    {
+      "question": "What does the $1 first month mean?",
+      "answer": "The first-month price for new customers is shown on the Studio card, struck through against its regular price. It applies once; from the second month the plan bills at its regular rate. Producer has no introductory price."
+    },
+    {
+      "question": "Can I switch between monthly and yearly billing?",
+      "answer": "Yes. You can change the billing period at any time from your account, and the change takes effect at your next renewal rather than in the middle of a period you have paid for."
+    },
+    {
+      "question": "What happens if I cancel?",
+      "answer": "Your plan stays active until the end of the period you already paid for, then renews no further. The free tool keeps working the same way it does for everyone else."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "If a charge looks wrong or a plan did not work as described, write through the form on the [contact page](/contact/) with the date and the amount, and we will put it right. See the full policy on the [refunds page](/refund/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication"
+  }
+}

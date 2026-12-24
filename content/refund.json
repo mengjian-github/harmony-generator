@@ -1,0 +1,39 @@
+{
+  "title": "Refund & Cancellation Policy | Harmony Generator",
+  "description": "How to cancel a Harmony Generator plan, when a refund applies, and how long it takes to arrive.",
+  "h1": "Refunds and cancellation",
+  "heroText": "Plans on Harmony Generator are billed for a fixed period. This page says how to stop one, when a refund applies, and how long one takes to arrive.",
+  "ctas": [
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "You can cancel a plan at any time from your account. The plan stays active until the end of the period you have already paid for, and nothing is charged after that. Cancelling does not remove anything you have already downloaded."
+    },
+    {
+      "id": "when-a-refund-applies",
+      "title": "When a refund applies",
+      "body": "We refund a charge that was taken in error, a charge for a plan that did not work as described, or a first charge on a new account that was never used. Write through the form on the contact page with the date and the amount, and we will check it against our records."
+    },
+    {
+      "id": "how-long-it-takes",
+      "title": "How long it takes",
+      "body": "Once a refund is agreed, it goes back to the original payment method. Card refunds usually appear within a few working days, depending on your bank. If a charge looks wrong before you ask, tell us as soon as you notice it."
+    },
+    {
+      "id": "not-covered",
+      "title": "What is not covered",
+      "body": "A refund does not cover time already used on a plan that worked as described, or changes of mind after a full billing period. The free tool has no charge to refund, because it costs nothing."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

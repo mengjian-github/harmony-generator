@@ -1,0 +1,39 @@
+{
+  "title": "Terms of Service | Harmony Generator",
+  "description": "The terms that apply when you use Harmony Generator, including your recordings, our limits and independent status.",
+  "h1": "Terms of service",
+  "heroText": "These terms cover using Harmony Generator, what we owe each other, and what the site does not promise.",
+  "ctas": [
+    {
+      "label": "See the refunds policy",
+      "href": "/refund/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "You may use the tool for your own recordings and projects. You are responsible for having the rights to any audio you load, including the take itself and anything already mixed into it. We may change or retire a feature, and we will say so on the page where it lives."
+    },
+    {
+      "id": "what-the-tool-does-not-do",
+      "title": "What the tool does not do",
+      "body": "It builds harmony intervals by shifting the pitch of the notes you already sang, so it does not compose a new melody, write lyrics, or generate a singing voice of its own, and it works best on a single vocal line rather than a full mix. Results depend on the recording you give it."
+    },
+    {
+      "id": "plans-and-payments",
+      "title": "Plans and payments",
+      "body": "Paid plans are billed through our payment provider at the price shown on the pricing page. A plan runs for the period you paid for and renews only if you keep it. Cancellation and refunds are described on the refunds page."
+    },
+    {
+      "id": "independent-site",
+      "title": "An independent site",
+      "body": "Harmony Generator is an independent site run by its owner. It is not affiliated with, sponsored by or endorsed by any brand, product or company named on this site, and no such name implies any relationship."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
