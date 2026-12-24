@@ -1,16 +1,13 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
+/* Harmony Generator — approved design: warm-paper score desk.
+   Palette, type and control sheet from the approved design document:
+   warm paper #F4F1E9 ground, white workbench, deep-blue #12233A stage band
+   and primary buttons, deep bronze #8F5B08 text accents, lamp amber #D98A0B
+   only for drawn lines (the two-contour signature). Epilogue for display,
+   Inter for text. */
+
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -39,7 +36,163 @@
   --color-ok-line: var(--ok-line);
   --color-warn-line: var(--warn-line);
   --color-bad-line: var(--bad-line);
-
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
+}
+
+:root {
+  --background: #f4f1e9;
+  --surface: #ffffff;
+  --surface-alt: #faf7ef;
+  --surface-hover: #f0ebdc;
+  --text: #1a1d22;
+  --text-muted: #56513f;
+  --line: #6b6455;
+  --hairline: #ddd6c2;
+  --accent: #12233a;
+  --accent-hover: #1c3454;
+  --accent-active: #0b1830;
+  --on-accent: #ffffff;
+  --accent-soft: #ede8da;
+  --accent-line: #12233a;
+  --bronze: #8f5b08;
+  --bronze-hover: #6e4606;
+  --amber: #d98a0b;
+  --bad: #9c2b10;
+  --stage: #12233a;
+  --stage-text: #f4f1e9;
+  --stage-muted: #a9b4c4;
+  --radius: 12px;
+  --radius-control: 9px;
+  --font-display: var(--font-epilogue), "Segoe UI", system-ui, sans-serif;
+  --font-text: var(--font-inter), "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  font-family: var(--font-text);
+  color: var(--text);
+  background: var(--background);
+  font-size: 16px;
+}
+
+body { line-height: 1.6; }
+
+h1, h2, h3, .hg-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.hg-prose p, .hg-prose li { text-wrap: pretty; }
+.hg-prose p { margin-bottom: 0.9em; }
+.hg-prose ul, .hg-prose ol { margin: 0 0 1em 1.25em; }
+.hg-prose li { margin-bottom: 0.4em; }
+.hg-prose a { color: var(--bronze); text-decoration: underline; text-underline-offset: 2px; }
+.hg-prose a:hover { color: var(--bronze-hover); }
+
+/* ---- Buttons: one solid deep-blue primary, one outlined secondary, one quiet link. */
+.hg-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 22px; border-radius: var(--radius-control);
+  font-family: var(--font-text); font-size: 16px; font-weight: 600;
+  border: 2px solid transparent; cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+}
+.hg-btn-primary { background: var(--accent); color: var(--on-accent); min-height: 52px; }
+.hg-btn-primary:hover { background: var(--accent-hover); }
+.hg-btn-primary:active { background: var(--accent-active); transform: scale(0.98); }
+.hg-btn-primary[aria-disabled="true"] {
+  background: #5c6b80; color: var(--on-accent); cursor: not-allowed; transform: none;
+}
+.hg-btn-secondary { background: var(--surface); color: var(--accent); border-color: var(--accent); min-height: 48px; }
+.hg-btn-secondary:hover { background: var(--accent-soft); border-color: #0b1830; }
+.hg-btn-secondary:active { background: #e2dac4; }
+.hg-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.hg-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.hg-quiet {
+  display: inline-flex; align-items: center; min-height: 44px;
+  background: none; border: none; padding: 0 4px;
+  color: var(--bronze); font-size: 16px; text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer;
+}
+.hg-quiet:hover { color: var(--bronze-hover); }
+.hg-quiet:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
+
+/* ---- Fields: one family. */
+.hg-input, .hg-select, .hg-textarea {
+  width: 100%; min-height: 48px; padding: 10px 12px; font-size: 16px;
+  font-family: var(--font-text);
+  background: var(--surface); color: var(--text);
+  border: 2px solid #6b6455; border-radius: var(--radius-control);
+}
+.hg-textarea { min-height: 120px; resize: vertical; }
+.hg-input:hover, .hg-select:hover, .hg-textarea:hover { border-color: #3f3a2e; }
+.hg-input:focus, .hg-select:focus, .hg-textarea:focus { outline: 3px solid var(--amber); outline-offset: 1px; }
+.hg-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2312233a' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+  padding-right: 34px;
+}
+.hg-label { display: block; font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.hg-hint { font-size: 14px; color: var(--text-muted); }
+.hg-error-text { font-size: 14px; color: var(--bad); }
+
+/* ---- Upload area. */
+.hg-drop {
+  color: var(--text);
+  background: var(--surface-alt); border: 2px dashed #6b6455;
+  border-radius: var(--radius-control); min-height: 150px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 20px; text-align: center; cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.hg-drop:hover { border-color: var(--accent); }
+.hg-drop[data-over="true"], .hg-drop.is-dragover { border-style: solid; border-color: var(--accent); background: var(--surface-hover); }
+.hg-drop:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* ---- Slider. */
+.hg-slider { width: 100%; height: 24px; accent-color: var(--accent); }
+
+/* ---- Panels and the workbench. */
+.hg-panel { background: var(--surface); border-radius: var(--radius); }
+.hg-workbench {
+  background: var(--surface); border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+}
+.hg-stage { background: var(--stage); color: var(--stage-text); }
+
+/* ---- Status strip. */
+.hg-status { font-size: 15px; color: var(--bronze); }
+.hg-status[data-tone="error"] { color: var(--bad); }
+
+/* ---- Sections and prose measure. */
+.hg-section { padding: 56px 0; }
+.hg-measure { max-width: 72ch; }
+
+/* ---- Tables. */
+.hg-table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--surface); }
+.hg-table th, .hg-table td { border: 1px solid var(--hairline); padding: 10px 12px; text-align: left; }
+.hg-table th { background: var(--accent-soft); font-family: var(--font-display); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Drop head: step number and label keep the workbench ink. */
+.hg-drop-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: var(--text); }
+.hg-drop-head label, .hg-drop label { color: var(--text); font-size: 15px; font-weight: 600; }
+/* The real file input stays reachable but never lays out: the visible
+   Choose-file button opens it, so it must not widen the page (overflow at
+   320px, 2026-12-24). */
+.hg-file-input {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0);
+}
+.hg-step {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 999px; flex: none;
+  background: var(--accent); color: var(--stage-text);
+  font-size: 14px; font-weight: 700;
 }

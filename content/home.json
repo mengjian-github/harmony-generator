@@ -43,7 +43,7 @@
         },
         {
           "title": "Correct the tonic before the mode",
-          "body": "Change the named key when the pitch centre of the recording does not belong to it, and change the major or minor setting when the centre is right but the bright or dark colour is wrong. Replay the phrase after any edit, then carry the result through [finding the key of a vocal](/guides/find-the-key-of-a-vocal/)."
+          "body": "Change the named key when the pitch centre of the recording does not belong to it, and change the major or minor setting when the centre is right but the bright or dark colour is wrong. Replay the phrase after each edit, and only stack further parts once the summary matches what you hear."
         }
       ]
     },
@@ -62,7 +62,7 @@
         },
         {
           "title": "Documented method",
-          "body": "The [methodology page](/methodology/) sets out the signal chain, the scale-shift behaviour, and the render checks so someone who wants to inspect how a result is produced can do so."
+          "body": "The method is the chain described in How it works above: decode the file, track the melody, shift it by the chosen scale and interval, mix, and render. No hidden step sits between what you hear in preview and the file you download, so any result can be traced back to the settings that produced it."
         }
       ]
     },
@@ -85,7 +85,7 @@
         },
         {
           "title": "Apply it to your take",
-          "body": "When you return to your own phrase, start with one third and a short section of eight bars rather than harmonizing an entire song at once. Listen for syllables where two pitches fight for attention, then adjust the shift or leave that phrase out of the stack. The [guide to harmonizing a recorded vocal](/guides/harmonize-a-recorded-vocal/) covers carrying a working interval choice through a full chorus."
+          "body": "When you return to your own phrase, start with one third and a short section of eight bars rather than harmonizing an entire song at once. Listen for syllables where two pitches fight for attention, then adjust the shift or leave that phrase out of the stack. Once an interval works on the short section, it carries through a full chorus unchanged."
         }
       ],
       "table": {

@@ -41,6 +41,12 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-5b51996c-6b9-harmony-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_5b51996c-6b9"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "harmony-generator-preview"
+database_id = "78251c7d-cc3a-4c07-9ebe-3511e2b6aa21"
 
 [env.production]
 name = "harmonygenerator-com"
@@ -61,3 +67,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-5b51996c-6b9-harmony-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_5b51996c-6b9"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "harmony-generator"
+database_id = "2694653b-bcf9-45d3-930f-3ce05159dfba"

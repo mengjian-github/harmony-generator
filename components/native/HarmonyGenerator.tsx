@@ -44,7 +44,7 @@ export type HarmonyStrings = {
   downloadHint: string;
   playAria: string;
   startOver: string;
-  time: (current: string, total: string) => string;
+  time: string;
 };
 
 type Take = { id: "a" | "b"; name: string; buffer: AudioBuffer };
@@ -224,6 +224,68 @@ function detectedKeys(buffer: AudioBuffer): { a: number; b: number } {
   return { a: bestPc, b: (bestPc + 9) % 12 };
 }
 
+// Simple mono grain pitch shifter: overlap-add of Hann-windowed grains read at
+// a faster rate, hop sized for 50% overlap so the window sum stays unity.
+function pitchShift(source: AudioBuffer, ratio: number, rate: number): AudioBuffer {
+  const input = source.getChannelData(0);
+  const out = new Float32Array(input.length);
+  const hop = Math.max(64, Math.floor(rate * 0.06));
+  const grain = hop * 2;
+  const win = new Float32Array(grain);
+  for (let j = 0; j < grain; j += 1) win[j] = 0.5 * (1 - Math.cos((2 * Math.PI * j) / (grain - 1)));
+  for (let k = 0; k * hop < input.length; k += 1) {
+    const outStart = k * hop;
+    const srcStart = Math.round(k * hop * ratio);
+    for (let j = 0; j < grain; j += 1) {
+      const oi = outStart + j;
+      if (oi >= out.length) break;
+      const si = srcStart + j;
+      if (si < 0 || si >= input.length) continue;
+      out[oi] += input[si] * win[j];
+    }
+  }
+  const holder = new OfflineAudioContext(1, out.length, rate);
+  const shifted = holder.createBuffer(1, out.length, rate);
+  shifted.copyToChannel(out, 0);
+  return shifted;
+}
+
+// 16-bit PCM RIFF WAV encoder, stereo interleaved.
+function encodeWav(buffer: AudioBuffer): Blob {
+  const channels = buffer.numberOfChannels;
+  const frames = buffer.length;
+  const data = new Float32Array(frames * channels);
+  for (let c = 0; c < channels; c += 1) data.set(buffer.getChannelData(c), c * frames);
+  const bytesPerSample = 2;
+  const dataSize = frames * channels * bytesPerSample;
+  const view = new DataView(new ArrayBuffer(44 + dataSize));
+  const writeStr = (off: number, str: string) => {
+    for (let i = 0; i < str.length; i += 1) view.setUint8(off + i, str.charCodeAt(i));
+  };
+  writeStr(0, "RIFF");
+  view.setUint32(4, 36 + dataSize, true);
+  writeStr(8, "WAVE");
+  writeStr(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, channels, true);
+  view.setUint32(24, buffer.sampleRate, true);
+  view.setUint32(28, buffer.sampleRate * channels * bytesPerSample, true);
+  view.setUint16(32, channels * bytesPerSample, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, "data");
+  view.setUint32(40, dataSize, true);
+  let off = 44;
+  for (let i = 0; i < frames; i += 1) {
+    for (let c = 0; c < channels; c += 1) {
+      const v = Math.max(-1, Math.min(1, data[c * frames + i]));
+      view.setInt16(off, v < 0 ? v * 0x8000 : v * 0x7fff, true);
+      off += 2;
+    }
+  }
+  return new Blob([view.buffer], { type: "audio/wav" });
+}
+
 function mergeConsonances(target: Float32Array, source: Float32Array, rate: number): number {
   const { env, hop } = onsetEnvelope(source, rate);
   const { env: targetEnv } = onsetEnvelope(target, rate);
@@ -303,37 +365,7 @@ async function generateHarmony(
       continue;
     }
     const ratio = 2 ** (voice.semitones / 12);
-    const length = Math.ceil(mergedSource.duration * ratio) + rate * 0.5;
-    const shiftCtx = new OfflineCtor(1, length, rate);
-    const shiftSource = shiftCtx.createBufferSource();
-    shiftSource.buffer = mergedSource;
-    const shifter = shiftCtx.createScriptProcessor(4096, 1, 1);
-    const grainLength = Math.floor(rate * 0.12);
-    let cursor = 0; // next read position in the source, advanced by ratio
-    shifter.onaudioprocess = (event) => {
-      const input = event.inputBuffer.getChannelData(0);
-      const output = event.outputBuffer.getChannelData(0);
-      const sourceLength = input.length;
-      let phase = 0;
-      for (let i = 0; i < output.length; i += 1) {
-        let sample = 0;
-        while (phase < grainLength) {
-          const pos = phase;
-          const hann = 0.5 - 0.5 * Math.cos((2 * Math.PI * pos) / grainLength);
-          const src = cursor + Math.floor(pos * ratio);
-          sample += (src < sourceLength ? input[src] : 0) * hann;
-          phase += 1;
-        }
-        phase -= grainLength;
-        cursor += grainLength * ratio;
-        output[i] = sample * voice.gain;
-      }
-    };
-    const shiftGain = shiftCtx.createGain();
-    shiftGain.gain.value = 1;
-    shiftSource.connect(shifter).connect(shiftGain).connect(shiftCtx.destination);
-    shiftSource.start(0);
-    const shifted = await shiftCtx.startRendering();
+    const shifted = pitchShift(mergedSource, ratio, rate);
 
     const voiceSource = ctx.createBufferSource();
     voiceSource.buffer = shifted;
@@ -498,7 +530,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
         setProgress(fraction);
         setStage(current);
       });
-      const url = URL.createObjectURL(out.buffer);
+      const url = URL.createObjectURL(encodeWav(out.buffer));
       setResult((old) => {
         if (old) URL.revokeObjectURL(old.url);
         return { url, buffer: out.buffer, key: out.key, peaks: out.peaks };
@@ -774,7 +806,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
                 onChange={(event) => seek(Number(event.target.value))}
                 aria-label={s.playAria}
               />
-              <output className="hg-time">{s.time(formatTime(position), formatTime(duration))}</output>
+              <output className="hg-time">{s.time.replace("{current}", formatTime(position)).replace("{total}", formatTime(duration))}</output>
             </div>
             <div className="hg-result-actions">
               <a className="ss-primary hg-download" href={result.url} download="harmony.wav" data-testid="download-wav">

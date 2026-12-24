@@ -1,34 +1,25 @@
 {
-  "title": "Cookie Policy | Harmony Generator",
-  "description": "Which cookies Harmony Generator sets, what they are for, and how to refuse them without losing the tool.",
-  "h1": "Cookie policy",
-  "heroText": "This page lists the cookies Harmony Generator sets, what each one is for, and how to turn them off in your browser.",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": false
-    }
-  ],
+  "title": "Cookie Policy — Harmony Generator",
+  "description": "Cookie Policy for Harmony Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Harmony Generator. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "necessary-cookies",
-      "title": "Necessary cookies",
-      "body": "These keep the site working: they remember your consent choice and hold your session while you move between pages. Without them the tool cannot run or remember what you agreed to."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "measurement-cookies",
-      "title": "Measurement cookies",
-      "body": "These tell us which pages and guides people actually read, so we can improve the ones that are not helping. They do not identify you personally, and they are not used to build a profile of what you sing or look for."
-    },
-    {
-      "id": "how-to-refuse",
-      "title": "How to refuse them",
-      "body": "Every cookie in your browser can be blocked or deleted from its settings. Refusing the measurement cookies does not stop the tool, the guides or the download from working; it only means we see less about which pages are useful."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-24"
   }
 }
