@@ -199,12 +199,27 @@
       "copyContractRef": "copy:7fd59dc24bf86a050db9d67567309896b6cf8a47db66001b6aa5cd7362b44484",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/guides/find-the-key-of-a-vocal/",
+      "contentKey": "guides-find-the-key-of-a-vocal",
+      "role": "guide",
+      "title": "How to Find the Key of a Vocal: Ear Method & Tool Check",
+      "description": "Learn an ear method to find a vocal's key, then verify the tonic and major/minor scale with the tool's detected key, confidence readout and manual fix.",
+      "index": true,
+      "navLabel": "Find a vocal's key",
+      "lastModified": "2026-12-25",
+      "canonical": "/guides/find-the-key-of-a-vocal/"
     }
   ],
   "nav": [
     {
       "label": "Harmonize",
       "href": "/"
+    },
+    {
+      "label": "Find a vocal's key",
+      "href": "/guides/find-the-key-of-a-vocal/"
     },
     {
       "label": "Pricing",
@@ -1054,6 +1069,15 @@
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Find a vocal's key",
+          "href": "/guides/find-the-key-of-a-vocal/"
+        }
+      ]
+    },
     {
       "title": "Tool",
       "links": [

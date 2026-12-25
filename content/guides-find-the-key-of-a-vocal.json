@@ -1,0 +1,222 @@
+{
+  "title": "How to Find the Key of a Vocal: Ear Method & Tool Check",
+  "description": "Learn an ear method to find a vocal's key, then verify the tonic and major/minor scale with the tool's detected key, confidence readout and manual fix.",
+  "h1": "How to Find the Key of a Vocal",
+  "heroText": "The key of a vocal is its tonic—the note the melody is organized around—plus its major or minor mode. That choice matters because it decides which diatonic harmony intervals will fit the melody when you add a part that moves with the scale. The reliable approach is to make an ear-based decision first, then treat automatic detection as a second opinion. This guide walks through both, including what to do when a take contains blues bends, passing tones, or enough ambiguity that the detector and your ear disagree. You can then apply the verified result directly in [Harmony Generator](/).",
+  "ctas": [
+    {
+      "label": "Check your vocal in Harmony Generator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Continue to the harmonizing guide",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "ear-method",
+      "title": "Find the tonic and mode by ear",
+      "body": "Start with a clean solo passage rather than the busiest part of the song. A chorus with a sustained final note is often easier than a rapid verse, and a quiet ending is often more revealing than a loud high note. Your goal is not to name every pitch in the performance. You are looking for one note of rest and the character of the scale built from it.",
+      "items": [
+        {
+          "title": "1. Loop a short, representative phrase",
+          "body": "Choose a phrase that contains the melodic destination as well as the notes leading to it. A phrase that only rises to a climax can sound unresolved even when you play the right tonic underneath it. Looping a complete phrase lets you hear tension release, which is more useful than matching an isolated pitch in the middle of a run. If the take covers a wide range, begin with a mid-range section where your reference notes are comfortable to sing or play."
+        },
+        {
+          "title": "2. Test candidate tonic notes on a reference instrument",
+          "body": "Use a keyboard or guitar and play one steady note at a time beneath the loop. Try a candidate, listen for a full repetition, then move to another rather than strumming or playing chords. A correct tonic tends to sound settled when held against the phrase, especially under its final note. A wrong candidate can still coincide with a melody note briefly, so do not decide from a single moment of consonance. Continue testing until one note feels like home, then check whether it also makes sense as the final destination of longer sections."
+        },
+        {
+          "title": "3. Hum or play the scale against the melody",
+          "body": "Once a tonic feels plausible, hum the major scale from that tonic, or play its notes on your reference instrument, while the vocal loop runs. Then repeat with the minor scale. You are listening for scale tones that keep meeting the melody naturally, not demanding that every sung sound match. Pay particular attention to the third scale degree and to notes that repeatedly clash at strong, sustained moments. Singing the scale yourself is useful because it prevents a chord voicing on the instrument from doing the listening for you."
+        },
+        {
+          "title": "4. Separate out-of-scale notes from evidence against the key",
+          "body": "Write down where a note falls outside the candidate scale and what it does next. A blues bend toward a flat third, a chromatic passing tone between two scale notes, and a brief lower neighbor can all color a phrase without establishing a new key. They are weak evidence when they are short and move directly into scale tones. By contrast, a note that is repeatedly landed on, sustained, and supported by the melodic resolution may indicate a different mode or tonic. Mark the ornament as an event in the performance instead of rebuilding the whole key around it."
+        }
+      ]
+    },
+    {
+      "id": "tonic-mode-checks",
+      "title": "Confirm the tonic, major or minor mode, and ambiguous takes",
+      "body": "Finding a plausible pitch collection is not quite the same as finding the key. The same seven notes can support different tonal centers, so make three focused checks before you commit.",
+      "items": [
+        {
+          "title": "Check where the melody rests or ends",
+          "body": "Listen for the note the phrase settles on, the note held over a cadence, and the note at the very end of a complete section. These are stronger clues than the first sung note, which may be an upbeat or an approach from outside the scale. If a melody ends on E but repeatedly returns to A at its points of rest, A remains the better tonic candidate. Treat an ending as evidence, not proof: some phrases stop mid-thought, and a fade or an abrupt edit can leave the melody on a non-tonic pitch."
+        },
+        {
+          "title": "Hear the third above the tonic",
+          "body": "With your candidate tonic established, play or sing the note a major third above it and compare that sound with the third present in the melody. Then try the minor third. A major third above the tonic supports a major mode; the minor third supports a minor mode. Judge the quality across several clear occurrences, not a scooped attack that passes through both. If the singer bends between them, ask which pitch the melody treats as stable after the bend."
+        },
+        {
+          "title": "Judge a take that sits between two keys",
+          "body": "A pitch-drifting vocal can spend much of its time between two candidate tonics, while a modal melody can share most of its notes with a relative major or minor key. For pitch drift, listen to the stable notes rather than averaging every syllable, and compare the singer's settled destination with your reference. For modal ambiguity, return to final-note behavior and the quality of the third. If two candidates still seem plausible, keep both alive for the tool check and verify them by listening to the resulting harmony, rather than choosing the one whose name feels more familiar."
+        }
+      ]
+    },
+    {
+      "id": "tool-check",
+      "title": "Use the tool check as a starting point, not a verdict",
+      "body": "Open [Harmony Generator](/) and load your isolated vocal take. The automatic result is a useful comparison with your ear test, especially when you are unfamiliar with the singer's pitch tendencies or do not have an instrument within reach. It should not replace the listening decisions above.",
+      "items": [
+        {
+          "title": "Read the whole key summary",
+          "body": "Beside the work area, read the key summary as a set of related clues: the tonic, the major or minor mode, the detected range, and the confidence figure. Check whether the proposed tonic matches the note you heard at rest and whether its mode agrees with the third you tested. The range readout helps you understand the material detection worked with, but it is not a prescription for where you must sing or where every harmony note will land."
+        },
+        {
+          "title": "Correct tonic and mode manually when the evidence supports it",
+          "body": "When detection lands between keys, use the manual controls to select the tonic and mode supported by your reference notes, final-note test, and third check. Do not nudge the key merely because one ornament clashes with the summary. Make the correction, then listen to a representative phrase with a harmony enabled. If the manual setting produces stable support at cadences and fewer sour sustained notes than the detected setting, you have a practical reason to keep it."
+        },
+        {
+          "title": "An editable worked example: G major with a blues third",
+          "body": "Imagine an isolated melody with the input pitches G, A, B, A, G and a final sustained G. Your ear finds G at rest, and the B above G sounds like the stable third, so your manual setting is G major. With an upward diatonic third, the in-scale line produces the checked output B, C, D, C, B: each output note is the scale tone a third above its corresponding input note. Now edit the third input note from B to Bb, a brief blues inflection that resolves back to A. The key evidence does not change merely because that syllable is outside G major. Leave the verified key in place, listen to how the shifted part handles that moment, and judge the color in context. If the Bb is actually sustained and repeatedly resolves to a minor-mode phrase ending, revise your mode hypothesis rather than forcing the example to stay major."
+        },
+        {
+          "title": "Limitations and troubleshooting for the example",
+          "body": "The worked example is a clean melodic line, so its correspondence is easy to inspect. A real take can include scooped onsets, vibrato, breath noise, overlapping doubles, and background instruments, none of which behaves like a written note. If the result sounds wrong only on a bend, inspect that syllable before changing the global key. If the whole phrase sounds wrong, revisit tonic and mode. If corrections never seem to settle, return to the input preparation checks below and make sure detection is following your lead voice rather than something accompanying it."
+        }
+      ]
+    },
+    {
+      "id": "clean-monophonic-input",
+      "title": "Why clean monophonic input gives a more reliable result",
+      "body": "Key detection depends on pitch tracking, and a pitch tracker works best when it can follow one voice through time. A single, continuous lead line gives it a coherent sequence of pitches to group into a scale. Two singers at different pitches, stacked doubles, or sung chords present simultaneous fundamentals, so the pitches competing for attention need not belong to the tonic the melody ultimately implies. For that reason, a double-tracked or otherwise chordal input loads with an honest warning rather than a promise that the result will be equivalent to a solo take.",
+      "items": [
+        {
+          "title": "Isolate the lead before judging the key",
+          "body": "Choose a pass without a harmony stacked underneath, and mute doubled tracks if you are exporting from a session. If the only recording you have contains accompaniment bleed, trim or export a section to the solo voice as far as you can before running the check. Guitar or keyboard notes bleeding into a vocal microphone can introduce scale tones—and out-of-scale chord tones—that were never sung by the lead. A key read from that mixture may describe the accompaniment's pitch content better than the vocal's tonal center."
+        },
+        {
+          "title": "Do not confuse cleaning input with editing the music",
+          "body": "Preparation is about removing competing sound sources, not flattening every expressive pitch into a scale. Keep the singer's bends, vibrato, timing, and inflection intact. You only want the tracker to hear one melody. Once you have a plausible result, verify it again on an unedited phrase so you know the key describes the performance you actually plan to harmonize."
+        }
+      ]
+    },
+    {
+      "id": "out-of-key-and-range",
+      "title": "Judge out-of-key notes and the range readout in musical context",
+      "body": "After choosing a scale, listen back with the scale in mind rather than expecting every sung pitch to conform to it. Bends are gestures toward or between pitches. Passing tones connect more important notes and often deserve less weight than their momentary pitch suggests. A slightly flat syllable may still belong to the intended scale degree in performance, particularly when the singer returns to accurate intonation on the sustained portion.",
+      "items": [
+        {
+          "title": "Separate expressive deviations from structural disagreement",
+          "body": "Ask three things of an out-of-key sound: how long it lasts, whether it lands on a strong point of rest, and where it resolves. A short slide into a tonic is different from a line that repeatedly cadences on a pitch foreign to your chosen scale. The first can be color inside the key; the second may be evidence for another tonic, another mode, or a section that changes key. Judging this way also stops you from manually chasing every transient pitch shown during detection."
+        },
+        {
+          "title": "Let the chosen scale and interval govern the shifted part",
+          "body": "The shifted harmony follows the scale and interval you set; it is not an independent decision about whether each syllable was sung well. That is why an unusual note in the source can lead to a harmony choice that needs your judgment. Audition bends, passing tones, and flat syllables in the full blend, and use solo or mute controls when you need to hear what a layer is doing. A moment sounding exposed does not automatically mean the original note or the interval setting is an error."
+        },
+        {
+          "title": "Use the detected range as a check on the material, not as a tuning target",
+          "body": "Compare the detected range with your knowledge of the take. If it seems to include pitches from bleed or stray noises outside the sung line, that is another reason to clean the input and re-evaluate. Within a clean take, range helps you understand how much ground the melody covers, while scale choice governs how the harmony moves. Keep those jobs separate: range describes material, and key plus interval directs harmony."
+        }
+      ]
+    },
+    {
+      "id": "next-step-build-harmony",
+      "title": "Set the verified key and build the harmony",
+      "body": "Once your ear and listening tests agree on a practical setting, set that tonic and major/minor scale in [Harmony Generator](/). Pick a shift direction and interval, then listen to how the shifted part behaves at phrase endings, on sustained notes, and through any out-of-key ornaments you marked. A good setting is one that serves the melody across the passage, not one that wins a debate about an isolated pitch.",
+      "items": [
+        {
+          "title": "Build and balance diatonic layers",
+          "body": "Try a second layer only after the first makes musical sense, and balance the parts so they support rather than crowd the lead. Use the mix controls to compare the harmony with the unshifted voice and to hear whether a particular interval works throughout the phrase. When you are ready for the full workflow, continue with [the harmony workflow in Harmony Generator](/)."
+        },
+        {
+          "title": "Keep verification local",
+          "body": "Processing runs locally in your browser, with nothing uploaded. That means you can revisit key, mode, direction, interval, and mix decisions with your own recording without sending the take to a remote service. If you want to understand how detection, confidence, shifting, and verification fit together, see [how detection, confidence and manual correction work in the tool](/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How can I find the key of a vocal without an instrument?",
+      "answer": "Use your own voice as the reference. Loop a complete phrase, sing its final or resting note steadily, and search nearby pitches with your voice until one sounds like a place of rest. Then sing a major scale and a minor scale starting from that candidate and listen for which third agrees with the melody. This is harder when your ear and voice do not yet match reliably, so cross-check with several phrases and use the tool's detected key as a comparison rather than accepting it automatically."
+    },
+    {
+      "question": "What does a low confidence figure mean?",
+      "answer": "Read it as a reason to inspect the evidence, not as a measurement of how good the singing is. Detection may be uncertain because pitches are drifting, two tonics are plausible, out-of-key notes are prominent, or competing sounds are reaching the tracker. Compare the detected tonic and mode with your final-note and third tests. A confident result can still be wrong for your musical purpose, and a low-confidence result can suggest a useful candidate worth testing manually."
+    },
+    {
+      "question": "What should I do when my ear and the tool disagree?",
+      "answer": "Do not split the difference or repeatedly reroll the same material. Return to a clean loop, establish the resting note on a reference instrument, and compare major and minor thirds above it. Set the resulting tonic and mode manually, then audition a diatonic harmony through the phrase. Also test the tool's alternative setting under the same conditions. Keep whichever setting supports cadences and sustained melody notes more convincingly, and check whether bleed or stacked voices explains the disagreement before deciding."
+    },
+    {
+      "question": "Can background bleed change the detected key?",
+      "answer": "Yes. If a guitar, keyboard, or backing track is audible in the vocal recording, its pitches can compete with the lead voice during pitch tracking. The resulting tonic or mode may reflect the accompaniment's sustained notes, or confidence may fall because the pitch sequence is less coherent. Use a solo take where possible, or trim to the cleanest isolated-voice passage, and only judge the key after removing competing sources as far as you can. Do not remove the singer's own expressive out-of-scale notes in the same cleanup."
+    },
+    {
+      "question": "Should I change the key because one note in the harmony sounds wrong?",
+      "answer": "Usually inspect that moment before changing the global setting. Locate whether the source note is a bend, a passing tone, a briefly flat syllable, or a sustained note that genuinely belongs to another mode. If the rest of the phrase supports your verified key, judge that one moment's color in the blend and consider a different musical choice for the layer. Change tonic or mode when the evidence comes from stable, repeated, resolving notes across the melody, not merely from one exposed syllable."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Find the Key of a Vocal",
+        "description": "Learn an ear method to find a vocal's key, then verify the tonic and major/minor scale with the tool's detected key, confidence readout and manual fix.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "mainEntityOfPage": "https://harmonygenerator.com/guides/find-the-key-of-a-vocal/",
+        "author": {
+          "@type": "Organization",
+          "name": "Harmony Generator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Harmony Generator",
+          "url": "https://harmonygenerator.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I find the key of a vocal without an instrument?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use your own voice as the reference. Loop a complete phrase, sing its final or resting note steadily, and search nearby pitches with your voice until one sounds like a place of rest. Then sing a major scale and a minor scale starting from that candidate and listen for which third agrees with the melody. This is harder when your ear and voice do not yet match reliably, so cross-check with several phrases and use the tool's detected key as a comparison rather than accepting it automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a low confidence figure mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Read it as a reason to inspect the evidence, not as a measurement of how good the singing is. Detection may be uncertain because pitches are drifting, two tonics are plausible, out-of-key notes are prominent, or competing sounds are reaching the tracker. Compare the detected tonic and mode with your final-note and third tests. A confident result can still be wrong for your musical purpose, and a low-confidence result can suggest a useful candidate worth testing manually."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I do when my ear and the tool disagree?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Do not split the difference or repeatedly reroll the same material. Return to a clean loop, establish the resting note on a reference instrument, and compare major and minor thirds above it. Set the resulting tonic and mode manually, then audition a diatonic harmony through the phrase. Also test the tool's alternative setting under the same conditions. Keep whichever setting supports cadences and sustained melody notes more convincingly, and check whether bleed or stacked voices explains the disagreement before deciding."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can background bleed change the detected key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. If a guitar, keyboard, or backing track is audible in the vocal recording, its pitches can compete with the lead voice during pitch tracking. The resulting tonic or mode may reflect the accompaniment's sustained notes, or confidence may fall because the pitch sequence is less coherent. Use a solo take where possible, or trim to the cleanest isolated-voice passage, and only judge the key after removing competing sources as far as you can. Do not remove the singer's own expressive out-of-scale notes in the same cleanup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I change the key because one note in the harmony sounds wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually inspect that moment before changing the global setting. Locate whether the source note is a bend, a passing tone, a briefly flat syllable, or a sustained note that genuinely belongs to another mode. If the rest of the phrase supports your verified key, judge that one moment's color in the blend and consider a different musical choice for the layer. Change tonic or mode when the evidence comes from stable, repeated, resolving notes across the melody, not merely from one exposed syllable."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
