@@ -1099,6 +1099,8 @@
     }
   ],
   "footerNote": "Harmony Generator is an independent site run by its owner and is not affiliated with any brand or product it names. Your audio is processed in your browser and never uploaded.",
+  "contactEmail": "hello@harmonygenerator.com",
+  "attribution": false,
   "analyticsTags": {
     "clarity": "zy33fs00in",
     "gtm": "GTM-KQPK6QT5",
