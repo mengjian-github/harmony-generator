@@ -100,7 +100,7 @@ export default function PricingPage({
 
         <section id="hear-it-before-you-pay" className="hg-prose-band">
           <div className="hg-prose-col">
-            <h2>Hear it before you pay</h2>
+            <h2 className="hg-doc-h2">Hear it before you pay</h2>
             <p className="hg-doc-p">
               Every paid plan runs on the same harmony engine you can try for
               free right now. The plans add more parts at once, longer takes and
