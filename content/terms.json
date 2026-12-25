@@ -24,7 +24,7 @@
     {
       "id": "plans-and-payments",
       "title": "Plans and payments",
-      "body": "Paid plans are billed through our payment provider at the price shown on the pricing page. A plan runs for the period you paid for and renews only if you keep it. Cancellation and refunds are described on the refunds page."
+      "body": "Paid plans are billed through our payment provider at the price shown on the pricing page. A plan runs for the period you paid for and renews only if you keep it. You can manage or cancel your subscription at any time from the \"Manage or cancel subscription\" link on the pricing page, which opens the billing portal at /api/pay/portal; cancellation takes effect at the end of the current paid period, and the plan stays active until then. Refunds are described on the refunds page."
     },
     {
       "id": "independent-site",

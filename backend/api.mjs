@@ -458,7 +458,15 @@ export async function handleApi(request, env, url) {
   if (path === "/api/pay/return") return handlePayReturn(request, env);
   if (path === "/api/pay/webhook") return handlePayWebhook(request, env);
   if (path === "/api/pay/plan") return handlePayPlan(request, env);
-  if (path === "/api/pay/portal") return pageIfNavigation(request, await handlePayPortal(request, env));
+  if (path === "/api/pay/portal") {
+    const response = await handlePayPortal(request, env);
+    // A browser navigation from a signed-out visitor goes to sign-in and comes
+    // back to the portal, not to a raw error page.
+    if (response.status === 401 && navigationToPage(request)) {
+      return Response.redirect(`${url.origin}/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`, 303);
+    }
+    return pageIfNavigation(request, response);
+  }
   if (path === "/api/_site/contact") return handleContact(request, env);
   if (path === "/api/_site/events") return handleSiteEvents(request, env);
   return json({ error: "not_found" }, 404);

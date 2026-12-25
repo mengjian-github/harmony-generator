@@ -102,11 +102,11 @@
     },
     {
       "question": "Can I switch between monthly and yearly billing?",
-      "answer": "Yes. You can change the billing period at any time from your account, and the change takes effect at your next renewal rather than in the middle of a period you have paid for."
+      "answer": "Yes. Open the [Manage or cancel subscription](/api/pay/portal) link on this page — it takes you to the billing portal, where you can switch the billing period at any time. The change takes effect at your next renewal rather than in the middle of a period you have paid for."
     },
     {
       "question": "What happens if I cancel?",
-      "answer": "Your plan stays active until the end of the period you already paid for, then renews no further. The free tool keeps working the same way it does for everyone else."
+      "answer": "Use the [Manage or cancel subscription](/api/pay/portal) link on this page to cancel in the billing portal. Your plan stays active until the end of the period you already paid for, then renews no further. The free tool keeps working the same way it does for everyone else."
     },
     {
       "question": "How do refunds work?",

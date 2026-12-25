@@ -122,6 +122,14 @@ export default function PricingPage({
               Monthly and yearly billing both start in checkout; you can switch
               the billing period later from your account.
             </p>
+            <p className="hg-smallprint">
+              Already subscribed?{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal="true" style={{ fontWeight: 600 }}>
+                Manage or cancel subscription
+              </a>{" "}
+              — opens the billing portal, where cancellation takes effect at the
+              end of the period you have already paid for.
+            </p>
           </div>
         </section>
 
