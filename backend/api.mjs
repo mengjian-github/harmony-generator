@@ -150,6 +150,29 @@ async function handlePayCheckout(request, env) {
   return Response.redirect(created.data.url, 303);
 }
 
+// A visitor who clicks a buy or account link is a browser navigation; the
+// page's own checkout handoff (lib/shipsite-funnel.js) fetches with
+// X-Shipsite-Checkout: inline-v1 and wants the JSON body. When an error
+// answer would otherwise be shown raw to the clicker, send them to the
+// pricing page, which explains the situation in plain words. Success
+// redirects (Stripe hosted checkout, billing portal) are 3xx with a
+// Location elsewhere and never reach here.
+function navigationToPage(request) {
+  if (request.headers.get("X-Shipsite-Checkout") === "inline-v1") return false;
+  const mode = request.headers.get("Sec-Fetch-Mode");
+  if (mode && mode !== "navigate") return false;
+  if (mode === "navigate") return true;
+  const accept = request.headers.get("Accept") ?? "";
+  return accept.includes("text/html");
+}
+
+function pageIfNavigation(request, response) {
+  if (response.status < 400) return response;
+  if (!navigationToPage(request)) return response;
+  const url = new URL(request.url);
+  return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 303);
+}
+
 async function handlePayReturn(request, env) {
   const url = new URL(request.url);
   const sessionId = url.searchParams.get("session_id");
@@ -429,11 +452,11 @@ export async function handleApi(request, env, url) {
   }
   if (path === "/api/auth/me") return handleAuthMe(request, env);
   if (path === "/api/auth/logout") return handleAuthLogout(request, env);
-  if (path === "/api/pay/checkout") return handlePayCheckout(request, env);
+  if (path === "/api/pay/checkout") return pageIfNavigation(request, await handlePayCheckout(request, env));
   if (path === "/api/pay/return") return handlePayReturn(request, env);
   if (path === "/api/pay/webhook") return handlePayWebhook(request, env);
   if (path === "/api/pay/plan") return handlePayPlan(request, env);
-  if (path === "/api/pay/portal") return handlePayPortal(request, env);
+  if (path === "/api/pay/portal") return pageIfNavigation(request, await handlePayPortal(request, env));
   if (path === "/api/_site/contact") return handleContact(request, env);
   if (path === "/api/_site/events") return handleSiteEvents(request, env);
   return json({ error: "not_found" }, 404);

@@ -5,6 +5,7 @@ import { ProseSection, ProseFaq, inlineWithLinks } from "./Prose";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import CheckoutLink from "./CheckoutLink";
+import CheckoutStatusNotice from "./CheckoutStatusNotice";
 
 // Every tier for sale gets its own checkout link on the pricing page, monthly
 // and annual alike (each set is in the page's HTML; the billing choice only
@@ -97,6 +98,10 @@ export default function PricingPage({
         <section id="get-a-plan" className="hg-prose-band">
           <div className="hg-prose-col">
             <h2>Get a plan</h2>
+            {/* Shown only when ?checkout=unavailable / ?canceled=1 / ?pending=1
+                lands here (the Worker's navigation redirect, Stripe's return):
+                plain words about what happened and a link back to the tool. */}
+            <CheckoutStatusNotice />
             <div className="hg-btn-row">
               {PLAN_TIERS.map((plan) => (
                 <CheckoutLink
