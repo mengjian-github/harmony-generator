@@ -7,6 +7,8 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
+import { track } from "@/lib/shipsite-events";
+
 export type HarmonyStrings = {
   dropTitle: string;
   dropHint: string;
@@ -809,7 +811,13 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
               <output className="hg-time">{s.time.replace("{current}", formatTime(position)).replace("{total}", formatTime(duration))}</output>
             </div>
             <div className="hg-result-actions">
-              <a className="ss-primary hg-download" href={result.url} download="harmony.wav" data-testid="download-wav">
+              <a
+                className="ss-primary hg-download"
+                href={result.url}
+                download="harmony.wav"
+                data-testid="download-wav"
+                onClick={() => track("export", { format: "wav" })}
+              >
                 {s.download}
               </a>
               <span className="hg-download-hint">{s.downloadHint}</span>

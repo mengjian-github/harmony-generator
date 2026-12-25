@@ -2,6 +2,8 @@
 
 import type { MouseEvent } from "react";
 
+import { track } from "@/lib/shipsite-events";
+
 type Props = {
   href: string;
   product: string;
@@ -22,6 +24,10 @@ export default function CheckoutLink({
 }: Props & Record<string, unknown>) {
   const press = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    // The funnel kit skips buys pressed inside the result area, and a visitor
+    // who reached the buy through the sample take is never counted by it:
+    // the page reports the press itself, deduplicated by the events kit.
+    track("cta_click", { plan_id: product });
     e.currentTarget.setAttribute("aria-busy", "true");
     if (!e.currentTarget.textContent?.endsWith("\u2026")) {
       e.currentTarget.textContent = `${e.currentTarget.textContent ?? ""}\u2026`;

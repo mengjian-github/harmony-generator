@@ -42,6 +42,9 @@ export default function PricingPage({
   const t = uiStringsFor("en");
   return (
     <>
+      <a className="ss-skip" href="#main">
+        {t.skipToTool}
+      </a>
       <SiteHeader config={config} />
       <main id="main" className="hg-page">
         <section className="hg-prose-band">
@@ -118,6 +121,15 @@ export default function PricingPage({
                 </CheckoutLink>
               ))}
             </div>
+            <p className="hg-smallprint">
+              Prices are the regular monthly and yearly rates. Yearly billing
+              saves 25% on Studio and 17% on Producer against twelve months at
+              the regular monthly rate — that comparison is against the regular
+              prices, not the intro offer. Over Studio&apos;s actual first
+              introductory year — $1, then eleven months at the regular monthly
+              rate, $89 in all — the annual button above still comes out $17
+              ahead.
+            </p>
             <p className="hg-smallprint">
               Monthly and yearly billing both start in checkout; you can switch
               the billing period later from your account.

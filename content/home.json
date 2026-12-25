@@ -8,27 +8,27 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "A vocal harmony generator is easier to trust when its signal path is plain to follow. Here is how one recording moves from first load to a rendered file.",
+      "body": "From one recording to a rendered harmony file, in five short moves.",
       "steps": [
         {
           "title": "Load one recording",
-          "body": "Start with the audio file of a lead line you have already recorded. Choose it from your device and let the work area decode it into a playable waveform. The input area begins empty, so you always know which performance is loaded. Give the waveform a quick look before going further: a clear phrase with its natural pauses makes later checks much easier than a file whose edges are cut off."
+          "body": "Choose the audio file of a lead line you have already recorded; the work area decodes it into a playable waveform."
         },
         {
           "title": "Review the key summary",
-          "body": "Once the recording is decoded, review the key detection and scale result shown with the work area. Treat this as a checkpoint between loading the file and choosing a musical shift: if the displayed key matches the song, continue; if it looks doubtful, use the key and scale explanation below to check the tonic, mode, and range before stacking parts on a wrong foundation."
+          "body": "Check the detected key and scale beside the work area, and correct the tonic or mode here before stacking parts."
         },
         {
           "title": "Pick a shift direction",
-          "body": "Choose whether the added line sits above or below the melody, then pick a shift size such as a third. The tool derives that layer by pitch shifting your supplied performance rather than triggering another singer or composing a new part. Direction changes where the harmony sits against your voice, so try one clear direction first and listen before adding another layer on top."
+          "body": "Choose above or below the melody and a shift such as a third; the layer is pitch-shifted from your own performance, not a second singer."
         },
         {
           "title": "Audition the stack",
-          "body": "Play the derived parts together with the lead and listen to the phrase as a whole before touching balance. Notice where the entrances line up and where stacked consonants draw too much attention. This first pass is about musical fit: a layer that sounds impressive alone can still crowd the words when the full vocal harmony plays over the section you actually want to thicken."
+          "body": "Play the derived parts with the lead and judge the musical fit before touching balance."
         },
         {
           "title": "Render and download",
-          "body": "When the preview sounds right, render the processed chain into a downloadable file. Browsers can render an audio graph into a buffer without playing it in real time, a capability described in the [MDN browser audio rendering reference](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext). Rendering through the same processing chain you just heard keeps the export tied to your settings, and the result saves straight to your device."
+          "body": "Render the processed chain into a WAV with the [browser audio rendering API](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext) and save it straight to your device."
         }
       ]
     },
@@ -39,11 +39,7 @@
       "items": [
         {
           "title": "Out of key notes",
-          "body": "Out of key notes are moments inside a take that fall outside the seven notes of the chosen scale, such as a blues bend, a passing tone, or a syllable that lands slightly flat. The tracker reads them where they were sung, and the shifted part follows the scale and interval you set, so its fit at those spots depends on the interval."
-        },
-        {
-          "title": "Correct the tonic before the mode",
-          "body": "Change the named key when the pitch centre of the recording does not belong to it, and change the major or minor setting when the centre is right but the bright or dark colour is wrong. Replay the phrase after each edit, and only stack further parts once the summary matches what you hear."
+          "body": "Blues bends, passing tones and slightly flat syllables sit outside the chosen scale; the shifted part follows the scale and interval you set, so judge those spots by ear."
         }
       ]
     },
@@ -54,38 +50,34 @@
       "items": [
         {
           "title": "One sung voice, or an honest warning",
-          "body": "The pitch tracker follows a single voice, so an isolated lead works. A double-tracked lead, a backing singer, guitar chords, or a piano part make the source polyphonic. That input loads with a warning, but pitch tracking becomes unreliable, because it may jump between the competing sounds; trimming to the solo vocal is the fix."
+          "body": "The pitch tracker follows a single voice, so an isolated lead works; a double-tracked or chordal input loads with a warning and should be trimmed to the solo vocal."
         },
         {
           "title": "Processed on your device",
-          "body": "Analysis and the pitch shift both run in the browser through local processing. Nothing is uploaded for analysis, and no outside stock part or pre-rendered clip is substituted for a render. See the [privacy policy](/privacy/) for what is kept."
-        },
-        {
-          "title": "Documented method",
-          "body": "The method is the chain described in How it works above: decode the file, track the melody, shift it by the chosen scale and interval, mix, and render. No hidden step sits between what you hear in preview and the file you download, so any result can be traced back to the settings that produced it."
+          "body": "Analysis and the pitch shift run in the browser; nothing is uploaded for analysis. See the [privacy policy](/privacy/)."
         }
       ]
     },
     {
       "id": "choosing-harmony-intervals",
       "title": "Choosing harmony intervals",
-      "body": "Diatonic harmony intervals move by steps inside a scale rather than by a fixed semitone count. That is why two thirds can differ in width even though both carry the same interval name.",
+      "body": "Diatonic thirds move by scale steps, not a fixed semitone count — the table shows how the quality alternates around a melody in C major.",
       "steps": [
         {
           "title": "Sing a short motif",
-          "body": "Try this worked example on a phrase sung around C4: sing C4, E4, G4, then A4 and G4, keeping each note clear and separate. In a major scale the seven notes follow a fixed pattern of whole and half steps, and an interval's number counts the starting note as one. The [Open Music Theory interval reference](https://viva.pressbooks.pub/openmusictheory/chapter/intervals/) explains why interval quality depends on both staff position and semitone size."
+          "body": "Sing C4, E4, G4, A4, G4 around a major scale; the [Open Music Theory interval reference](https://viva.pressbooks.pub/openmusictheory/chapter/intervals/) explains why interval quality follows both position and semitone size."
         },
         {
           "title": "Hear the thirds alternate",
-          "body": "A third above does not move every syllable by four semitones. Along the scale, major thirds span four semitones while minor thirds span three, and the pattern alternates according to the starting degree. Read down the third-above columns in the table to see the quality change even though the rule stays a third. This diatonic behaviour keeps the added line inside the key you confirmed."
+          "body": "A third above is not always four semitones: major and minor thirds alternate by degree, which keeps the added line inside the key you confirmed."
         },
         {
           "title": "Compare above and below",
-          "body": "Now listen to the same motif with a third below rather than a third above. Notes above the melody tend to add brightness and lift a chorus tag, while a lower third often adds body and supports the lead without competing for the same high register. Neither direction is universally better: choose above when the line needs height, and try below when an already bright vocal starts to sound crowded on top."
+          "body": "Thirds above add brightness and lift; thirds below add body without crowding the top. Try one direction first, then the other."
         },
         {
           "title": "Apply it to your take",
-          "body": "When you return to your own phrase, start with one third and a short section of eight bars rather than harmonizing an entire song at once. Listen for syllables where two pitches fight for attention, then adjust the shift or leave that phrase out of the stack. Once an interval works on the short section, it carries through a full chorus unchanged."
+          "body": "Start with one third over eight bars, adjust where pitches fight, and the working interval carries through a full chorus unchanged."
         }
       ],
       "table": {
@@ -105,14 +97,7 @@
               "Major third",
               "A3",
               "Minor third"
-            ],
-            "status": "working",
-            "recordKey": "c-major-third-c4",
-            "evidenceRefs": [
-              "ev_461"
-            ],
-            "observedAt": "2026-12-24",
-            "sourceUrl": "https://viva.pressbooks.pub/openmusictheory/chapter/intervals/"
+            ]
           },
           {
             "cells": [
@@ -121,14 +106,7 @@
               "Minor third",
               "C4",
               "Major third"
-            ],
-            "status": "working",
-            "recordKey": "c-major-third-e4",
-            "evidenceRefs": [
-              "ev_461"
-            ],
-            "observedAt": "2026-12-24",
-            "sourceUrl": "https://viva.pressbooks.pub/openmusictheory/chapter/intervals/"
+            ]
           },
           {
             "cells": [
@@ -137,14 +115,7 @@
               "Major third",
               "E4",
               "Minor third"
-            ],
-            "status": "working",
-            "recordKey": "c-major-third-g4",
-            "evidenceRefs": [
-              "ev_461"
-            ],
-            "observedAt": "2026-12-24",
-            "sourceUrl": "https://viva.pressbooks.pub/openmusictheory/chapter/intervals/"
+            ]
           },
           {
             "cells": [
@@ -153,17 +124,9 @@
               "Minor third",
               "F4",
               "Major third"
-            ],
-            "status": "working",
-            "recordKey": "c-major-third-a4",
-            "evidenceRefs": [
-              "ev_461"
-            ],
-            "observedAt": "2026-12-24",
-            "sourceUrl": "https://viva.pressbooks.pub/openmusictheory/chapter/intervals/"
+            ]
           }
-        ],
-        "lastCheckedAt": "2026-12-24"
+        ]
       }
     },
     {
@@ -173,38 +136,34 @@
       "items": [
         {
           "title": "Solo and mute",
-          "body": "Solo plays one part alone so stray pitch jumps, rough consonants, or room noise are easy to spot. Mute takes a part out of the stack. Both are audition settings that help locate a fault before it gets buried in a full mix."
+          "body": "Solo a part to spot pitch jumps or rough consonants; mute takes it out of the stack."
         },
         {
           "title": "Gain",
-          "body": "Gain sets how loud one part sits against the others. Bring the harmony parts down until the lead is effortless to follow on a first listen, then raise a supporting layer only until the weight you missed comes back."
+          "body": "Bring harmony parts down until the lead is effortless to follow, then raise one layer only until the missing weight returns."
         },
         {
           "title": "Pan",
-          "body": "Pan places a part between left and right. Keep the lead in the centre and set derived parts slightly to either side, so width comes from separation rather than volume. Listen on a phone speaker too: a mix that relies on wide stereo collapses when both channels share a driver."
+          "body": "Keep the lead centred and set derived parts slightly to either side; check the mix on a phone speaker too."
         },
         {
           "title": "A/B and bypass",
-          "body": "A/B flips between comparison states so you can hear whether the harmony improves the section or only makes it denser. Bypass returns the unchanged dry vocal with the added chain out of the path. Use that clean reference after a few minutes, since ears adapt fast to density."
-        },
-        {
-          "title": "Peak protection",
-          "body": "Several moderate layers add up, and the sum can climb toward clipping while each part looks harmless alone. Peak protection limits the combined peaks to keep headroom through preview and render. It is a level safety net, not a remedy for a harsh interval, so lower the part gains first if it is working hard."
+          "body": "Flip between the stack and the dry vocal after a few minutes, because ears adapt fast to density."
         }
       ]
     },
     {
       "id": "free-core-and-upgrades",
       "title": "Free tier and paid plans",
-      "body": "The Free tier costs $0 and runs through preview and download instead of stopping at a locked file. Its limits are these.",
+      "body": "The Free tier costs $0 and runs through preview and download. Its limits:",
       "items": [
         {
           "title": "Parts, length, and format",
-          "body": "Free covers up to 4 harmony parts, one file at a time, and a maximum file length of 10 minutes. The download is a 16-bit, 44.1 kHz WAV of the processed mix, with the same mix you heard in preview."
+          "body": "Free covers up to 4 harmony parts, one file at a time, up to 10 minutes, exporting a 16-bit, 44.1 kHz WAV of the mix you heard."
         },
         {
           "title": "Repeat use without an account",
-          "body": "Free runs again whenever you open a new take, with no credit balance and no daily counter between runs."
+          "body": "Free runs again whenever you open a new take, with no credit balance or daily counter."
         },
         {
           "title": "What paid plans add",
@@ -218,43 +177,12 @@
       "body": "A DAW here is your multitrack recording software or editor, and the exported file belongs in the session where the lead was recorded.",
       "steps": [
         {
-          "title": "Name the file for the session",
-          "body": "Save the render in a folder you can find again and name it with the section, key, and interval you used. That name settles which file belongs to which harmonic choice when you compare two or three choruses later."
+          "title": "Name it and align it",
+          "body": "Save the render beside the session and place it under the lead at the same timeline position, unstretched and unquantised, then play a few entrances to confirm the two sit together."
         },
         {
-          "title": "Align it with the lead",
-          "body": "Place the WAV on a track under your original recording at the same timeline position and play a few entrances and line endings to confirm the two sit together. Leave the new track unstretched and unquantised, because either edit rewrites the phrasing you just checked."
-        },
-        {
-          "title": "Set it as a group part",
-          "body": "The download is a single rendered mix of the stack, not separate live tracks, so treat that track like a group backing vocal and tuck it beneath the lead before adding reverb or EQ. The same room effect on lead and harmony helps them share a space when it does not blur consonants."
-        },
-        {
-          "title": "Confirm your rights to the take",
-          "body": "The stack is rendered from the take you supplied, and your licence to use a recording is between you and its owners. The [terms of use](/terms/) state the service conditions."
-        }
-      ]
-    },
-    {
-      "id": "checking-your-render",
-      "title": "Checks before you download",
-      "body": "A layer is worth keeping when four checks of your own pass on your own material. Each one takes a few seconds and catches a different kind of fault.",
-      "steps": [
-        {
-          "title": "Measure a held pitch",
-          "body": "Hold one sustained, cleanly sung note and compare its pitch with the matching note of a shifted layer. The gap should equal the interval you chose in the key you set. One flat syllable among steady neighbours usually means that syllable was sliding or outside the scale, not that the shift rule failed."
-        },
-        {
-          "title": "Follow the phrase edges",
-          "body": "Listen where a line starts after a breath and where a long note ends. The added part should enter and release with the sung phrase rather than resemble an unrelated loop, which is most obvious before a strong entrance that follows silence."
-        },
-        {
-          "title": "Compare one layer with the dry take",
-          "body": "Play a single derived part next to the dry vocal. Its pitch position should be clearly different while the phrasing stays recognisably your performance. Both observations together rule out a layer that is quietly bypassed."
-        },
-        {
-          "title": "Judge the tone you will live with",
-          "body": "A pitch shift moves timbre along with pitch, so wide shifts on bright consonants or a resonant room can sound mechanical instead of like a second singer. If one phrase sounds wrong to you, render without that part rather than covering it with more layers."
+          "title": "Treat it as a group part",
+          "body": "The download is one rendered mix, not separate live tracks, so tuck it beneath the lead like a group backing vocal before reverb or EQ. Before downloading, hold one sustained note against a shifted layer: the gap should equal the interval you chose."
         }
       ]
     },

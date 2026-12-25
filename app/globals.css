@@ -176,6 +176,17 @@ h1, h2, h3, .hg-display {
 .hg-table th, .hg-table td { border: 1px solid var(--hairline); padding: 10px 12px; text-align: left; }
 .hg-table th { background: var(--accent-soft); font-family: var(--font-display); font-weight: 600; }
 
+/* Plan call-to-action row: buttons flow side by side, stack full-width and
+   equal on phones (owner note: the two buy buttons must match on mobile). */
+.hg-btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 640px) {
+  .hg-btn-row { flex-direction: column; }
+  .hg-btn-row .hg-btn { width: 100%; }
+  /* The interval table keeps its columns readable and scrolls instead of
+     squeezing the note column into two-line cells. */
+  .hg-table { min-width: 560px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

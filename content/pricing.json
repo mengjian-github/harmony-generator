@@ -1,6 +1,6 @@
 {
   "title": "Pricing | Harmony Generator – Vocal Harmony from Your Own Take",
-  "description": "Try Harmony Generator free, no sign-up. Studio adds 6 harmony parts, 30-minute takes and 24-bit WAV; Producer adds 8 parts and 32-bit 96 kHz WAV.",
+  "description": "Harmony Generator's free tool, plus Studio and Producer plans for longer takes, more harmony parts and higher-detail WAV exports.",
   "h1": "Plans for singers who want more parts, longer takes and cleaner exports",
   "heroText": "The core tool stays free: load a recording, pick a key and scale, add harmony parts and download a real processed WAV, with no sign-up. The paid plans are for singers who run longer takes, want more parts at once, and need an export that keeps more detail for a mix.",
   "ctas": [
@@ -10,7 +10,7 @@
       "primary": false
     },
     {
-      "label": "Get Studio for $1 first month",
+      "label": "Get Studio",
       "href": "/api/pay/checkout?plan=studio",
       "primary": true,
       "action": "checkout",
@@ -41,11 +41,11 @@
         },
         {
           "title": "Studio",
-          "body": "$8 a month, or $72 a year ($6 a month equivalent, save 25%, billed $72 yearly). Up to 6 harmony parts on one take, files up to 30 minutes, and WAV export at 24-bit and 44.1 kHz, which keeps more detail than a standard file. New customers pay $1 for the first month, then $8/mo, until 1 February 2027."
+          "body": "Up to 6 harmony parts on one take, files up to 30 minutes, and WAV export at 24-bit and 44.1 kHz, which keeps more detail than a standard file. The first-month intro applies to monthly billing only, for new customers, until 1 February 2027 — the exact prices sit in the Get a plan section below."
         },
         {
           "title": "Producer",
-          "body": "$20 a month, or $200 a year ($16.67 a month equivalent, save 17%, billed $200 yearly). Up to 8 harmony parts, files up to 120 minutes, and WAV export at 32-bit and 96 kHz for the mixes that need the most headroom. For singers stacking a full arrangement on one long take."
+          "body": "Up to 8 harmony parts, files up to 120 minutes, and WAV export at 32-bit and 96 kHz for the mixes that need the most headroom. For singers stacking a full arrangement on one long take; prices sit in the Get a plan section below."
         }
       ],
       "table": {
@@ -94,7 +94,7 @@
   "faq": [
     {
       "question": "Is the free tool really free?",
-      "answer": "Yes. The core tool, including the WAV download, costs nothing and needs no account. The paid plans exist for longer takes, more parts at once and higher-detail exports."
+      "answer": "Yes — try it above, with no account and no card. The paid plans exist for longer takes, more parts at once and higher-detail exports."
     },
     {
       "question": "What does the $1 first month mean?",

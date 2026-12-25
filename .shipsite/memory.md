@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-25 · Live payments blocked: shared relay owner-payments-f85d35b0.xjtumj.workers.dev has no route for prj_5b51996c-6b9 — POST /probe/prj_5b51996c-6b9?host=harmonygenerator.com returns 404 (provisioned projects pass the route c — why: Gateway entry/registry read via Cloudflare API shows routes only for other projects; task forbids any writes (catalog, secrets, webhook) before relay verification passes, and the shared gateway is control-plane provisioned. (from run_2ae81891-280)
 - 2026-12-25 · QA keeps finding: site-outcome:payment-webhook: POST /api/pay/webhook answered 503 to a checkout.session.completed event with a wrong signature: that is the route failing, not a refusal (the provider would retry it). Che — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_74176e0f-f9d-infra-qa)
 
 ## Lessons
