@@ -148,6 +148,15 @@ export type SiteConfig = {
   locales?: SiteLocale[];
   routes: Route[];
   nav: { label: string; href: string }[];
+  /** The owner's measurement tags. Mounted by components/AnalyticsTags.tsx on
+   *  production builds only. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+    cloudflare?: string;
+    plausible?: { src: string; domain: string } | null;
+  } | null;
   /** Real parent → children dropdowns. Never a More dump. */
   navGroups?: { label: string; items: { label: string; href: string }[] }[];
   /** @deprecated Always empty. Leftovers belong in footerGroups. */
