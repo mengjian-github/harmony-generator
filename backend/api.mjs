@@ -443,7 +443,14 @@ async function handleSiteEvents(request, env) {
 }
 
 export async function handleApi(request, env, url) {
-  const path = url.pathname;
+  // Match /api routes with or without a trailing slash: an /api address is
+  // never 308-redirected like a page (transport rules), so a link written
+  // with a slash must reach the same handler — otherwise a visitor clicking
+  // it gets the raw fallthrough 404 JSON instead of the handler's own
+  // page-grade answer (pageIfNavigation's redirect).
+  const path = url.pathname.length > 1 && url.pathname.endsWith("/")
+    ? url.pathname.replace(/\/+$/, "")
+    : url.pathname;
   if (path === "/api/auth/config" || path === "/api/auth/google/start" || path === "/api/auth/google/callback") {
     // The kit answers only with bridge bindings present; without them it
     // returns null and the legacy state serves: sign-in not ready.
