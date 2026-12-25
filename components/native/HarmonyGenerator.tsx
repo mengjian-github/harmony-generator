@@ -44,6 +44,7 @@ export type HarmonyStrings = {
   restart: string;
   download: string;
   downloadHint: string;
+  feedbackNote: string;
   playAria: string;
   startOver: string;
   time: string;
@@ -453,6 +454,15 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
   const ready = Boolean(takeA && takeB);
   const busy = job === "working";
 
+  // "Used the tool" fires once per page load, on the visitor's first real use:
+  // both takes loaded from files, the sample loaded, or generate pressed.
+  const usedReported = useRef(false);
+  const reportUsed = useCallback(() => {
+    if (usedReported.current) return;
+    usedReported.current = true;
+    track("tool_used", {});
+  }, []);
+
   const loadTake = useCallback(async (id: "a" | "b", file: File) => {
     setError(null);
     try {
@@ -465,6 +475,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
       const take: Take = { id, name: fileNameOf(file), buffer };
       if (id === "a") setTakeA(take);
       else setTakeB(take);
+      if (id === "a" ? takeB : takeA) reportUsed();
       // A new input invalidates any previous result — replace only on success.
       setResult((old) => {
         if (old) URL.revokeObjectURL(old.url);
@@ -477,7 +488,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
       setError(s.error);
       setJob("error");
     }
-  }, [s.error]);
+  }, [s.error, takeA, takeB, reportUsed]);
 
   const loadSample = useCallback(() => {
     setError(null);
@@ -497,11 +508,12 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
       setPlaying(false);
       setPosition(0);
       setDuration(melody.duration);
+      reportUsed();
     } catch {
       setError(s.error);
       setJob("error");
     }
-  }, [s.error]);
+  }, [s.error, reportUsed]);
 
   const clearAll = useCallback(() => {
     setTakeA(null);
@@ -521,6 +533,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
 
   const run = useCallback(async () => {
     if (!takeA || !takeB || busy) return;
+    reportUsed();
     setJob("working");
     setError(null);
     setProgress(0);
@@ -544,7 +557,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
       setJob("error");
       setError(s.error);
     }
-  }, [takeA, takeB, busy, voices, keyMode, manualRoot, s.error]);
+  }, [takeA, takeB, busy, voices, keyMode, manualRoot, s.error, reportUsed]);
 
   // The audio element is created on demand and unmounted when the result goes away.
   useEffect(() => {
@@ -822,6 +835,9 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
               </a>
               <span className="hg-download-hint">{s.downloadHint}</span>
             </div>
+            <p className="hg-feedback-note">
+              <a href="/contact">{s.feedbackNote}</a>
+            </p>
             <button type="button" className="ss-quiet hg-again" onClick={clearAll}>
               {s.startOver}
             </button>

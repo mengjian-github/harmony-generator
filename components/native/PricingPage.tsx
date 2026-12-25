@@ -98,6 +98,25 @@ export default function PricingPage({
           </section>
         ))}
 
+        <section id="hear-it-before-you-pay" className="hg-prose-band">
+          <div className="hg-prose-col">
+            <h2>Hear it before you pay</h2>
+            <p className="hg-doc-p">
+              Every paid plan runs on the same harmony engine you can try for
+              free right now. The plans add more parts at once, longer takes and
+              a higher-detail WAV export — the same sound you can produce a real
+              example of on the home tool, with its built-in sample take. Load
+              it, pick a shift, and you have a concrete result to judge the
+              paid plans&apos; promise against, before any card is involved.
+            </p>
+            <div className="hg-btn-row">
+              <Link href="/" className="hg-btn hg-btn-primary">
+                Try the sample in the free tool — no sign-up
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <section id="get-a-plan" className="hg-prose-band">
           <div className="hg-prose-col">
             <h2>Get a plan</h2>
