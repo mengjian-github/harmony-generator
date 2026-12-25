@@ -95,8 +95,16 @@ async function handlePayCheckout(request, env) {
   const session = await readSession(request, env);
   if (!session) return json({ error: "auth_required" }, 401);
   const url = new URL(request.url);
-  const tierId = url.searchParams.get("tier");
-  const period = url.searchParams.get("period") === "annual" ? "annual" : "monthly";
+  // Both forms are accepted: `plan` is the published checkout link's form
+  // (/api/pay/checkout?plan=studio, the link every pricing CTA points at),
+  // `tier` + `period` the older form.
+  const planParam = url.searchParams.get("plan");
+  const tierId = planParam
+    ? (planParam.endsWith("-annual") ? planParam.slice(0, -"-annual".length) : planParam)
+    : url.searchParams.get("tier");
+  const period = planParam
+    ? (planParam.endsWith("-annual") ? "annual" : "monthly")
+    : url.searchParams.get("period") === "annual" ? "annual" : "monthly";
   if (!TIERS[tierId] || tierId === "free") return json({ error: "invalid_tier" }, 400);
   const product = await findProduct(key, env, tierId);
   if (!product) return json({ error: "product_not_configured" }, 503);
@@ -166,15 +174,39 @@ async function handlePayReturn(request, env) {
 
 async function verifyStripeSignature(request, body, secret) {
   const header = request.headers.get("Stripe-Signature") ?? "";
-  const parts = Object.fromEntries(header.split(",").map((p) => p.split("=")));
-  const t = parts.t;
-  const sig = parts.v1;
-  if (!t || !sig) return false;
+  const entries = header.split(",").map((p) => {
+    const eq = p.indexOf("=");
+    return eq < 0 ? [p.trim(), ""] : [p.slice(0, eq).trim(), p.slice(eq + 1)];
+  });
+  const find = (name) => entries.find(([k]) => k === name)?.[1] ?? "";
+  const tRaw = find("t");
+  const sig = find("v1");
+  if (!tRaw || !sig) return false;
+  // backend-contract.md: 签名错误一律 400. An unparseable timestamp would
+  // build an invalid Date and the freshness check below must refuse it as a
+  // bad signature, never throw (a throw here surfaced as 503 handler_error,
+  // which the provider would retry instead of reading as a refusal).
+  const t = Number(tRaw);
+  if (!Number.isFinite(t)) return false;
+  if (Math.abs(Date.now() / 1000 - t) > 300) return false;
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${t}.${body}`));
   const expected = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  return expected === sig;
+  const expectedBytes = expected.match(/.{2}/g) ?? [];
+  const sigBytes = sig.match(/.{2}/g) ?? [];
+  if (expectedBytes.length !== 32 || sigBytes.length !== 32) return false;
+  let diff = 0;
+  for (let i = 0; i < 32; i += 1) diff |= parseInt(expectedBytes[i], 16) ^ parseInt(sigBytes[i], 16);
+  return diff === 0;
+}
+
+// The Studio intro offer: first month $1 for new customers, ending at the
+// same instant GET /api/pay/plan names in `offers` and checkout applies.
+const STUDIO_INTRO_END = Date.parse("2027-02-01T23:59:59.000Z");
+
+function studioIntroActive() {
+  return Date.now() < STUDIO_INTRO_END;
 }
 
 async function handlePayWebhook(request, env) {
@@ -231,17 +263,48 @@ async function activePlan(env, session) {
   return null;
 }
 
+// The catalog every pricing control and QA's entitlement checks read from:
+// one entry per tier for sale (monthly and annual alike), and the one intro
+// offer whose `ends_at` is the exact instant checkout stops applying it.
+const PLAN_TIERS = [
+  { id: "free", period: "monthly", price_usd: 0, name: "Free", features: TIERS.free.limits },
+  { id: "studio", period: "monthly", price_usd: 1, price_anchor_usd: 8, regular_price_usd: 8, name: "Studio", features: TIERS.studio.limits },
+  { id: "studio-annual", period: "annual", price_usd: 72, price_anchor_usd: 72, regular_price_usd: 72, name: "Studio (annual)", features: TIERS.studio.limits },
+  { id: "producer", period: "monthly", price_usd: 20, price_anchor_usd: 20, regular_price_usd: 20, name: "Producer", features: TIERS.producer.limits },
+  { id: "producer-annual", period: "annual", price_usd: 180, price_anchor_usd: 180, regular_price_usd: 180, name: "Producer (annual)", features: TIERS.producer.limits },
+];
+
 async function handlePayPlan(request, env) {
   const session = await readSession(request, env);
   const plan = await activePlan(env, session);
-  if (!plan) return json({ plan: "free", ...TIERS.free.limits });
-  const tier = TIERS[plan.tier] ?? TIERS.free;
+  const tier = plan ? (TIERS[plan.tier] ?? TIERS.free) : TIERS.free;
   return json({
-    plan: plan.tier,
+    plan: plan ? plan.tier : "free",
     name: tier.name,
-    period: plan.period,
-    current_period_end_ms: plan.current_period_end_ms,
+    period: plan ? plan.period : "monthly",
+    current_period_end_ms: plan ? plan.current_period_end_ms : null,
     ...tier.limits,
+    plans: PLAN_TIERS.map((t) => ({
+      id: t.id,
+      period: t.period,
+      name: t.name,
+      price_usd: t.price_usd,
+      price_anchor_usd: t.price_anchor_usd,
+      regular_price_usd: t.regular_price_usd,
+      features: t.features,
+    })),
+    // The same end checkout applies: while `active` is true, Studio's first
+    // month charges $1 (handlePayCheckout's intro coupon) and stops after it.
+    offers: [
+      {
+        plan: "studio",
+        period: "monthly",
+        price_usd: 1,
+        regular_price_usd: 8,
+        ends_at: "2027-02-01T23:59:59.000Z",
+        active: studioIntroActive(),
+      },
+    ],
   });
 }
 

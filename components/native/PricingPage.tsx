@@ -1,9 +1,30 @@
 import Link from "next/link";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
-import { ProseSection, ProseTable, ProseFaq, inlineWithLinks } from "./Prose";
+import { ProseSection, ProseFaq, inlineWithLinks } from "./Prose";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import CheckoutLink from "./CheckoutLink";
+
+// Every tier for sale gets its own checkout link on the pricing page, monthly
+// and annual alike (each set is in the page's HTML; the billing choice only
+// switches which set shows). The links match what the Worker charges for in
+// GET /api/pay/plan, so the buyer is sent to their own tier's hosted page.
+const PLAN_CTA_HREF: Record<string, string> = {
+  studio: "/api/pay/checkout?plan=studio",
+  "studio-annual": "/api/pay/checkout?plan=studio-annual",
+  producer: "/api/pay/checkout?plan=producer",
+  "producer-annual": "/api/pay/checkout?plan=producer-annual",
+};
+
+const PLAN_CTA_LABEL: Record<string, string> = {
+  studio: "Get Studio — $1 first month, then $8/mo",
+  "studio-annual": "Get Studio annual — $72/year",
+  producer: "Get Producer — $20/mo",
+  "producer-annual": "Get Producer annual — $200/year",
+};
+
+const PLAN_TIERS = Object.keys(PLAN_CTA_LABEL);
 
 // The pricing page: the contract's plans side by side, scannable, with the
 // free tool as the one working path while checkout is not connected. No
@@ -32,19 +53,34 @@ export default function PricingPage({
             ) : null}
             {content.ctas?.length ? (
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                {content.ctas.map((cta) => (
-                  <Link
-                    key={cta.href + cta.label}
-                    href={cta.href}
-                    className={
-                      cta.primary
-                        ? "hg-btn hg-btn-primary"
-                        : "hg-btn hg-btn-secondary"
-                    }
-                  >
-                    {cta.label}
-                  </Link>
-                ))}
+                {content.ctas.map((cta) =>
+                  cta.href.startsWith("/api/pay/checkout") ? (
+                    <CheckoutLink
+                      key={cta.href + cta.label}
+                      product={cta.product ?? ""}
+                      href={cta.href}
+                      className={
+                        cta.primary
+                          ? "hg-btn hg-btn-primary"
+                          : "hg-btn hg-btn-secondary"
+                      }
+                    >
+                      {cta.label}
+                    </CheckoutLink>
+                  ) : (
+                    <Link
+                      key={cta.href + cta.label}
+                      href={cta.href}
+                      className={
+                        cta.primary
+                          ? "hg-btn hg-btn-primary"
+                          : "hg-btn hg-btn-secondary"
+                      }
+                    >
+                      {cta.label}
+                    </Link>
+                  ),
+                )}
               </div>
             ) : null}
           </div>
@@ -58,18 +94,31 @@ export default function PricingPage({
           </section>
         ))}
 
-        {content.sections.find((s) => s.id === "plan-cards")?.table ? (
-          <section className="hg-prose-band">
-            <div className="hg-prose-col">
-              <ProseTable table={content.sections.find((s) => s.id === "plan-cards")!.table as never} />
-              {content.sections.find((s) => s.id === "plan-cards")?.table?.lastCheckedAt ? (
-                <p className="hg-smallprint">
-                  Checked <time dateTime={content.sections.find((s) => s.id === "plan-cards")!.table!.lastCheckedAt}>{content.sections.find((s) => s.id === "plan-cards")!.table!.lastCheckedAt}</time>
-                </p>
-              ) : null}
+        <section id="get-a-plan" className="hg-prose-band">
+          <div className="hg-prose-col">
+            <h2>Get a plan</h2>
+            <div className="hg-btn-row">
+              {PLAN_TIERS.map((plan) => (
+                <CheckoutLink
+                  key={plan}
+                  product={plan}
+                  href={`/api/pay/checkout?plan=${plan}`}
+                  className={
+                    plan === "studio"
+                      ? "hg-btn hg-btn-primary"
+                      : "hg-btn hg-btn-secondary"
+                  }
+                >
+                  {PLAN_CTA_LABEL[plan]}
+                </CheckoutLink>
+              ))}
             </div>
-          </section>
-        ) : null}
+            <p className="hg-smallprint">
+              Monthly and yearly billing both start in checkout; you can switch
+              the billing period later from your account.
+            </p>
+          </div>
+        </section>
 
         {content.faq?.length ? (
           <section className="hg-prose-band">

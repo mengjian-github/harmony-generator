@@ -11,14 +11,14 @@
     },
     {
       "label": "Get Studio for $1 first month",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=studio",
       "primary": true,
       "action": "checkout",
       "product": "studio"
     },
     {
       "label": "Get Producer",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=producer",
       "primary": false,
       "action": "checkout",
       "product": "producer"

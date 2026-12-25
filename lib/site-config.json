@@ -6,680 +6,298 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Harmony Generator",
-    "description": "",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "65d1664e5bb2fd698c9591f15df559e06ee204193e483a9d8e9df338352f93c3",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:75824caf5ef62127b51478f432f8b0422914c6f0c595eff281697be88d040800",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Harmony Generator",
-    "description": "Write to Harmony Generator with a wrong result, a missing feature, a billing question or a privacy request, and what to include so we can act on it.",
-    "index": true,
-    "canonical": "/contact/",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "representativeScreenId": null,
-    "designIrHash": "a225d190dbaa83d7888b86fa00edab4b71d2d7e1ee1d08abefd57df84055a32e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8503a2e09848e109f3cea736f9b6b67482a31b40fc37fec95cc2e1bfadda3aa5",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing | Harmony Generator – Vocal Harmony from Your Own Take",
-    "description": "Free to try Harmony Generator with no sign-up. Studio adds up to 6 harmony parts, 30-minute files and 24-bit WAV export; Producer adds 8 parts, 120 minutes and 32-bit 96 kHz WAV.",
-    "index": true,
-    "canonical": "/pricing/",
-    "routeArchetype": "pricing",
-    "coverageMode": "direct_screen",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "representativeScreenId": null,
-    "designIrHash": "540945217c072e0e7c8129d60f7d2806f7f51782a335f2d604a06bba2e7fdb5f",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:0a0d825ce49e822916d059dce3134a17e0483184cd08aaaaa405a0aa82e376b1",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy | Harmony Generator",
-    "description": "What Harmony Generator collects, what stays in your browser, and how to ask about your data.",
-    "index": true,
-    "canonical": "/privacy/",
-    "routeArchetype": "legal",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "representativeScreenId": null,
-    "designIrHash": "1031fbd47cc14b85eb1bc747aaa52a6967cd86994c7c347ba4cc8c582cdf8afd",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2a23bb65dd82ae2d68f579c940fc41659740960908b2b95c2fcb5a004f8164f2",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service | Harmony Generator",
-    "description": "The terms that apply when you use Harmony Generator, including your recordings, our limits and independent status.",
-    "index": true,
-    "canonical": "/terms/",
-    "routeArchetype": "legal",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "representativeScreenId": null,
-    "designIrHash": "bf560e7194a7fb3640eb03a5e2036cbf06127eb2d7b75ca96aba8ee7a33dccb9",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:854cc0de36c5902476a715f410cb59e994c43cc68ca2f1a85a56fa03fe526645",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy | Harmony Generator",
-    "description": "Which cookies Harmony Generator sets, what they are for, and how to refuse them without losing the tool.",
-    "index": true,
-    "canonical": "/cookies/",
-    "routeArchetype": "legal",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "representativeScreenId": null,
-    "designIrHash": "9b6ddf26cc3bf4e7a15ab7e72844f0195f0c08d7b389f87e4c169e40bbf487e9",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2ec1d27466d2f2b3e3358327d61862b8430383894c5004f36ad5b0fa10f06961",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund & Cancellation Policy | Harmony Generator",
-    "description": "How to cancel a Harmony Generator plan, when a refund applies, and how long it takes to arrive.",
-    "index": true,
-    "canonical": "/refund/",
-    "routeArchetype": "legal",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "representativeScreenId": null,
-    "designIrHash": "9094d61b050ac5d19318477b17b8735a67e34c717ae4a251e1461a9a82d6b818",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:7fd59dc24bf86a050db9d67567309896b6cf8a47db66001b6aa5cd7362b44484",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Harmony Generator",
+      "description": "",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "65d1664e5bb2fd698c9591f15df559e06ee204193e483a9d8e9df338352f93c3",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:75824caf5ef62127b51478f432f8b0422914c6f0c595eff281697be88d040800",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Harmony Generator",
+      "description": "Write to Harmony Generator with a wrong result, a missing feature, a billing question or a privacy request, and what to include so we can act on it.",
+      "index": true,
+      "canonical": "/contact/",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "representativeScreenId": null,
+      "designIrHash": "a225d190dbaa83d7888b86fa00edab4b71d2d7e1ee1d08abefd57df84055a32e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8503a2e09848e109f3cea736f9b6b67482a31b40fc37fec95cc2e1bfadda3aa5",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing | Harmony Generator – Vocal Harmony from Your Own Take",
+      "description": "Free to try Harmony Generator with no sign-up. Studio adds up to 6 harmony parts, 30-minute files and 24-bit WAV export; Producer adds 8 parts, 120 minutes and 32-bit 96 kHz WAV.",
+      "index": true,
+      "canonical": "/pricing/",
+      "routeArchetype": "pricing",
+      "coverageMode": "direct_screen",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "representativeScreenId": null,
+      "designIrHash": "540945217c072e0e7c8129d60f7d2806f7f51782a335f2d604a06bba2e7fdb5f",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:0a0d825ce49e822916d059dce3134a17e0483184cd08aaaaa405a0aa82e376b1",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy | Harmony Generator",
+      "description": "What Harmony Generator collects, what stays in your browser, and how to ask about your data.",
+      "index": true,
+      "canonical": "/privacy/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "representativeScreenId": null,
+      "designIrHash": "1031fbd47cc14b85eb1bc747aaa52a6967cd86994c7c347ba4cc8c582cdf8afd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2a23bb65dd82ae2d68f579c940fc41659740960908b2b95c2fcb5a004f8164f2",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service | Harmony Generator",
+      "description": "The terms that apply when you use Harmony Generator, including your recordings, our limits and independent status.",
+      "index": true,
+      "canonical": "/terms/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "representativeScreenId": null,
+      "designIrHash": "bf560e7194a7fb3640eb03a5e2036cbf06127eb2d7b75ca96aba8ee7a33dccb9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:854cc0de36c5902476a715f410cb59e994c43cc68ca2f1a85a56fa03fe526645",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy | Harmony Generator",
+      "description": "Which cookies Harmony Generator sets, what they are for, and how to refuse them without losing the tool.",
+      "index": true,
+      "canonical": "/cookies/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "representativeScreenId": null,
+      "designIrHash": "9b6ddf26cc3bf4e7a15ab7e72844f0195f0c08d7b389f87e4c169e40bbf487e9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2ec1d27466d2f2b3e3358327d61862b8430383894c5004f36ad5b0fa10f06961",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund & Cancellation Policy | Harmony Generator",
+      "description": "How to cancel a Harmony Generator plan, when a refund applies, and how long it takes to arrive.",
+      "index": true,
+      "canonical": "/refund/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "representativeScreenId": null,
+      "designIrHash": "9094d61b050ac5d19318477b17b8735a67e34c717ae4a251e1461a9a82d6b818",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7fd59dc24bf86a050db9d67567309896b6cf8a47db66001b6aa5cd7362b44484",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    }
+  ],
   "nav": [
-  {
-    "label": "Harmonize",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Harmonize",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f4f1e9",
-  "surface": "#ffffff",
-  "text": "#1a1d22",
-  "accent": "#8f5b08",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "daw"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.36,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1180,
-  "colors": {
     "background": "#f4f1e9",
     "surface": "#ffffff",
     "text": "#1a1d22",
     "accent": "#8f5b08",
-    "secondary": "#12233a",
-    "gradient": {
-      "angle": 180,
-      "from": "#e8dfce",
-      "to": "#d6c4a6"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "daw"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.36,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1180,
+    "colors": {
+      "background": "#f4f1e9",
+      "surface": "#ffffff",
+      "text": "#1a1d22",
+      "accent": "#8f5b08",
+      "secondary": "#12233a",
+      "gradient": {
+        "angle": 180,
+        "from": "#e8dfce",
+        "to": "#d6c4a6"
+      },
+      "font": "'Inter',system-ui,sans-serif",
+      "headingFont": "'Epilogue',system-ui,sans-serif"
     },
-    "font": "'Inter',system-ui,sans-serif",
-    "headingFont": "'Epilogue',system-ui,sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "upload": "Upload area: quiet well #FAF7EF, 2px dashed #6B6455 border,",
-    "input": "Text input: white fill, 2px #6B6455 border, 9px radius, 48px",
-    "select": "Select: same family as the text input, appearance:none with",
-    "slider": "Slider: 6px track, accent-color #12233A, 20px white thumb wi",
-    "primary": "Primary button: 52px solid #12233A, white 600 label, 9px rad",
-    "secondary": "Secondary button: 48px white with 2px #12233A border and dee",
-    "statusStrip": "",
-    "cards": "",
-    "faq": "",
-    "table": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.05,
-      "section": 1.15
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "upload": "Upload area: quiet well #FAF7EF, 2px dashed #6B6455 border,",
+      "input": "Text input: white fill, 2px #6B6455 border, 9px radius, 48px",
+      "select": "Select: same family as the text input, appearance:none with",
+      "slider": "Slider: 6px track, accent-color #12233A, 20px white thumb wi",
+      "primary": "Primary button: 52px solid #12233A, white 600 label, 9px rad",
+      "secondary": "Secondary button: 48px white with 2px #12233A border and dee",
+      "statusStrip": "",
+      "cards": "",
+      "faq": "",
+      "table": ""
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 0.9,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Your voice, stacked.",
-    "lede": "Turn one vocal take into synchronized harmony parts in your browser — nothing uploads, and the WAV export stays free."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.05,
+        "section": 1.15
       },
-      {
-        "type": "tool",
-        "emphasis": "lead",
-        "capability": "contact-message"
-      },
-      {
-        "type": "group",
-        "variant": "深蓝舞台带自页眉连续铺下包住题名、工作台与状态行",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "一行紧凑 H1 'Harmony Generator' 贴内容左缘，无导语无徽章无图片",
-            "emphasis": "lead"
-          },
-          {
-            "type": "statusStrip",
-            "variant": "贴工作台底边的一行 role=status 活文本，报阶段与错误；错误转深红"
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "variant": "工具正下方的短答一段",
-        "source": "how-it-works",
-        "emphasis": "lead"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "题加段落，离调音处理只说一次",
-                "source": "scale-and-out-of-key-notes"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "无框定义行，不上传在此说一次",
-                "source": "limits-and-privacy"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "无框定义行列各音程",
-                "source": "choosing-harmony-intervals"
-              },
-              {
-                "type": "media",
-                "variant": "双等高线插图的安静通栏 figure，无框",
-                "source": "choosing-harmony-intervals"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "solo/mute/gain/pan/A/B 的无框定义行",
-                "source": "balancing-harmony-parts"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "免费核心与付费增量，价格一次说清",
-                "source": "free-core-and-upgrades"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "无框定义行：拖入工程、时长一致、原文件不动",
-                "source": "using-the-wav-in-your-daw"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "variant": "如何核验时长、旁通与移调层差异，一短节",
-        "source": "checking-your-render"
-      },
-      {
-        "type": "actions",
-        "variant": "深蓝收尾色带，琥珀双线端点，唯一白色下划线工具动词 'Harmonize my take' 指向本页 #tool，可点区",
-        "source": "ready-to-harmonize"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.9,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行页题加冻结导语，无图无徽章",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "variant": "一段说明钱改变什么",
-          "source": "plans"
-        },
-        {
-          "type": "cards",
-          "variant": "Free/Studio/Producer 三卡一屏并排，月/年切换默认月付并写省额；Studio 大字为首月 $1、$8",
-          "source": "plan-cards"
-        },
-        {
-          "type": "faq",
-          "variant": "单列问上答下折叠，覆盖账单、切换、取消、退款并链 /refund/"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your voice, stacked.",
+      "lede": "Turn one vocal take into synchronized harmony parts in your browser — nothing uploads, and the WAV export stays free."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行页题加导语",
-          "emphasis": "lead"
-        },
-        {
-          "type": "form",
-          "variant": "一整块白色表单卡，字段同一族可见边，唯一深蓝 Send 主按钮",
-          "capability": "contact-message",
-          "children": [
-            {
-              "type": "input",
-              "label": "Your name",
-              "name": "name",
-              "required": true,
-              "inputType": "text"
-            },
-            {
-              "type": "input",
-              "label": "Reply address",
-              "name": "email",
-              "required": true,
-              "inputType": "email"
-            },
-            {
-              "type": "select",
-              "label": "Topic",
-              "name": "topic",
-              "options": [
-                "A result that looks wrong",
-                "A missing feature",
-                "A plan or billing question",
-                "A privacy or deletion request"
-              ]
-            },
-            {
-              "type": "textarea",
-              "label": "Your message",
-              "name": "message",
-              "required": true
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "四种消息类型带小题列表",
-          "source": "what-to-write-about"
-        },
-        {
-          "type": "prose",
-          "variant": "一段",
-          "source": "what-to-expect"
-        },
-        {
-          "type": "prose",
-          "variant": "一段",
-          "source": "what-we-cannot-help-with"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行页题加导语"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "what-the-site-reads"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "what-we-keep"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "your-choices"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "who-runs-the-site"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行页题加导语"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "using-the-site"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "what-the-tool-does-not-do"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "plans-and-payments"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "independent-site"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行页题加导语"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "necessary-cookies"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "measurement-cookies"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "how-to-refuse"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行页题加导语"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "cancelling"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "when-a-refund-applies"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "how-long-it-takes"
-        },
-        {
-          "type": "prose",
-          "variant": "题加段落",
-          "source": "not-covered"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -813,280 +431,680 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行页题加冻结导语，无图无徽章",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "variant": "一段说明钱改变什么",
+            "source": "plans"
+          },
+          {
+            "type": "cards",
+            "variant": "Free/Studio/Producer 三卡一屏并排，月/年切换默认月付并写省额；Studio 大字为首月 $1、$8",
+            "source": "plan-cards"
+          },
+          {
+            "type": "faq",
+            "variant": "单列问上答下折叠，覆盖账单、切换、取消、退款并链 /refund/"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行页题加导语",
+            "emphasis": "lead"
+          },
+          {
+            "type": "form",
+            "variant": "一整块白色表单卡，字段同一族可见边，唯一深蓝 Send 主按钮",
+            "capability": "contact-message",
+            "children": [
+              {
+                "type": "input",
+                "label": "Your name",
+                "name": "name",
+                "required": true,
+                "inputType": "text"
+              },
+              {
+                "type": "input",
+                "label": "Reply address",
+                "name": "email",
+                "required": true,
+                "inputType": "email"
+              },
+              {
+                "type": "select",
+                "label": "Topic",
+                "name": "topic",
+                "options": [
+                  "A result that looks wrong",
+                  "A missing feature",
+                  "A plan or billing question",
+                  "A privacy or deletion request"
+                ]
+              },
+              {
+                "type": "textarea",
+                "label": "Your message",
+                "name": "message",
+                "required": true
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "四种消息类型带小题列表",
+            "source": "what-to-write-about"
+          },
+          {
+            "type": "prose",
+            "variant": "一段",
+            "source": "what-to-expect"
+          },
+          {
+            "type": "prose",
+            "variant": "一段",
+            "source": "what-we-cannot-help-with"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行页题加导语"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "what-the-site-reads"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "what-we-keep"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "your-choices"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "who-runs-the-site"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行页题加导语"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "using-the-site"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "what-the-tool-does-not-do"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "plans-and-payments"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "independent-site"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行页题加导语"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "necessary-cookies"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "measurement-cookies"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "how-to-refuse"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行页题加导语"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "cancelling"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "when-a-refund-applies"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "how-long-it-takes"
+          },
+          {
+            "type": "prose",
+            "variant": "题加段落",
+            "source": "not-covered"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "tool",
+            "emphasis": "lead",
+            "capability": "contact-message"
+          },
+          {
+            "type": "group",
+            "variant": "深蓝舞台带自页眉连续铺下包住题名、工作台与状态行",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑 H1 'Harmony Generator' 贴内容左缘，无导语无徽章无图片",
+                "emphasis": "lead"
+              },
+              {
+                "type": "statusStrip",
+                "variant": "贴工作台底边的一行 role=status 活文本，报阶段与错误；错误转深红"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "工具正下方的短答一段",
+            "source": "how-it-works",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "题加段落，离调音处理只说一次",
+                    "source": "scale-and-out-of-key-notes"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无框定义行，不上传在此说一次",
+                    "source": "limits-and-privacy"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无框定义行列各音程",
+                    "source": "choosing-harmony-intervals"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "双等高线插图的安静通栏 figure，无框",
+                    "source": "choosing-harmony-intervals"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "solo/mute/gain/pan/A/B 的无框定义行",
+                    "source": "balancing-harmony-parts"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "免费核心与付费增量，价格一次说清",
+                    "source": "free-core-and-upgrades"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无框定义行：拖入工程、时长一致、原文件不动",
+                    "source": "using-the-wav-in-your-daw"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "如何核验时长、旁通与移调层差异，一短节",
+            "source": "checking-your-render"
+          },
+          {
+            "type": "actions",
+            "variant": "深蓝收尾色带，琥珀双线端点，唯一白色下划线工具动词 'Harmonize my take' 指向本页 #tool，可点区",
+            "source": "ready-to-harmonize"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "contact-message",
-    "title": "Contact form",
-    "jtbd": "Collect the visitor's name, reply address, topic and message on /contact/ and hand the composed message to the visitor's own mail client addressed to the site's contact inbox; the send control is @primary, and after it is pressed the page s",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name",
-        "required": true
-      },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Reply address",
-        "required": true
-      },
-      {
-        "id": "topic",
-        "kind": "select",
-        "label": "Topic",
-        "options": [
-          {
-            "value": "result",
-            "label": "A result that looks wrong"
-          },
-          {
-            "value": "feature",
-            "label": "A missing feature"
-          },
-          {
-            "value": "billing",
-            "label": "A plan or billing question"
-          },
-          {
-            "value": "privacy",
-            "label": "A privacy or deletion request"
-          }
-        ]
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true,
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "Message",
-      "description": "A send action opening the visitor's mail client with the composed message pre-addressed to the site's contact inbox, plus a visible line confirming the reply address."
-    },
-    "acceptance": [
-      {
-        "id": "compose-and-send",
-        "given": {
-          "name": "Ada Lovelace",
-          "email": "ada@example.com",
-          "topic": "result",
-          "message": "The third above sounds dull on my chorus."
+    {
+      "id": "contact-message",
+      "title": "Contact form",
+      "jtbd": "Collect the visitor's name, reply address, topic and message on /contact/ and hand the composed message to the visitor's own mail client addressed to the site's contact inbox; the send control is @primary, and after it is pressed the page s",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
         },
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Reply address",
+          "required": true
+        },
+        {
+          "id": "topic",
+          "kind": "select",
+          "label": "Topic",
+          "options": [
+            {
+              "value": "result",
+              "label": "A result that looks wrong"
+            },
+            {
+              "value": "feature",
+              "label": "A missing feature"
+            },
+            {
+              "value": "billing",
+              "label": "A plan or billing question"
+            },
+            {
+              "value": "privacy",
+              "label": "A privacy or deletion request"
+            }
+          ]
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true,
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "Message",
+        "description": "A send action opening the visitor's mail client with the composed message pre-addressed to the site's contact inbox, plus a visible line confirming the reply address."
+      },
+      "acceptance": [
+        {
+          "id": "compose-and-send",
+          "given": {
+            "name": "Ada Lovelace",
+            "email": "ada@example.com",
+            "topic": "result",
+            "message": "The third above sounds dull on my chorus."
           },
-          {
-            "do": "assert-text",
-            "target": "[data-contact-reply]",
-            "contains": "ada@example.com"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Nothing is sent to a server by the form itself; the message travels through the visitor's own mail account once they send it."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":false,"requiredCapabilityOperations":[],"requiresAuth":true,"requiresBilling":true},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-contact-reply]",
+              "contains": "ada@example.com"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Nothing is sent to a server by the form itself; the message travels through the visitor's own mail account once they send it."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": false,
+    "requiredCapabilityOperations": [],
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "be2443e0e49155963cbdc0bfe35d1d3d85b9e3af181147885d09825f410ebc4d",
   "assetPlan": [
-  {
-    "path": "/images/entities/c-major-third-c4.svg",
-    "subject": "C4 (degree 1)",
-    "purpose": "",
-    "alt": "C4 (degree 1)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "c-major-third-c4",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/c-major-third-e4.svg",
-    "subject": "E4 (degree 3)",
-    "purpose": "",
-    "alt": "E4 (degree 3)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "c-major-third-e4",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/c-major-third-g4.svg",
-    "subject": "G4 (degree 5)",
-    "purpose": "",
-    "alt": "G4 (degree 5)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "c-major-third-g4",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/c-major-third-a4.svg",
-    "subject": "A4 (degree 6)",
-    "purpose": "",
-    "alt": "A4 (degree 6)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "c-major-third-a4",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/parts-row.svg",
-    "subject": "Harmony parts",
-    "purpose": "",
-    "alt": "Harmony parts",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "parts-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/length-row.svg",
-    "subject": "File length",
-    "purpose": "",
-    "alt": "File length",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "length-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/export-row.svg",
-    "subject": "WAV export",
-    "purpose": "",
-    "alt": "WAV export",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "export-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/c-major-third-c4.svg",
+      "subject": "C4 (degree 1)",
+      "purpose": "",
+      "alt": "C4 (degree 1)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "c-major-third-c4",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/c-major-third-e4.svg",
+      "subject": "E4 (degree 3)",
+      "purpose": "",
+      "alt": "E4 (degree 3)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "c-major-third-e4",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/c-major-third-g4.svg",
+      "subject": "G4 (degree 5)",
+      "purpose": "",
+      "alt": "G4 (degree 5)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "c-major-third-g4",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/c-major-third-a4.svg",
+      "subject": "A4 (degree 6)",
+      "purpose": "",
+      "alt": "A4 (degree 6)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "c-major-third-a4",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/parts-row.svg",
+      "subject": "Harmony parts",
+      "purpose": "",
+      "alt": "Harmony parts",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "parts-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/length-row.svg",
+      "subject": "File length",
+      "purpose": "",
+      "alt": "File length",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "length-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/export-row.svg",
+      "subject": "WAV export",
+      "purpose": "",
+      "alt": "WAV export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "export-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#F4F1E9;--surface:#FFFFFF;--stage:#12233A;--stage-ink:#F4F1E9;--text:#1A1D22;--text-quiet:#4E545E;--accent:#8F5B08;--lamp:#D98A0B;--edge:#6B6455;--line:#DCD6C6;--error:#9C2B10;--radius:9px;--radius-frame:16px;--font-display:'Epilogue',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif}\nhtml{background:var(--background)}\nbody{color:var(--text);font-family:var(--font-body);line-height:1.6}\nh1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em;line-height:1.15}\n.ss-header{background:var(--stage)}\n.ss-header a{color:var(--stage-ink)}\n.ss-header a:hover{color:#FFF;text-decoration:underline}\n.ss-footer{background:var(--stage);color:var(--stage-ink)}\n.ss-footer a{color:#E4DCC6}\n.ss-footer a:hover{color:#FFF;text-decoration:underline}\nbutton.ss-primary,a.ss-primary{background:var(--stage);color:var(--stage-ink);border:2px solid var(--stage);border-radius:var(--radius);min-height:52px;padding:12px 22px;font-weight:600;cursor:pointer}\nbutton.ss-primary:hover{background:#1C3454;border-color:#1C3454}\nbutton.ss-primary:active{background:#0B1830;border-color:#0B1830;transform:scale(0.98)}\nbutton.ss-primary[aria-disabled=\"true\"],button.ss-primary:disabled{background:#5C6B80;border-color:#5C6B80;color:#E8E6DC;cursor:not-allowed;transform:none}\nbutton.ss-secondary,a.ss-secondary{background:var(--surface);border:2px solid var(--stage);color:var(--stage);border-radius:var(--radius);min-height:48px;padding:10px 18px;font-weight:600;cursor:pointer}\nbutton.ss-secondary:hover{background:#EDE8DA;border-color:#0B1830}\nbutton.ss-secondary:active{background:#E2DAC4}\na.ss-quiet{color:var(--accent);text-decoration:underline;text-underline-offset:3px}\na.ss-quiet:hover{color:#6E4606}\ninput[type=text],input[type=email],input[type=search],input[type=number],select,textarea{background:#FFF;border:2px solid var(--edge);border-radius:var(--radius);min-height:48px;padding:10px 14px;color:var(--text);font-family:var(--font-body);font-size:16px}\ninput:hover,select:hover,textarea:hover{border-color:#3F3A2E}\nselect{appearance:none}\n.select-wrap{position:relative}\n.select-wrap::after{content:\"\";position:absolute;right:16px;top:50%;width:9px;height:9px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}\ntextarea{min-height:120px;line-height:1.5}\n.ss-drop{background:#FAF7EF;border:2px dashed var(--edge);border-radius:12px;min-height:150px}\n.ss-drop:hover,.ss-drop.is-dragover{border-style:solid;border-color:var(--stage);background:#F0EBDC}\n.ss-status{color:var(--accent);font-size:15px}\n.ss-status.is-error{color:var(--error)}\ntable{border-collapse:collapse;width:100%}\nth{text-align:left;border-bottom:2px solid var(--text);font-weight:600}\ntd,th{padding:10px 12px;font-variant-numeric:tabular-nums}\ntbody tr:nth-child(even){background:#F7F4EB}\ninput[type=range]{accent-color:var(--stage)}\n.ss-plan-card.featured{border-top:4px solid var(--lamp)}\n:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}\n@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message"
+    "executableCapabilityIds": [
+      "contact-message"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Harmony Generator",
-        "href": "/"
-      }
-    ]
-  },
-  {
-    "title": "Plans",
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Refunds and cancellation",
-        "href": "/refund/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Privacy policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie policy",
-        "href": "/cookies/"
-      }
-    ]
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Harmony Generator",
+          "href": "/"
+        }
+      ]
+    },
+    {
+      "title": "Plans",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Refunds and cancellation",
+          "href": "/refund/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Privacy policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Harmony Generator is an independent site run by its owner and is not affiliated with any brand or product it names. Your audio is processed in your browser and never uploaded.",
+  "analyticsTags": {
+    "clarity": "zy33fs00in",
+    "gtm": "GTM-KQPK6QT5",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "harmonygenerator.com"
+    }
   }
-],
-  "footerNote": "Harmony Generator is an independent site run by its owner and is not affiliated with any brand or product it names. Your audio is processed in your browser and never uploaded."
 }
