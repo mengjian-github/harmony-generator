@@ -234,9 +234,11 @@ function studioIntroActive() {
 
 async function handlePayWebhook(request, env) {
   const secret = env.PAYMENT_WEBHOOK_SECRET ?? env.STRIPE_WEBHOOK_SECRET;
-  if (!secret) return json({ error: "payment_not_connected" }, 503);
   const raw = await request.text();
-  if (!(await verifyStripeSignature(request, raw, secret))) return json({ error: "invalid_signature" }, 400);
+  // Signature first, always: a wrong signature — including when no signing
+  // secret is bound yet, so nothing can match — is a refusal the provider
+  // reads (400, no retry), never a route failure it would retry (503).
+  if (!secret || !(await verifyStripeSignature(request, raw, secret))) return json({ error: "invalid_signature" }, 400);
   let event;
   try { event = JSON.parse(raw); } catch { return json({ error: "invalid_payload" }, 400); }
   return fulfillStripeEvent(event, env);
