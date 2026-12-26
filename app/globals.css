@@ -229,6 +229,7 @@ h1, h2, h3, .hg-display {
 
 .hg-tool {
   background: var(--surface);
+  color: var(--text);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
   padding: clamp(16px, 2.5vw, 24px);
