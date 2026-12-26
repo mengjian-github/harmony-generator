@@ -210,6 +210,17 @@
       "navLabel": "Find a vocal's key",
       "lastModified": "2026-12-25",
       "canonical": "/guides/find-the-key-of-a-vocal/"
+    },
+    {
+      "path": "/guides/harmonize-a-recorded-vocal/",
+      "contentKey": "guides-harmonize-a-recorded-vocal",
+      "role": "guide",
+      "title": "How to Harmonize a Recorded Vocal: Step-by-Step",
+      "description": "Harmonize a recorded vocal step by step: confirm the key, add diatonic pitch-shifted layers, solo-check each part, and export a WAV in Harmony Generator.",
+      "index": true,
+      "navLabel": "Harmonize a Vocal",
+      "lastModified": "2026-12-26",
+      "canonical": "/guides/harmonize-a-recorded-vocal/"
     }
   ],
   "nav": [

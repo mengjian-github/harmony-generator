@@ -1,0 +1,151 @@
+{
+  "title": "How to Harmonize a Recorded Vocal: Step-by-Step",
+  "description": "Harmonize a recorded vocal step by step: confirm the key, add diatonic pitch-shifted layers, solo-check each part, and export a WAV in Harmony Generator.",
+  "h1": "How to Harmonize a Recorded Vocal",
+  "heroText": "You can harmonize a recorded vocal without singing it again by deriving harmony parts from the performance you already have. In Harmony Generator, that means loading one isolated, monophonic lead take, confirming its key, adding diatonic pitch-shifted layers, checking them in solo and in the stack, balancing them, and exporting the result as a WAV. The parts follow your original melody rather than a new composition, so the starting requirement is a clean single-voice recording. Open [Harmony Generator](/) when you are ready to work along, and keep this guide beside it.",
+  "ctas": [
+    {
+      "label": "Harmonize your vocal in the tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Find the key first",
+      "href": "/guides/find-the-key-of-a-vocal/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "input-preparation",
+      "title": "Step 1: Prepare the take and confirm the key",
+      "body": "Start with a bounce or recording that contains the lead voice and nothing competing with it. An isolated take does not need a dramatic room or a finished studio tone, but backing vocals, instrumental accompaniment, and prominent room ambience can all obscure the pitch information the detector and your ears rely on. If the harmony belongs under a chorus, take the chorus lead from your session rather than uploading the full mix and expecting the harmonizer to separate it. Trim away unrelated material if a long pause or an unrelated section makes auditioning awkward, while leaving natural breaths and musical spaces inside the phrase intact.",
+      "items": [
+        {
+          "title": "Load the take before making interval decisions",
+          "body": "In the tool's input area, choose your recording and wait for it to appear as the working source. Listen once without adding harmony. This first pass establishes what is actually on the file: pitch drift, breath noise, doubled notes in the recording, or an octave jump you had forgotten are much easier to identify before a second part draws attention to them. A clean pitch-shifted copy cannot decide that an accidental crack is stylistic, so begin with a performance whose phrasing you genuinely want repeated."
+        },
+        {
+          "title": "Read tonic, mode, and confidence together",
+          "body": "Check the detected key summary as three connected pieces of evidence. The tonic names the pitch the melody is treated as resolving toward; the mode tells the shifter whether to organize movement around a major or minor scale; and the confidence readout indicates how strongly the analysis supports that reading. A named key with low confidence is not a bad result, but it is a reason to listen more carefully. Compare the proposed tonic with the note on which phrases settle, and compare the proposed mode with the quality of the third in sustained melody notes."
+        },
+        {
+          "title": "Correct the key manually when listening disagrees",
+          "body": "Use the manual tonic and mode controls when your reference notes, phrase endings, or ear test give you better evidence than the automatic reading. Make the correction before adding several layers, because changing the key later can change how scale-based shifts behave throughout the stack. Do not rebuild the key around a single blue note or passing tone. For a fuller ear method and a worked ambiguity example, use the guide to [find the key of a vocal](/guides/find-the-key-of-a-vocal/), then return to the same take here."
+        }
+      ]
+    },
+    {
+      "id": "diatonic-intervals",
+      "title": "Step 2: Add diatonic intervals from the key",
+      "body": "A diatonic interval is measured by position in the confirmed scale, not by moving every note through the same fixed number of semitones. That distinction is what lets a third above follow the contour of a melody while adapting its distance to the notes available in the key. Add one layer first, choose its interval, and listen to a complete phrase. Only then add another part. Building upward from one verified voice makes it easier to hear whether a problem comes from the interval choice, the key setting, or the underlying performance.",
+      "items": [
+        {
+          "title": "Choose an interval for its role, not its label",
+          "body": "A third above often sits close enough to the lead to make a coherent duet, while a fifth below can give a broader foundation without crowding the melody's upper register. These are starting points, not rules. If the lead is already high, an upper third may become strained in sound or uncomfortably prominent; a lower part may serve the arrangement better. If two intervals seem equally plausible, audition them over the phrase ending first. A harmony that sounds impressive during motion can still pull against the resolution where the song needs to feel settled."
+        },
+        {
+          "title": "Understand what the layer keeps and what changes",
+          "body": "Every layer derives only from pitch-shifting your supplied audio. Timing, rests, consonant placement, phrase length, and lyrics stay attached to that performance; nothing is re-sung, newly composed, or generated as a different voice. That fidelity is also a constraint. If the lead delays a word, the harmony delays it too. If the lead breathes in an unusual place, the shifted part breathes with it. You are shaping another pitch track from the same event sequence, not directing an independent singer."
+        },
+        {
+          "title": "Treat chromatic color as a listening decision",
+          "body": "Real lead recordings contain bends, slides, scoops, and pitches outside the key signature. A diatonic setting gives the shifter a scale framework, but it does not turn every expressive inflection into a tidy textbook note. Listen for brief friction versus a sustained clash. Color that moves quickly into a stable chord tone may be part of the performance's character. A strong foreign pitch held over a cadence is more likely to reveal an interval choice that does not suit that moment, or a key setting that needs reconsideration."
+        }
+      ]
+    },
+    {
+      "id": "audition-and-worked-example",
+      "title": "Step 3: Audition the stack and solo-check each layer",
+      "body": "Play the full stack with the lead first so you hear the intended arrangement, then isolate each shifted layer against the solo vocal. Soloing with the lead still audible is more revealing than listening to a shifted track completely alone: it exposes where two voices fight for the same pitch center and where one lands on a note that undermines the chord implied by the melody. Use the per-part solo and mute controls to move between those two questions without changing your balance.",
+      "items": [
+        {
+          "title": "Check beginnings, landings, and transitions",
+          "body": "Do not judge only the sustained middle of a line. Listen to the first sung onset together, the note on which a phrase lands, and the silence after it. Because the source is shared, the parts should enter and leave in alignment, but pitch relationships at those moments still determine whether the harmony feels supportive. Then loop a short section containing a transition and compare two interval settings. Make one change at a time so you can identify which decision improved the sound."
+        },
+        {
+          "title": "Fix an out-of-key note with the shift interval",
+          "body": "When a layer produces a note that clashes in context, change its shift interval and replay the passage, or revisit the confirmed key if the same pitch class is implicated across settings. Never try to repair the result by editing, cutting, or re-cutting individual notes in the layer. That breaks the very correspondence you came for: one source performance mapped into another part. The useful adjustment is at the musical rule that generated the part, followed by listening again in context."
+        },
+        {
+          "title": "Worked example: a G-major phrase with three editable passes",
+          "body": "Suppose the isolated lead sings G4, B4, D5, C5, B4, A4, G4 over a phrase that resolves to G, and the confirmed setting is G major. An upward diatonic third produces the pitch correspondence B4, D5, F#5, E5, D5, C5, B4. Notice that the first interval is four semitones while the second-to-last movement from A4 to C5 spans a minor third: the notes follow scale positions, not one rigid semitone offset. A fifth-below pass on the same input corresponds to C4, E4, G4, F4, E4, D4, C4. Use those sequences as a pitch check against what you hear, then audition the three options rather than assuming the fuller stack is better.\n\nNow edit the example on paper and in your listening plan: replace the opening G4 with B4, so the melody begins higher and moves B4, D5, C5, B4, A4, G4. Recheck which upper layer sits comfortably in the arrangement and whether the lower layer now supports or muddies the opening. For a second edit, imagine a brief Bb4 inflection between A4 and the final G4. Keep G major in place for one pass and judge whether that inflection reads as blues color; do not rewrite the scale merely to make one ornament look tidy."
+        },
+        {
+          "title": "Limitations and troubleshooting for the example",
+          "body": "Written pitch sequences show the expected diatonic mapping for clean, named pitches; they cannot display slides between notes, breath noise, or the timbral side effects of shifting. If the exported or auditioned result sounds like an unshifted copy, first confirm that the layer is enabled, not bypassed, and audible in the mixer, then compare a passage where the lead holds a stable pitch. If a soloed layer sounds correct but the stack does not, bring back the other parts one at a time to locate the combination causing congestion. If every interval setting sounds sour at the same cadence, return to tonic and mode before adding more parts."
+        }
+      ]
+    },
+    {
+      "id": "mixer-ab-and-wav-export",
+      "title": "Step 4: Balance in the mixer, use A/B, and export WAV",
+      "body": "Once each part has passed a solo check, balance the harmony around the lead rather than trying to make every track equally loud. Use the per-part gain controls to put one supporting line forward and another further back, and use panning only as a placement decision that still leaves the center clear. Mute a part temporarily when you want to hear what it contributes; solo and mute are faster for diagnosing a mix than repeatedly changing every gain setting.",
+      "items": [
+        {
+          "title": "Use A/B and bypass to test the whole effect",
+          "body": "Compare the processed arrangement with the bypassed or dry reference at a similar perceived loudness. A louder result can seem better simply because it is louder, so let the comparison answer a musical question instead: do the harmony parts support the lead, or do they call attention to themselves at the wrong moments? A/B is also the quickest way to catch an overbuilt stack. If removing one layer makes the chorus clearer without losing its lift, leave it out."
+        },
+        {
+          "title": "Check peaks before committing",
+          "body": "Stacking pitch-shifted copies adds energy, even though each part is a copy of material you have already recorded. Watch the level behavior while the fullest phrase plays and use gain adjustments to keep the sum controlled rather than relying on the export to rescue an overcrowded balance. The mixer includes peak protection, but protection is not a substitute for a sensible balance. Recheck the chorus after your final gain or panning change, because a quiet verse can hide congestion that appears at full intensity."
+        },
+        {
+          "title": "Export and verify the processed WAV",
+          "body": "Export the processed audio as a WAV, then open that file in your DAW or another player and listen outside the live preview. Compare it with the dry take on a stable, sustained phrase. The verification you want is an audible pitch difference at the harmony layer positions, not merely a louder waveform or a file that plays from start to finish. A shifted part must sing the same words on the same rhythmic grid while holding a different pitch contour; if it matches the dry melody pitch for pitch, recheck layer settings and bypass state before using the export."
+        }
+      ]
+    },
+    {
+      "id": "pitch-shift-vs-another-pass",
+      "title": "Pitch-shifted layers versus recording another pass",
+      "body": "A derived layer preserves the performance's timing because its source is the lead recording itself. The syllable lengths, anticipations, late arrivals, rests, and releases that make the lead sit in your track are carried into the new pitch material. That makes this approach especially useful for tight choruses and fast wordy phrases, where two independently recorded performances can drift against each other even when the singer is experienced. It also means a derived harmony is rhythmically consistent by construction, though its pitch-shifted timbre still needs to suit the song.",
+      "items": [
+        {
+          "title": "Where a second recorded take has an advantage",
+          "body": "Recording another pass gives a human singer freedom to phrase differently. They can breathe earlier to create space, soften a consonant, choose a different vibrato, or deliberately delay an entrance against the lead. Those independent choices can make a real double or harmony feel less mechanically locked to the original. The cost is time and consistency: you must sing the correct pitches, maintain the same musical phrasing, and edit enough alignment without sanding away the feel of the performance."
+        },
+        {
+          "title": "Why manual note editing solves a different problem",
+          "body": "Copying the lead and editing individual notes in a DAW can work when you want to compose a part note by note and redraw its contour. It is slower, and every edited boundary becomes a place where timing, breaths, and vowel continuity can be disturbed. It also turns a performance-preserving workflow into a part-writing workflow. Use pitch-shifted diatonic layers when fidelity to the existing delivery is the priority; record or write independently when you specifically want the harmony to phrase against the lead."
+        },
+        {
+          "title": "A practical hybrid",
+          "body": "Use derived layers to find whether a harmony line helps the arrangement, then decide which parts deserve independent treatment. A close, locked third can remain derived because rhythmic agreement is an asset there. If you later record a singer for a wider answer phrase or a contrasting ending, keep the derived layers only where their exact alignment serves the contrast. You do not have to choose one method for the entire song."
+        }
+      ]
+    },
+    {
+      "id": "honest-limits",
+      "title": "Honest limits: what this approach cannot promise",
+      "body": "Monophonic isolated vocals work best because the tool can follow one melodic stream and apply pitch shifts to a clear source. Polyphonic input, such as two pitches sounding together inside the recording, and double-tracked input, where multiple performances overlap, are not reliably harmonized. The tool can warn you about input it considers unsuitable and may still let you continue; treating that continuation as permission to expect a clean result would be a mistake. Audition with skepticism, and prefer a clean stem over trying to recover an ambiguous recording.",
+      "items": [
+        {
+          "title": "No voice synthesis or cloning",
+          "body": "Harmony Generator does not invent a new singer, synthesize a vocal from lyrics, or clone a voice. The sound comes from your recording moved to other pitches, which is why timbre, articulation, and imperfections remain connected to that source. If you want a harmony that sounds like a different person or has independently phrased consonants, this is the wrong kind of tool rather than a setting you have missed."
+        },
+        {
+          "title": "Pitch-shift artifacts are possible",
+          "body": "Shifting audio changes pitch without replacing the recorded voice, and large or musically awkward shifts can sound more processed than subtle ones. That is another reason to audition intervals in context instead of stacking every available part. A harmony that is mathematically related to the scale can still sound artificial on a particular vowel or register. Your ears, not the interval label, decide whether it belongs in the production."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a diatonic third always move the voice by the same number of semitones?",
+      "answer": "No. A third is a relationship between scale positions, and consecutive thirds in a scale are not all the same size. Depending on where the melody note sits, a third above may span a major third or a minor third. That variation lets the harmony remain inside the confirmed scale instead of forcing every source note through one fixed chromatic transposition."
+    },
+    {
+      "question": "Can I use the exported parts to rehearse a choir arrangement?",
+      "answer": "Yes. A derived part gives you an in-scale line that sings the arrangement's exact words and rhythms, so singers can use it as a reference for pitch and placement. Treat it as a rehearsal model of those pitch relationships, not as a model of how independent voices might naturally breathe or phrase."
+    },
+    {
+      "question": "How do I get a suitable input from a session with drums and backing vocals?",
+      "answer": "In your recording software, solo the lead track or bus and export a separate audio file from the section you want to harmonize. Leave processing that is already part of the recorded tone if you like, but avoid a bounce that includes other tracks. If backing vocals share the lead track, record a clean lead pass or work from an earlier recording that contains only that voice."
+    },
+    {
+      "question": "Does my recording leave my device while I use Harmony Generator?",
+      "answer": "No. The core workflow runs locally in the browser, so the audio is processed on your device rather than uploaded for cloud harmonization. That also means you can audition and export again without signing in or feeding a credit balance."
+    }
+  ]
+}

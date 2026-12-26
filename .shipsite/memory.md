@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-26 · Restore the harmony tool's first-screen hierarchy, the alignment of its two track upload entries, and its navigation menu, as a layout-only fix within the current project's source code. — owner's words: "恢复和声工具的首屏层级、双音轨对齐及菜单" — examples, not rules: 仅按当前项目正式源代码做下述小范围修复; 仅做布局样式，不动音频逻辑和付费功能; 不要改部署及后台配置 — why: A broad base-reset change broke the title sizing, container layouts, dual-upload alignment and navigation visibility on the Harmony Generator homepage. (from owner)
 
 ## Never do
 _(none yet)_

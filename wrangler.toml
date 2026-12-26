@@ -19,6 +19,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_5b51996c-6b9"
 NEXT_PUBLIC_SITE_URL = "https://prj-5b51996c-6b9-harmony-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
