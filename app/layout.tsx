@@ -7,6 +7,10 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+// The homepage's own layout sheet (.hg-* placement, the header's mobile menu):
+// last so it lands last in the merged stylesheet and its breakpoints layer
+// over Tailwind's md: rules for the same elements.
+import "./harmony-tools.css";
 
 export const metadata = {
   // Native home pages can bypass PageRenderer. Stamp the shared layout once.
