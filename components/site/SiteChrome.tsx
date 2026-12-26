@@ -65,7 +65,7 @@ export function SiteHeader({
         </nav>
         <button
           type="button"
-          className="hg-quiet ml-auto !text-[var(--stage-text)] md:hidden"
+          className="hg-menu-btn ml-auto text-[var(--stage-text)] md:hidden"
           aria-expanded={open}
           aria-controls="hg-mobile-nav"
           onClick={() => setOpen(!open)}

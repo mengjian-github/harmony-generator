@@ -207,3 +207,64 @@ h1, h2, h3, .hg-display {
   background: var(--accent); color: var(--stage-text);
   font-size: 14px; font-weight: 700;
 }
+
+/* ---- First-screen layout: page center, title, tool panel, uploads, footer.
+   The base reset leaves the tool H1 at body size and pressed against the
+   header; these rules give it its size and top space (owner decision
+   orq_r1wf73j1fp, layout only). */
+.hg-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+#tool.hg-stage { padding-top: 32px; padding-bottom: 40px; }
+.hg-title, #hg-title {
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+.hg-lede { margin-top: 0; }
+
+.hg-tool {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: clamp(16px, 2.5vw, 24px);
+  display: grid;
+  gap: 18px;
+  margin-top: 10px;
+}
+.hg-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hg-drop { align-self: start; }
+.hg-sample { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hg-sample-note { color: var(--text-muted); }
+.hg-more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hg-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.hg-run { width: 100%; }
+@media (max-width: 640px) {
+  .hg-inputs, .hg-more-grid { grid-template-columns: 1fr; }
+}
+/* The progress line reuses the stage colour tokens as text only. */
+.hg-progress .hg-stage { background: none; padding: 0; }
+
+.hg-foot { background: var(--stage); color: var(--stage-text); padding: 40px 0 48px; }
+
+/* The header's menu button: like .hg-quiet but display comes from the
+   responsive utility classes, so it never forces inline-flex onto md:hidden
+   (no double navigation on desktop). */
+.hg-menu-btn {
+  align-items: center;
+  min-height: 44px;
+  background: none;
+  border: none;
+  padding: 0 4px;
+  color: inherit;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.hg-menu-btn:hover { text-decoration-thickness: 2px; }
+.hg-menu-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
