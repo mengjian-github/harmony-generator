@@ -1126,6 +1126,7 @@
   "contactEmail": "hello@harmonygenerator.com",
   "attribution": false,
   "analyticsTags": {
+    "ga4": "G-BVVH1V4WS3",
     "clarity": "zy33fs00in",
     "gtm": "GTM-KQPK6QT5",
     "plausible": {
