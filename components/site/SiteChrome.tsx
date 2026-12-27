@@ -94,22 +94,25 @@ export function SiteHeader({
           ))}
           <AccountArea />
         </nav>
-        <button
-          type="button"
-          className="hg-menu-btn ml-auto text-[var(--stage-text)] md:hidden"
-          aria-expanded={open}
-          aria-controls="hg-mobile-nav"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? t.menuClose : t.menuOpen}
-        </button>
+        <div className="ml-auto flex items-center gap-2 md:hidden">
+          <AccountArea />
+          <button
+            type="button"
+            className="hg-menu-btn text-[var(--stage-text)]"
+            aria-expanded={open}
+            aria-controls="hg-mobile-nav"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? t.menuClose : t.menuOpen}
+          </button>
+        </div>
       </div>
-      {open && (
-        <nav
-          id="hg-mobile-nav"
-          aria-label="Mobile"
-          className="border-t border-white/15 px-4 pb-4 pt-2 md:hidden"
-        >
+      <nav
+        id="hg-mobile-nav"
+        aria-label="Mobile"
+        hidden={!open}
+        className="border-t border-white/15 px-4 pb-4 pt-2 md:hidden"
+      >
           {nav.map((l) => (
             <Link
               key={l.href}
@@ -117,13 +120,11 @@ export function SiteHeader({
               aria-current={current(l.href) ? "page" : undefined}
               onClick={() => setOpen(false)}
               className="block py-2 text-[16px] text-[var(--stage-text)] underline-offset-4 hover:underline"
-            >
-              {l.label}
-            </Link>
-          ))}
-          <AccountArea layout="list" />
+          >
+            {l.label}
+          </Link>
+        ))}
         </nav>
-      )}
     </header>
   );
 }

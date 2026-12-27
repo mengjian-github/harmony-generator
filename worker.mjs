@@ -28,6 +28,13 @@ const cspManifestCache = new WeakMap();
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+import { checkoutHandoff } from "./lib/shipsite-checkout.mjs";
+
+// Inline checkout handoff: the buyer's click carries X-Shipsite-Checkout:
+// inline-v1; the kit relays it and turns JSON error answers into a same-origin
+// navigation to the pricing page instead of a raw error body.
+const handleApiWithCheckout = checkoutHandoff((request, env) =>
+  handleApi(request, env, new URL(request.url)));
 
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
@@ -219,7 +226,7 @@ export default {
     const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
     if (relayResponse) return relayResponse;
     if (url.pathname.startsWith("/api/")) {
-      const apiResponse = (await handleApi(request, env, url)) ??
+      const apiResponse = (await handleApiWithCheckout(request, env)) ??
         new Response(JSON.stringify({ error: "not_found" }), { status: 404, headers: { "Content-Type": "application/json; charset=utf-8" } });
       const apiHeaders = new Headers(apiResponse.headers);
       apiHeaders.set("X-Content-Type-Options", "nosniff");

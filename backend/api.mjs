@@ -18,6 +18,11 @@ async function readSession(request, env) {
   const m = cookie.match(/(?:^|;\s*)shipsite_session=([^;]+)/);
   if (!m) return null;
   const tokenHash = await sha256Hex(decodeURIComponent(m[1]));
+  // The kit creates shipsite_sessions lazily on first sign-in; a visitor who
+  // carries a stale cookie before that must not get a 500.
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS shipsite_sessions (id TEXT PRIMARY KEY, token_hash TEXT NOT NULL, user_sub TEXT NOT NULL, user_email TEXT, expires_at TEXT NOT NULL)"
+  ).run();
   const row = await env.DB.prepare(
     "SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash=?"
   ).bind(tokenHash).first();
@@ -89,11 +94,51 @@ async function grant(env, order) {
   return true;
 }
 
+// GET /api/pay/status: what the buyer's browser checks before it starts an
+// inline checkout — keys bound, which mode the charge runs in, this project's
+// id and the price ids checkout charges with. The Stripe product lookup is
+// cached for ten minutes so the click path stays fast.
+let productCache = null;
+async function handlePayStatus(request, env) {
+  const key = pickSecretKey(env);
+  const mode = key && /^sk_live_|^rk_live_/.test(key) ? "live" : key ? "test" : "setup";
+  let products = [];
+  if (key) {
+    if (productCache && Date.now() - productCache.at < 600000) products = productCache.ids;
+    else {
+      const { ok, data } = await stripeCall(key, "/products?limit=100&active=true");
+      if (ok) {
+        products = (data.data ?? [])
+          .filter((p) => p.metadata?.shipsite_project_id === env.SHIPSITE_PROJECT_ID)
+          .map((p) => p.default_price)
+          .filter(Boolean);
+        productCache = { at: Date.now(), ids: products };
+      }
+    }
+  }
+  return json({
+    keysBound: !!key,
+    mode,
+    checkoutReady: !!key,
+    project: env.SHIPSITE_PROJECT_ID ?? "",
+    products,
+  });
+}
+
 async function handlePayCheckout(request, env) {
   const key = pickSecretKey(env);
   if (!key) return json({ error: "payment_not_connected" }, 503);
   const session = await readSession(request, env);
-  if (!session) return json({ error: "auth_required" }, 401);
+  if (!session) {
+    // A signed-out buyer never meets a bare 401: hand them to sign-in with a
+    // return straight to this checkout, so the plan they picked still reaches
+    // Stripe's hosted page after the sign-in comes back (like /api/pay/portal).
+    const url = new URL(request.url);
+    return Response.redirect(
+      `${url.origin}/api/auth/google/start?returnTo=${encodeURIComponent(url.pathname + url.search)}`,
+      303,
+    );
+  }
   const url = new URL(request.url);
   // Both forms are accepted: `plan` is the published checkout link's form
   // (/api/pay/checkout?plan=studio, the link every pricing CTA points at),
@@ -461,6 +506,7 @@ export async function handleApi(request, env, url) {
   }
   if (path === "/api/auth/me") return handleAuthMe(request, env);
   if (path === "/api/auth/logout") return handleAuthLogout(request, env);
+  if (path === "/api/pay/status") return handlePayStatus(request, env);
   if (path === "/api/pay/checkout") return pageIfNavigation(request, await handlePayCheckout(request, env));
   if (path === "/api/pay/return") return handlePayReturn(request, env);
   if (path === "/api/pay/webhook") return handlePayWebhook(request, env);
