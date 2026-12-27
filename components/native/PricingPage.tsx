@@ -122,6 +122,12 @@ export default function PricingPage({
               ))}
             </div>
             <p className="hg-smallprint">
+              Hear it before you pay:{" "}
+              <Link href="/#tool">try the built-in demo on the homepage</Link> —
+              the same tool renders a real harmony from a synthesised sample,
+              free and without sign-up.
+            </p>
+            <p className="hg-smallprint">
               Prices are the regular monthly and yearly rates. Yearly billing
               saves 25% on Studio and 17% on Producer against twelve months at
               the regular monthly rate — that comparison is against the regular

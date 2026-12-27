@@ -46,6 +46,7 @@ export type HarmonyStrings = {
   downloadHint: string;
   playAria: string;
   startOver: string;
+  feedback: string;
   time: string;
 };
 
@@ -792,7 +793,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
         </div>
       )}
 
-      <div data-shipsite-result data-demo-result data-state={job === "ready" ? "result" : job === "error" ? "error" : job === "working" ? "working" : "empty"}>
+      <div data-capability="harmony-generator" data-operation="generate" data-shipsite-result data-demo-result data-state={job === "ready" ? "result" : job === "error" ? "error" : job === "working" ? "working" : "empty"}>
         {job === "ready" && result && (
           <div className="hg-result">
             <div className="hg-result-head">
@@ -858,6 +859,10 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
             <button type="button" className="ss-quiet hg-again" onClick={clearAll}>
               {s.startOver}
             </button>
+            <p className="hg-feedback hg-smallprint">
+              {s.feedback}
+              <a href="/contact">contact page</a>.
+            </p>
           </div>
         )}
         {job === "error" && !error && (

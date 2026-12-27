@@ -63,6 +63,7 @@ const primary = {
   harmonyDownloadHint: "Save this mix as a 16-bit, 44.1 kHz WAV file.",
   harmonyPlayAria: "Play or pause the harmony mix",
   harmonyStartOver: "Start over with a new take",
+  harmonyFeedback: "Did this work for your take? Tell us via the ",
   harmonyTime: "{current} / {total}",
   // Contact form
   contactName: "Your name",
@@ -150,6 +151,7 @@ export function harmonyStringsFor(language: string): HarmonyStrings {
     downloadHint: t.harmonyDownloadHint,
     playAria: t.harmonyPlayAria,
     startOver: t.harmonyStartOver,
+  feedback: t.harmonyFeedback,
     time: t.harmonyTime,
   };
 }
