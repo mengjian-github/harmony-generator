@@ -455,6 +455,33 @@ h1, h2, h3, .hg-display {
 
 /* Layout and interaction for the shared site navigation. */
 .hg-stage nav[aria-label="Main"] [data-shipsite-account="signed-in"] { background:var(--background,var(--surface,Canvas)); color:var(--text,CanvasText); border-radius:999px; }
+/* The dark stage header: keep signed-out account controls legible. The
+   sign-in pill must not use the navy --accent fill on the navy stage. */
+header.hg-stage nav[aria-label="Main"] [data-shipsite-account="signed-out"] > a,
+header.hg-stage nav[aria-label="Main"] [data-shipsite-account="signed-out"] > button,
+header.hg-stage nav[aria-label="Mobile"] [data-shipsite-account="signed-out"] > a,
+header.hg-stage nav[aria-label="Mobile"] [data-shipsite-account="signed-out"] > button {
+  --line: rgba(244, 241, 233, 0.45);
+  --text: var(--stage-text);
+}
+header.hg-stage nav[aria-label="Main"] [data-shipsite-account="signed-out"] > a[data-shipsite-google-login],
+header.hg-stage nav[aria-label="Mobile"] [data-shipsite-account="signed-out"] > a[data-shipsite-google-login],
+header.hg-stage nav[aria-label="Main"] [data-shipsite-account="signed-out"] > button[data-shipsite-google-login],
+header.hg-stage nav[aria-label="Mobile"] [data-shipsite-account="signed-out"] > button[data-shipsite-google-login] {
+  --accent: var(--amber);
+  --on-accent: #14202e;
+}
+header.hg-stage nav[aria-label="Main"] [data-shipsite-account="signed-out"] > a[data-shipsite-google-login]:hover,
+header.hg-stage nav[aria-label="Mobile"] [data-shipsite-account="signed-out"] > a[data-shipsite-google-login]:hover { --accent: #e89a1c; }
+/* Mobile list layout: give the signed-in account its own light panel so its
+   name, email and links stay readable on the dark stage. */
+header.hg-stage nav[aria-label="Mobile"] [data-shipsite-account="signed-in"] {
+  background: var(--background);
+  color: var(--text);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 8px;
+}
 header.hg-stage #hg-mobile-nav [data-shipsite-account] { min-width:0; grid-template-columns:minmax(0,1fr); box-sizing:border-box; }
 header.hg-stage #hg-mobile-nav [data-shipsite-account="signed-in"] { padding:8px; border-radius:var(--radius,12px); margin-block-start:8px; background:var(--background,var(--surface,Canvas)); color:var(--text,CanvasText); }
 header.hg-stage #hg-mobile-nav [data-shipsite-account] > * { min-width:0; box-sizing:border-box; overflow-wrap:anywhere; white-space:normal; }
