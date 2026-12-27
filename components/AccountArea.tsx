@@ -125,6 +125,8 @@ export type AccountAreaLabels = {
   google: string; email: string; emailLink: string; sent: string; retry: string; close: string;
   signIn: string;
   moreOptions?: string;
+  /** The dialog's line when only Google sign-in is offered. */
+  continueWithGoogle?: string;
   retrySignIn?: string;
   comingSoon: string;
   signOut: string;
