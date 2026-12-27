@@ -453,38 +453,76 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
   const ready = Boolean(takeA && takeB);
   const busy = job === "working";
 
-  const loadTake = useCallback(async (id: "a" | "b", file: File) => {
+  // The two decoders may finish independently. The mix belongs to one
+  // snapshot of both recordings and the current settings.
+  const files = useRef({ a: 0, b: 0 });
+  const mix = useRef(0);
+  const [reading, setReading] = useState({ a: false, b: false });
+  const [failedTake, setFailedTake] = useState<"a" | "b" | null>(null);
+  const invalidate = useCallback(() => {
+    mix.current++;
+    audioRef.current?.pause();
+    setResult(null);
+    setPlaying(false);
+    setPosition(0);
+    setDuration(0);
     setError(null);
+    setFailedTake(null);
+    setJob("idle");
+  }, []);
+
+  useEffect(() => () => {
+    files.current.a++;
+    files.current.b++;
+    mix.current++;
+  }, []);
+
+  const clearTake = useCallback((id: "a" | "b", resetPicker = true) => {
+    files.current[id]++;
+    invalidate();
+    if (id === "a") setTakeA(null);
+    else setTakeB(null);
+    const picker = id === "a" ? fileARef.current : fileBRef.current;
+    if (picker && resetPicker) picker.value = "";
+    setReading(v => ({ ...v, [id]: false }));
+  }, [invalidate]);
+
+  const loadTake = useCallback(async (id: "a" | "b", file: File) => {
+    clearTake(id, false);
+    const request = files.current[id];
+    setReading(v => ({ ...v, [id]: true }));
+    let probe: AudioContext | undefined;
     try {
       const bytes = await file.arrayBuffer();
+      if (request !== files.current[id]) return;
       const Ctor: typeof AudioContext =
         window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      const probe = new Ctor();
-      const buffer = await probe.decodeAudioData(bytes.slice(0));
-      void probe.close();
+      probe = new Ctor({ sampleRate: 44100 });
+      const buffer = await probe.decodeAudioData(bytes);
+      if (request !== files.current[id]) return;
       const take: Take = { id, name: fileNameOf(file), buffer };
       if (id === "a") setTakeA(take);
       else setTakeB(take);
-      // A new input invalidates any previous result — replace only on success.
-      setResult((old) => {
-        if (old) URL.revokeObjectURL(old.url);
-        return null;
-      });
-      setPlaying(false);
-      setPosition(0);
-      setDuration(buffer.duration);
     } catch {
+      if (request !== files.current[id]) return;
+      const picker = id === "a" ? fileARef.current : fileBRef.current;
+      if (picker) picker.value = "";
+      setFailedTake(id);
       setError(s.error);
       setJob("error");
+    } finally {
+      if (probe) void probe.close().catch(() => {});
+      if (request === files.current[id]) setReading(v => ({ ...v, [id]: false }));
     }
-  }, [s.error]);
+  }, [clearTake, s.error]);
 
   const loadSample = useCallback(() => {
-    setError(null);
+    clearTake("a");
+    clearTake("b");
     try {
       const Ctor: typeof AudioContext =
         window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      const probe = new Ctor();
+      const probe = new Ctor({ sampleRate: 44100 });
       const melody = writeTakeBuffer(probe, "melody", 8);
       const accompaniment = writeTakeBuffer(probe, "accompaniment", 8);
       void probe.close();
@@ -501,26 +539,17 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
       setError(s.error);
       setJob("error");
     }
-  }, [s.error]);
+  }, [clearTake, s.error]);
 
   const clearAll = useCallback(() => {
-    setTakeA(null);
-    setTakeB(null);
-    setResult((old) => {
-      if (old) URL.revokeObjectURL(old.url);
-      return null;
-    });
-    setJob("idle");
-    setError(null);
-    setPlaying(false);
-    setPosition(0);
-    setDuration(0);
-    if (fileARef.current) fileARef.current.value = "";
-    if (fileBRef.current) fileBRef.current.value = "";
-  }, []);
+    clearTake("a");
+    clearTake("b");
+  }, [clearTake]);
 
   const run = useCallback(async () => {
     if (!takeA || !takeB || busy) return;
+    invalidate();
+    const request = mix.current;
     setJob("working");
     setError(null);
     setProgress(0);
@@ -529,9 +558,11 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
     setPosition(0);
     try {
       const out = await generateHarmony(takeA, takeB, voices, keyMode, manualRoot, (fraction, current) => {
+        if (request !== mix.current) return;
         setProgress(fraction);
         setStage(current);
       });
+      if (request !== mix.current) return;
       const url = URL.createObjectURL(encodeWav(out.buffer));
       setResult((old) => {
         if (old) URL.revokeObjectURL(old.url);
@@ -541,10 +572,11 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
       setJob("ready");
       setProgress(1);
     } catch {
+      if (request !== mix.current) return;
       setJob("error");
       setError(s.error);
     }
-  }, [takeA, takeB, busy, voices, keyMode, manualRoot, s.error]);
+  }, [takeA, takeB, busy, voices, keyMode, manualRoot, s.error, invalidate]);
 
   // The audio element is created on demand and unmounted when the result goes away.
   useEffect(() => {
@@ -569,7 +601,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
     const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
-      void audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+      void audio.play().then(() => { if (audioRef.current === audio) setPlaying(true); }).catch(() => { if (audioRef.current === audio) setPlaying(false); });
     } else {
       audio.pause();
       setPlaying(false);
@@ -587,7 +619,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
     ? !takeA
       ? s.blendWaitA
       : s.blendWaitB
-    : s.blendLabel;
+    : s.blendReady;
 
   const stageLine =
     stage === 1
@@ -603,7 +635,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
   return (
     <div className="hg-tool" data-capability="harmony" data-operation="generate" data-state={job === "idle" ? "idle" : job}>
       <div className="hg-inputs">
-        <div className="hg-drop" data-testid="drop-a">
+        <div className="hg-drop" role="group" aria-label={s.takeALabel} data-testid="drop-a">
           <div className="hg-drop-head">
             <span className="hg-step" aria-hidden="true">1</span>
             <label htmlFor={takeAId}>{s.takeALabel}</label>
@@ -615,13 +647,13 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
               <button type="button" className="ss-quiet" onClick={() => fileARef.current?.click()}>
                 {s.replaceLabel}
               </button>
-              <button type="button" className="ss-quiet" onClick={() => { setTakeA(null); if (fileARef.current) fileARef.current.value = ""; }}>
+              <button type="button" className="ss-quiet" onClick={() => clearTake("a")}>
                 {s.clearLabel}
               </button>
             </div>
           ) : (
             <button type="button" className="ss-secondary hg-choose" onClick={() => fileARef.current?.click()}>
-              {s.chooseButton}
+              {reading.a ? s.stageRead : s.chooseButton}
             </button>
           )}
           <input
@@ -634,7 +666,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
           />
         </div>
 
-        <div className="hg-drop" data-testid="drop-b">
+        <div className="hg-drop" role="group" aria-label={s.takeBLabel} data-testid="drop-b">
           <div className="hg-drop-head">
             <span className="hg-step" aria-hidden="true">2</span>
             <label htmlFor={takeBId}>{s.takeBLabel}</label>
@@ -646,13 +678,13 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
               <button type="button" className="ss-quiet" onClick={() => fileBRef.current?.click()}>
                 {s.replaceLabel}
               </button>
-              <button type="button" className="ss-quiet" onClick={() => { setTakeB(null); if (fileBRef.current) fileBRef.current.value = ""; }}>
+              <button type="button" className="ss-quiet" onClick={() => clearTake("b")}>
                 {s.clearLabel}
               </button>
             </div>
           ) : (
             <button type="button" className="ss-secondary hg-choose" onClick={() => fileBRef.current?.click()}>
-              {s.chooseButton}
+              {reading.b ? s.stageRead : s.chooseButton}
             </button>
           )}
           <input
@@ -686,7 +718,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
                   name="hg-voices"
                   value={count}
                   checked={voices === count}
-                  onChange={() => setVoices(count)}
+                  onChange={() => { invalidate(); setVoices(count); }}
                 />
                 <span>{count}</span>
               </label>
@@ -698,7 +730,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
               <select
                 id={`${moreId}-key`}
                 value={keyMode}
-                onChange={(event) => setKeyMode(event.target.value)}
+                onChange={(event) => { invalidate(); setKeyMode(event.target.value); }}
               >
                 <option value="auto">{s.keyAuto}</option>
                 <option value="manual">{s.keyManual}</option>
@@ -710,7 +742,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
                 <select
                   id={`${moreId}-root`}
                   value={manualRoot}
-                  onChange={(event) => setManualRoot(Number(event.target.value))}
+                  onChange={(event) => { invalidate(); setManualRoot(Number(event.target.value)); }}
                 >
                   {KEY_NAMES.map((name, index) => (
                     <option key={name} value={index}>{name}</option>
@@ -725,7 +757,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
       {error && (
         <p className="hg-error" role="alert">
           {error}{" "}
-          <button type="button" className="ss-quiet" onClick={() => { setError(null); setJob(ready ? "idle" : "idle"); }}>
+          <button type="button" className="ss-quiet" onClick={() => (failedTake === "b" ? fileBRef : fileARef).current?.click()}>
             {s.tryAgain}
           </button>
         </p>
@@ -735,6 +767,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
         type="button"
         className="ss-primary hg-run"
         data-demo-run
+        disabled={!ready || busy}
         aria-disabled={!ready || busy}
         aria-busy={busy}
         onClick={() => { if (!ready) return; void run(); }}
@@ -764,7 +797,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
           <div className="hg-result">
             <div className="hg-result-head">
               <h3>{s.resultLabel}</h3>
-              <span className="hg-result-key">{result.key}</span>
+              <span className="hg-result-key">{s.keyLabel} · {result.key}</span>
             </div>
             <svg className="hg-wave" viewBox="0 0 600 96" role="img" aria-label={s.resultLabel} preserveAspectRatio="none">
               {(() => {
@@ -827,7 +860,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
             </button>
           </div>
         )}
-        {job === "error" && (
+        {job === "error" && !error && (
           <p className="hg-result-error" role="alert">
             {s.error}
           </p>
