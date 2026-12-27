@@ -32,10 +32,10 @@ export function SiteHeader({
   };
   return (
     <header className="hg-stage">
-      <div className="mx-auto flex max-w-[1180px] items-center gap-6 px-4 py-3 md:px-6">
+      <div className="mx-auto flex max-w-[1180px] items-center gap-2 px-3 py-3 sm:gap-4 sm:px-4 md:gap-6 md:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-[var(--stage-text)]"
+          className="flex min-w-0 shrink items-center gap-2.5 text-[var(--stage-text)]"
           aria-label={`${brand} home`}
         >
           {brandLogo ? (
@@ -48,7 +48,7 @@ export function SiteHeader({
               <rect x="23" y="12" width="4" height="9" rx="1.5" fill="var(--amber)" />
             </svg>
           )}
-          <span className="text-[19px] font-bold tracking-tight">{brand}</span>
+          <span className="min-w-0 text-[19px] font-bold leading-tight tracking-tight">{brand}</span>
         </Link>
         <nav aria-label="Main" className="ml-auto hidden items-center gap-8 md:flex">
           {nav.map((l) => (
@@ -65,7 +65,7 @@ export function SiteHeader({
         </nav>
         <button
           type="button"
-          className="hg-menu-btn ml-auto text-[var(--stage-text)] md:hidden"
+          className="hg-menu-btn ml-auto flex-shrink-0 whitespace-nowrap text-[var(--stage-text)] md:hidden"
           aria-expanded={open}
           aria-controls="hg-mobile-nav"
           onClick={() => setOpen(!open)}

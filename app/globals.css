@@ -453,3 +453,19 @@ h1, h2, h3, .hg-display {
   .hg-guide-prose {grid-area: prose}
 }
 
+/* Mobile header: the desktop nav gives way to the menu button, and the
+   brand never pushes the menu button past a 320px screen. */
+@media (max-width: 960px) {
+  header.hg-stage nav[aria-label="Main"] { display: none }
+  header.hg-stage .hg-menu-btn { display: inline-flex; visibility: visible }
+}
+@media (max-width: 22rem) {
+  header.hg-stage > div { gap: .5rem }
+  header.hg-stage a[aria-label] > span {
+    font-size: 1.02rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  header.hg-stage .hg-menu-btn { font-size: .9rem }
+}
+
