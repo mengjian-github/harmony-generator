@@ -28,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/guides/find-the-key-of-a-vocal/": GuidePage,
   "/guides/harmonize-a-recorded-vocal/": GuidePage,
+  "/methodology/": GuidePage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
