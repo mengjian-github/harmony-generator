@@ -453,3 +453,18 @@ h1, h2, h3, .hg-display {
   .hg-guide-prose {grid-area: prose}
 }
 
+/* Layout and interaction for the shared site navigation. */
+.hg-stage nav[aria-label="Main"] [data-shipsite-account="signed-in"] { background:var(--background,var(--surface,Canvas)); color:var(--text,CanvasText); border-radius:999px; }
+header.hg-stage #hg-mobile-nav [data-shipsite-account] { min-width:0; grid-template-columns:minmax(0,1fr); box-sizing:border-box; }
+header.hg-stage #hg-mobile-nav [data-shipsite-account="signed-in"] { padding:8px; border-radius:var(--radius,12px); margin-block-start:8px; background:var(--background,var(--surface,Canvas)); color:var(--text,CanvasText); }
+header.hg-stage #hg-mobile-nav [data-shipsite-account] > * { min-width:0; box-sizing:border-box; overflow-wrap:anywhere; white-space:normal; }
+header.hg-stage #hg-mobile-nav [data-shipsite-account] a { min-block-size:44px; }
+header.hg-stage #hg-mobile-nav { max-block-size:calc(100dvh - 88px); overflow-y:auto; overscroll-behavior:contain; }
+@media(max-width:960px) {
+  header.hg-stage nav[aria-label="Main"] { display:none; }
+  header.hg-stage .hg-menu-btn, header.hg-stage #hg-mobile-nav { display:block; }
+}
+@media(max-width:22rem) {
+  .hg-page header.hg-stage a[aria-label] > span { font-size:1rem; }
+  .hg-page header.hg-stage > div > a[aria-label] { gap:.375rem; }
+}
