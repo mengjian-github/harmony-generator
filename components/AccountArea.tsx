@@ -124,6 +124,9 @@ export function useAccount(): Account {
 export type AccountAreaLabels = {
   google: string; email: string; emailLink: string; sent: string; retry: string; close: string;
   signIn: string;
+  moreOptions?: string;
+  /** The dialog's line when only Google sign-in is offered. */
+  continueWithGoogle?: string;
   retrySignIn?: string;
   comingSoon: string;
   signOut: string;
@@ -137,7 +140,7 @@ export type AccountAreaLabels = {
 
 const ENGLISH: AccountAreaLabels = {
   google:"Continue with Google", email:"Email", emailLink:"Send sign-in link", sent:"Check your inbox for a sign-in link.", retry:"Could not send the link. Try again.", close:"Close",
-  signIn: "Sign in", retrySignIn: "Retry sign-in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
+  signIn: "Sign in", moreOptions: "More options", retrySignIn: "Retry sign-in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 
@@ -157,6 +160,7 @@ const look: Record<string, CSSProperties> = {
   list: { display: "grid", gap: "8px", width: "100%" },
   signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", cursor: "pointer" },
   disabled: { opacity: 0.6, cursor: "not-allowed" },
+  quiet: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 12px", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius-control, 10px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", cursor: "pointer" },
   trigger: { display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "40px", padding: "4px 10px 4px 4px", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "999px", background: "transparent", color: "var(--text, inherit)", font: "inherit", cursor: "pointer", maxWidth: "220px" },
   avatar: { flex: "0 0 auto", display: "inline-grid", placeItems: "center", width: "32px", height: "32px", borderRadius: "999px", overflow: "hidden", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontWeight: 700, fontSize: "0.875rem" },
   name: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
@@ -237,8 +241,20 @@ function ContinueHere({ here, options, googleReady, words }: {
     void start().catch(() => undefined);
     return () => { controller.abort(); sdk?.cancel(); };
   }, [visible, options.google, googleReady]);
+  const googleLink = (
+    <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" data-shipsite-signin="1" onClick={loginStarted}
+      style={{ ...look.signIn, justifyContent: "center" }}>{words.signIn}</a>
+  );
+  const openDialog = () => { modal.current?.show(); modal.current?.querySelector<HTMLElement>("a,input")?.focus({ preventScroll: true }); show(true); };
+  // The visible control is the Google sign-in itself when Google is ready; the email-link flow and,
+  // when Google is not the visible control, the Google option stay inside the dialog.
   return <>
-    <button type="button" style={look.signIn} onClick={() => { modal.current?.show(); modal.current?.querySelector<HTMLElement>("a,input")?.focus({preventScroll:true}); show(true); }}>{words.signIn}</button>
+    {googleLink ?? (
+      <button type="button" style={look.signIn} onClick={openDialog}>{words.signIn}</button>
+    )}
+    {googleLink && options.email && (
+      <button type="button" style={look.quiet} onClick={openDialog}>{words.moreOptions}</button>
+    )}
     <dialog ref={modal} aria-labelledby={title} onKeyDown={event=>{if(event.key==="Escape")modal.current?.close();}} onClose={() => {emailRequest.current?.abort(); emailRequest.current=null; setBusy(false); show(false); setMessage("");}}
       style={{position:"fixed",inset:0,margin:"auto",zIndex:1000,boxShadow:"0 8px 48px #0003",width:"min(23rem,90vw)",padding:"1.4rem",boxSizing:"border-box",border:0,borderRadius:18}}>
       <div style={{display:"grid",gap:16}}>
@@ -246,8 +262,7 @@ function ContinueHere({ here, options, googleReady, words }: {
           <strong id={title}>{words.signIn}</strong>
           <button type="button" aria-label={words.close} style={{border:0,borderRadius:"50%",width:36,height:36,background:"#f1f4f6",color:"#223344",fontSize:22,cursor:"pointer"}} onClick={() => modal.current?.close()}>&times;</button>
         </div>
-        {googleReady && <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted}
-          style={{...look.signIn,justifyContent:"center"}}>{words.google}</a>}
+        {!options.email && <p style={{ margin: 0 }}>{words.continueWithGoogle || words.signIn}</p>}
         {options.email && <form style={{display:"grid",gap:10}} onSubmit={async e=>{
           e.preventDefault();
           if (busy) return;
@@ -311,8 +326,8 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
               setRetrying(true);
               try { await refreshAccount(); } finally { setRetrying(false); }
             }}>{words.retrySignIn}</button>
-        ) : account.status === "signed-out" && account.options ? <ContinueHere here={here} options={account.options} googleReady={ready} words={words}/> : ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.signIn}</a>
+        ) : account.status === "signed-out" && ready ? <ContinueHere here={here} options={account.options ?? {}} googleReady={ready} words={words}/>
+          : account.status === "signed-out" && account.configUnavailable ? null
           : <button type="button" disabled data-shipsite-google-login="true" onClick={loginStarted} style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );

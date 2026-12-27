@@ -4,7 +4,7 @@
 // Pages pass brand, nav and footer data from lib/site-config.json (a server
 // file); this file never imports site-config itself.
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountArea } from "@/components/AccountArea";
@@ -26,12 +26,43 @@ export function SiteHeader({
   const t = uiStringsFor(config.language);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const head = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const bar = head.current;
+    const trigger = bar?.querySelector<HTMLButtonElement>(".hg-menu-btn");
+    if (!bar || !trigger) return;
+    const narrow = window.matchMedia("(max-width: 960px)");
+    const reset = () => {
+      setOpen(false);
+    };
+    const outside = (event: Event) => {
+      const node = event.target;
+      if (!(node instanceof Node)) return;
+      if (!trigger.contains(node) && !bar.querySelector("#hg-mobile-nav")?.contains(node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog[open]")) return;
+      if (trigger.getAttribute("aria-expanded") !== "true") return;
+      setOpen(false);
+      trigger.focus({ preventScroll: true });
+    };
+    narrow.addEventListener("change", reset);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      narrow.removeEventListener("change", reset);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
   const current = (href: string) => {
     const p = currentPath ?? pathname ?? "/";
     return href === "/" ? p === "/" : p.startsWith(href);
   };
   return (
-    <header className="hg-stage">
+    <header ref={head} className="hg-stage">
       <div className="mx-auto flex max-w-[1180px] items-center gap-6 px-4 py-3 md:px-6">
         <Link
           href="/"

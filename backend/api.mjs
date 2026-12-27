@@ -92,9 +92,18 @@ async function grant(env, order) {
 async function handlePayCheckout(request, env) {
   const key = pickSecretKey(env);
   if (!key) return json({ error: "payment_not_connected" }, 503);
-  const session = await readSession(request, env);
-  if (!session) return json({ error: "auth_required" }, 401);
   const url = new URL(request.url);
+  const session = await readSession(request, env);
+  if (!session) {
+    // A buyer without a session is sent to sign-in and comes straight back
+    // to this checkout with their chosen plan intact, then on to Stripe.
+    const back = url.pathname + url.search;
+    const signIn = `${url.origin}/api/auth/google/start?returnTo=${encodeURIComponent(back)}`;
+    if (request.headers.get("X-Shipsite-Checkout") === "inline-v1") {
+      return json({ redirect: signIn });
+    }
+    return Response.redirect(signIn, 303);
+  }
   // Both forms are accepted: `plan` is the published checkout link's form
   // (/api/pay/checkout?plan=studio, the link every pricing CTA points at),
   // `tier` + `period` the older form.
