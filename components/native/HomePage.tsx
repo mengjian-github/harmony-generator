@@ -3,6 +3,7 @@ import { harmonyStringsFor, uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { SiteEvents } from "@/components/SiteEvents";
 import HarmonyGenerator from "@/components/native/HarmonyGenerator";
+import ContactForm from "@/components/native/ContactForm";
 import { ProseSection, ProseFaq, inlineWithLinks } from "@/components/native/Prose";
 
 export default function HomePage({
@@ -35,6 +36,14 @@ export default function HomePage({
             <ProseSection key={section.id} section={section} />
           ))}
           {content.faq && content.faq.length > 0 && <ProseFaq faq={content.faq} />}
+          <section id="contact" className="hg-contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact Harmony Generator</h2>
+            <p className="hg-measure">
+              Questions about a render, a plan or your data? Send a message and we reply by
+              email.
+            </p>
+            <ContactForm email={config.contactEmail ?? undefined} />
+          </section>
           <section className="hg-closing">
             <p>
               <a className="ss-primary hg-closing-link" href="#tool">
