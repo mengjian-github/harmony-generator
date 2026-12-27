@@ -52,7 +52,7 @@ async function stripeCall(key, path, params) {
 const TIERS = {
   free: { name: "Free", price_usd: 0, limits: { max_harmony_parts: 4, max_file_length_minutes: 10, export_bit_depth: 16, export_sample_rate_khz: 44.1 } },
   studio: { name: "Studio", price_usd: 8, annual_usd: 72, limits: { max_harmony_parts: 6, max_file_length_minutes: 30, export_bit_depth: 24, export_sample_rate_khz: 96 } },
-  producer: { name: "Producer", price_usd: 20, annual_usd: 180, limits: { max_harmony_parts: 8, max_file_length_minutes: 120, export_bit_depth: 32, export_sample_rate_khz: 192 } },
+  producer: { name: "Producer", price_usd: 20, annual_usd: 200, limits: { max_harmony_parts: 8, max_file_length_minutes: 120, export_bit_depth: 32, export_sample_rate_khz: 192 } },
 };
 
 async function findProduct(key, env, tierId) {
@@ -133,6 +133,7 @@ async function handlePayCheckout(request, env) {
       if (off > 0) {
         const coupon = await stripeCall(key, "/coupons", {
           amount_off: String(off), currency: "usd", duration: "once", name: "Harmony Generator intro — first month $1",
+          redeem_by: String(Math.floor(Date.UTC(2027, 1, 1, 23, 59, 59) / 1000)),
         });
         if (coupon.ok) params["discounts[0][coupon]"] = coupon.data.id;
       }
@@ -296,8 +297,31 @@ const PLAN_TIERS = [
   { id: "studio", period: "monthly", price_usd: 1, price_anchor_usd: 8, regular_price_usd: 8, name: "Studio", features: TIERS.studio.limits },
   { id: "studio-annual", period: "annual", price_usd: 72, price_anchor_usd: 72, regular_price_usd: 72, name: "Studio (annual)", features: TIERS.studio.limits },
   { id: "producer", period: "monthly", price_usd: 20, price_anchor_usd: 20, regular_price_usd: 20, name: "Producer", features: TIERS.producer.limits },
-  { id: "producer-annual", period: "annual", price_usd: 180, price_anchor_usd: 180, regular_price_usd: 180, name: "Producer (annual)", features: TIERS.producer.limits },
+  { id: "producer-annual", period: "annual", price_usd: 200, price_anchor_usd: 200, regular_price_usd: 200, name: "Producer (annual)", features: TIERS.producer.limits },
 ];
+
+export async function handlePayStatus(request, env) {
+  const key = pickSecretKey(env);
+  const keysBound = Boolean(key);
+  const mode = key && /^(sk|rk)_live_/.test(key) ? "live" : "test";
+  const products = {};
+  if (keysBound) {
+    let startingAfter = "";
+    for (let page = 0; page < 10; page++) {
+      const res = await stripeCall(key, `/products?limit=100&active=true${startingAfter ? `&starting_after=${encodeURIComponent(startingAfter)}` : ""}`);
+      if (!res.ok) break;
+      for (const product of res.data?.data ?? []) {
+        const tier = product.metadata?.shipsite_tier_id;
+        if (product.metadata?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && tier) {
+          products[tier] = product.id;
+        }
+      }
+      if (!res.data?.has_more || !res.data?.data?.length) break;
+      startingAfter = res.data.data[res.data.data.length - 1].id;
+    }
+  }
+  return json({ keysBound, mode, project: env.SHIPSITE_PROJECT_ID ?? null, products });
+}
 
 async function handlePayPlan(request, env) {
   const session = await readSession(request, env);
@@ -465,6 +489,7 @@ export async function handleApi(request, env, url) {
   if (path === "/api/pay/return") return handlePayReturn(request, env);
   if (path === "/api/pay/webhook") return handlePayWebhook(request, env);
   if (path === "/api/pay/plan") return handlePayPlan(request, env);
+  if (path === "/api/pay/status") return handlePayStatus(request, env);
   if (path === "/api/pay/portal") {
     const response = await handlePayPortal(request, env);
     // A browser navigation from a signed-out visitor goes to sign-in and comes
