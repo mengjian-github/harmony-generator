@@ -440,7 +440,7 @@ async function handleAuthLogout(request, env) {
 // these, straight into shipsite_events with an "evs_" id. A browser POST
 // carrying one of these names is refused with 400 and stores nothing.
 const SERVER_ONLY_EVENTS = new Set([
-  "purchase", "refund", "paid_task", "checkout_started",
+  "purchase", "refund", "paid_task", "trial_task", "checkout_started",
   "checkout_completed", "checkout_expired", "payment_failed",
 ]);
 
