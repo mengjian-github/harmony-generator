@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     cpus: 2,
+    // Turbopack's plugin helper processes crash with SIGBUS on restricted
+    // build runners; running them as worker threads avoids the fork entirely.
+    turbopackPluginRuntimeStrategy: "workerThreads",
   },
   images: {
     unoptimized: true,
