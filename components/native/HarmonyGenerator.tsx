@@ -460,9 +460,19 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
   const mix = useRef(0);
   const [reading, setReading] = useState({ a: false, b: false });
   const [failedTake, setFailedTake] = useState<"a" | "b" | null>(null);
+  // The result's object URL lives here so it can be released exactly once,
+  // outside any state updater (a throwing updater must never break the session).
+  const resultUrlRef = useRef<string | null>(null);
+  const releaseResult = useCallback(() => {
+    if (resultUrlRef.current) {
+      try { URL.revokeObjectURL(resultUrlRef.current); } catch { /* already gone */ }
+      resultUrlRef.current = null;
+    }
+  }, []);
   const invalidate = useCallback(() => {
     mix.current++;
     audioRef.current?.pause();
+    releaseResult();
     setResult(null);
     setPlaying(false);
     setPosition(0);
@@ -470,7 +480,22 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
     setError(null);
     setFailedTake(null);
     setJob("idle");
-  }, []);
+  }, [releaseResult]);
+
+  // Safari can throw (a Script error, a detached picker, a blocked file dialog)
+  // synchronously inside the click handler. Catch it here so the session, the
+  // loaded takes and any existing result survive; the visitor retries in place.
+  const pickFile = useCallback((id: "a" | "b") => {
+    const picker = id === "a" ? fileARef.current : fileBRef.current;
+    try {
+      if (!picker) throw new Error("picker-unavailable");
+      picker.click();
+    } catch {
+      setFailedTake(id);
+      setError(s.error);
+      setJob("error");
+    }
+  }, [s.error]);
 
   useEffect(() => () => {
     files.current.a++;
@@ -518,29 +543,39 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
   }, [clearTake, s.error]);
 
   const loadSample = useCallback(() => {
-    clearTake("a");
-    clearTake("b");
     try {
       const Ctor: typeof AudioContext =
         window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!Ctor) throw new Error("audio-context-unavailable");
       const probe = new Ctor({ sampleRate: 44100 });
-      const melody = writeTakeBuffer(probe, "melody", 8);
-      const accompaniment = writeTakeBuffer(probe, "accompaniment", 8);
-      void probe.close();
+      let melody: AudioBuffer;
+      let accompaniment: AudioBuffer;
+      try {
+        melody = writeTakeBuffer(probe, "melody", 8);
+        accompaniment = writeTakeBuffer(probe, "accompaniment", 8);
+      } finally {
+        // Safari rejects close() on a context with nothing queued; the rejection
+        // must never surface as an uncaught "Script error".
+        void probe.close().catch(() => {});
+      }
+      // Only after both buffers exist do we touch state: a failed sample load
+      // keeps the visitor's takes, edits and last result untouched.
+      clearTake("a");
+      clearTake("b");
       setTakeA({ id: "a", name: "melody.wav", buffer: melody });
       setTakeB({ id: "b", name: "accompaniment.wav", buffer: accompaniment });
-      setResult((old) => {
-        if (old) URL.revokeObjectURL(old.url);
-        return null;
-      });
+      setFailedTake(null);
+      releaseResult();
+      setResult(null);
       setPlaying(false);
       setPosition(0);
       setDuration(melody.duration);
     } catch {
+      setFailedTake(null);
       setError(s.error);
       setJob("error");
     }
-  }, [clearTake, s.error]);
+  }, [clearTake, s.error, releaseResult]);
 
   const clearAll = useCallback(() => {
     clearTake("a");
@@ -549,7 +584,10 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
 
   const run = useCallback(async () => {
     if (!takeA || !takeB || busy) return;
-    invalidate();
+    // The previous result stays on screen until a new one is ready: a failed
+    // run keeps the visitor's file, edits and last export.
+    mix.current += 1;
+    audioRef.current?.pause();
     const request = mix.current;
     setJob("working");
     setError(null);
@@ -565,19 +603,20 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
       });
       if (request !== mix.current) return;
       const url = URL.createObjectURL(encodeWav(out.buffer));
-      setResult((old) => {
-        if (old) URL.revokeObjectURL(old.url);
-        return { url, buffer: out.buffer, key: out.key, peaks: out.peaks };
-      });
+      releaseResult();
+      resultUrlRef.current = url;
+      setResult({ url, buffer: out.buffer, key: out.key, peaks: out.peaks });
       setDuration(out.buffer.duration);
       setJob("ready");
       setProgress(1);
     } catch {
       if (request !== mix.current) return;
-      setJob("error");
+      // Keep the last result's download available; retry happens in place
+      // without re-uploading, and no paid action is re-run.
       setError(s.error);
+      setJob(resultUrlRef.current ? "ready" : "error");
     }
-  }, [takeA, takeB, busy, voices, keyMode, manualRoot, s.error, invalidate]);
+  }, [takeA, takeB, busy, voices, keyMode, manualRoot, s.error, releaseResult]);
 
   // The audio element is created on demand and unmounted when the result goes away.
   useEffect(() => {
@@ -596,7 +635,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
     };
   }, [result]);
 
-  useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
+  useEffect(() => () => releaseResult(), [releaseResult]);
 
   const togglePlay = useCallback(() => {
     const audio = audioRef.current;
@@ -645,7 +684,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
             <div className="hg-file">
               <span className="hg-file-name" title={takeA.name}>{takeA.name}</span>
               <span className="hg-file-meta">{formatTime(takeA.buffer.duration)}</span>
-              <button type="button" className="ss-quiet" onClick={() => fileARef.current?.click()}>
+              <button type="button" className="ss-quiet" onClick={() => pickFile("a")}>
                 {s.replaceLabel}
               </button>
               <button type="button" className="ss-quiet" onClick={() => clearTake("a")}>
@@ -653,7 +692,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
               </button>
             </div>
           ) : (
-            <button type="button" className="ss-secondary hg-choose" onClick={() => fileARef.current?.click()}>
+            <button type="button" className="ss-secondary hg-choose" data-primary-upload onClick={() => pickFile("a")}>
               {reading.a ? s.stageRead : s.chooseButton}
             </button>
           )}
@@ -663,7 +702,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
             className="hg-file-input"
             type="file"
             accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac"
-            onChange={(event) => { const file = event.target.files?.[0]; if (file) void loadTake("a", file); }}
+            onChange={(event) => { try { const file = event.target.files?.[0]; if (file) void loadTake("a", file).catch(() => {}); } catch { setFailedTake("a"); setError(s.error); setJob("error"); } }}
           />
         </div>
 
@@ -676,7 +715,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
             <div className="hg-file">
               <span className="hg-file-name" title={takeB.name}>{takeB.name}</span>
               <span className="hg-file-meta">{formatTime(takeB.buffer.duration)}</span>
-              <button type="button" className="ss-quiet" onClick={() => fileBRef.current?.click()}>
+              <button type="button" className="ss-quiet" onClick={() => pickFile("b")}>
                 {s.replaceLabel}
               </button>
               <button type="button" className="ss-quiet" onClick={() => clearTake("b")}>
@@ -684,7 +723,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
               </button>
             </div>
           ) : (
-            <button type="button" className="ss-secondary hg-choose" onClick={() => fileBRef.current?.click()}>
+            <button type="button" className="ss-secondary hg-choose" data-primary-upload onClick={() => pickFile("b")}>
               {reading.b ? s.stageRead : s.chooseButton}
             </button>
           )}
@@ -694,7 +733,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
             className="hg-file-input"
             type="file"
             accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac"
-            onChange={(event) => { const file = event.target.files?.[0]; if (file) void loadTake("b", file); }}
+            onChange={(event) => { try { const file = event.target.files?.[0]; if (file) void loadTake("b", file).catch(() => {}); } catch { setFailedTake("b"); setError(s.error); setJob("error"); } }}
           />
         </div>
       </div>
@@ -758,7 +797,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
       {error && (
         <p className="hg-error" role="alert">
           {error}{" "}
-          <button type="button" className="ss-quiet" onClick={() => (failedTake === "b" ? fileBRef : fileARef).current?.click()}>
+          <button type="button" className="ss-quiet" onClick={() => { if (failedTake) { pickFile(failedTake); } else { void run().catch(() => {}); } }}>
             {s.tryAgain}
           </button>
         </p>
@@ -771,7 +810,7 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
         disabled={!ready || busy}
         aria-disabled={!ready || busy}
         aria-busy={busy}
-        onClick={() => { if (!ready) return; void run(); }}
+        onClick={() => { if (!ready) return; void run().catch(() => {}); }}
       >
         {busy ? s.working : primaryLabel}
       </button>
