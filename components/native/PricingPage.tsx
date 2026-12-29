@@ -6,6 +6,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import CheckoutLink from "./CheckoutLink";
 import CheckoutStatusNotice from "./CheckoutStatusNotice";
+import PlanCards from "./PlanCards";
 
 // Every tier for sale gets its own checkout link on the pricing page, monthly
 // and annual alike (each set is in the page's HTML; the billing choice only
@@ -89,6 +90,8 @@ export default function PricingPage({
             ) : null}
           </div>
         </section>
+
+        <PlanCards />
 
         {content.sections.map((section) => (
           <section key={section.id} id={section.id} className="hg-prose-band">
