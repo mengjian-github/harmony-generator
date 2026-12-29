@@ -20,7 +20,7 @@ const PLAN_CTA_HREF: Record<string, string> = {
 };
 
 const PLAN_CTA_LABEL: Record<string, string> = {
-  studio: "Get Studio — $1 first month, then $8/mo",
+  studio: "Get Studio",
   "studio-annual": "Get Studio annual — $72/year",
   producer: "Get Producer — $20/mo",
   "producer-annual": "Get Producer annual — $200/year",
@@ -133,11 +133,10 @@ export default function PricingPage({
             <p className="hg-smallprint">
               Prices are the regular monthly and yearly rates. Yearly billing
               saves 25% on Studio and 17% on Producer against twelve months at
-              the regular monthly rate — that comparison is against the regular
-              prices, not the intro offer. Over Studio&apos;s actual first
-              introductory year — $1, then eleven months at the regular monthly
-              rate, $89 in all — the annual button above still comes out $17
-              ahead.
+              the regular monthly rate — that comparison is against the regular prices, not the intro offer. Over Studio&apos;s actual
+              first introductory year — the intro month at its intro price,
+              then eleven months at the regular monthly rate, $89 in all — the
+              annual button above still comes out $17 ahead.
             </p>
             <p className="hg-smallprint">
               Monthly and yearly billing both start in checkout; you can switch

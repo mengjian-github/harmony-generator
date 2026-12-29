@@ -51,7 +51,7 @@ function plans(annual: boolean): Plan[] {
       ],
       cta: annual
         ? { label: "Get Studio annual — $72/year", href: "/api/pay/checkout?plan=studio-annual", product: "studio-annual" }
-        : { label: "Get Studio — $1 first month, then $8/mo", href: "/api/pay/checkout?plan=studio", product: "studio" },
+        : { label: "Get Studio", href: "/api/pay/checkout?plan=studio", product: "studio" },
     },
     {
       id: "producer",
