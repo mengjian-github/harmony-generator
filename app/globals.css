@@ -49,6 +49,7 @@
   --text-muted: #56513f;
   --line: #6b6455;
   --hairline: #ddd6c2;
+  --space-section: clamp(28px, 4vw, 52px);
   --accent: #12233a;
   --accent-hover: #1c3454;
   --accent-active: #0b1830;
@@ -110,6 +111,23 @@ h1, h2, h3, .hg-display {
 .hg-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 .hg-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
+/* ---- Pricing: billing toggle and the three plan cards, side by side. */
+.hg-plan-head { display: flex; justify-content: center; margin-block-start: var(--space-section); }
+.hg-billing-toggle { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--surface); }
+.hg-billing-toggle button { border: 0; background: none; font: inherit; font-weight: 600; padding: .42rem 1.05rem; border-radius: 999px; cursor: pointer; color: var(--text-muted); min-height: 40px; }
+.hg-billing-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.hg-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; margin-block-start: 16px; }
+.hg-plan-card { position: relative; display: flex; flex-direction: column; gap: .7rem; padding: 1.4rem 1.3rem; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-control); }
+.hg-plan-card-popular { border: 2px solid var(--accent); box-shadow: 0 10px 24px rgba(18, 35, 58, .10); }
+.hg-plan-badge { position: absolute; top: -12px; left: 1.2rem; background: var(--accent); color: var(--on-accent); font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: .2rem .6rem; border-radius: 999px; }
+.hg-plan-card h2 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+.hg-plan-price { margin: 0; font-size: 2rem; font-weight: 750; line-height: 1.1; color: var(--accent); }
+.hg-plan-price span { font-size: 1rem; font-weight: 500; color: var(--text-muted); }
+.hg-plan-note { margin: 0; font-size: .86rem; color: var(--text-muted); }
+.hg-plan-card ul { margin: 0; padding-left: 1.15rem; display: grid; gap: .4rem; font-size: .95rem; color: var(--text); }
+.hg-plan-card .hg-btn { margin-top: auto; }
+@media (max-width: 860px) { .hg-plan-grid { grid-template-columns: 1fr; } }
+
 .hg-quiet {
   display: inline-flex; align-items: center; min-height: 44px;
   background: none; border: none; padding: 0 4px;
@@ -168,7 +186,7 @@ h1, h2, h3, .hg-display {
 .hg-status[data-tone="error"] { color: var(--bad); }
 
 /* ---- Sections and prose measure. */
-.hg-section { padding: 56px 0; }
+.hg-section { padding: var(--space-section) 0; }
 .hg-measure { max-width: 72ch; }
 
 /* ---- Tables. */
@@ -243,7 +261,7 @@ h1, h2, h3, .hg-display {
 .hg-sample-note { color: var(--text-muted); }
 .hg-more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .hg-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
-.hg-run { width: 100%; }
+.hg-run { display: flex; width: fit-content; margin-inline: auto; }
 @media (max-width: 640px) {
   .hg-inputs, .hg-more-grid { grid-template-columns: 1fr; }
 }
@@ -330,7 +348,8 @@ h1, h2, h3, .hg-display {
 #tool .hg-again { justify-self: start; padding-inline: 0 }
 #tool .hg-lede.hg-measure { color: #eef1f6; font-size: 1rem; line-height: 1.62; margin: 1.4rem 0 0; text-wrap: pretty }
 .hg-page .hg-body.hg-shell { max-inline-size: 54rem }
-.hg-page .hg-body .hg-section { padding-block: clamp(28px,4vw,52px); border-bottom: 1px solid #d7d3c7 }
+.hg-page .hg-prose-band { padding-block: var(--space-section) }
+.hg-page .hg-body .hg-section { padding-block: var(--space-section); border-bottom: 1px solid #d7d3c7 }
 .hg-page .hg-body .hg-section h2 {
   font-weight: 700; font-size: clamp(1.5rem,2.3vw,2.1rem); line-height: 1.22;
   letter-spacing: -.02em; margin: 0 0 .85rem; text-wrap: balance;
@@ -341,7 +360,7 @@ h1, h2, h3, .hg-display {
 .hg-page .hg-section :is(p,dd) { margin: 0; text-wrap: pretty }
 .hg-page .hg-section a { color: #774807; text-decoration: underline; text-underline-offset: .18em }
 .hg-page .hg-table-wrap { overflow-x: auto; margin-block-start: 1.25rem }
-.hg-page .hg-contact { padding-block: clamp(28px,4vw,52px); border-bottom: 1px solid #d7d3c7 }
+.hg-page .hg-contact { padding-block: var(--space-section); border-bottom: 1px solid #d7d3c7 }
 .hg-page .hg-contact h2 {
   font-weight: 700; font-size: clamp(1.5rem,2.3vw,2.1rem); line-height: 1.22;
   letter-spacing: -.02em; margin: 0 0 .85rem; text-wrap: balance;
