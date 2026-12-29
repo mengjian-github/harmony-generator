@@ -51,8 +51,8 @@ async function stripeCall(key, path, params) {
 
 const TIERS = {
   free: { name: "Free", price_usd: 0, limits: { max_harmony_parts: 4, max_file_length_minutes: 10, export_bit_depth: 16, export_sample_rate_khz: 44.1 } },
-  studio: { name: "Studio", price_usd: 8, annual_usd: 72, limits: { max_harmony_parts: 6, max_file_length_minutes: 30, export_bit_depth: 24, export_sample_rate_khz: 96 } },
-  producer: { name: "Producer", price_usd: 20, annual_usd: 200, limits: { max_harmony_parts: 8, max_file_length_minutes: 120, export_bit_depth: 32, export_sample_rate_khz: 192 } },
+  studio: { name: "Studio", price_usd: 8, annual_usd: 72, limits: { max_harmony_parts: 6, max_file_length_minutes: 30, export_bit_depth: 24, export_sample_rate_khz: 44.1 } },
+  producer: { name: "Producer", price_usd: 20, annual_usd: 200, limits: { max_harmony_parts: 8, max_file_length_minutes: 120, export_bit_depth: 32, export_sample_rate_khz: 96 } },
 };
 
 async function findProduct(key, env, tierId) {
