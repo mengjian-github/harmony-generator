@@ -78,6 +78,17 @@ export type PageContent = {
   hero?: PageImage;
   gallery?: PageImage[];
   videos?: PageVideo[];
+  /** Guide pages that open with the full working tool (h1, one short hint, tool, worked example). */
+  tool?: boolean;
+  /** The editable worked example rendered just below the tool: a real input, its
+   *  checked output, the honest limitations and the fixes for known failures. */
+  workedExample?: {
+    title: string;
+    intro: string;
+    steps: { title: string; body: string }[];
+    limitations: string[];
+    troubleshooting: { title: string; body: string }[];
+  };
 };
 
 const YOUTUBE_ID = /^[\w-]{11}$/;

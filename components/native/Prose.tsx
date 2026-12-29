@@ -16,6 +16,13 @@ export function inlineWithLinks(text: string): ReactNode[] {
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (!match) return <span key={index}>{part}</span>;
     const [, label, href] = match;
+    if (href.startsWith("#")) {
+      return (
+        <a key={index} href={href}>
+          {label}
+        </a>
+      );
+    }
     if (href.startsWith("/")) {
       return (
         <Link key={index} href={href}>
