@@ -11,6 +11,10 @@ type Plan = {
   id: string;
   name: string;
   price: string;
+  /** Regular price, struck through beside an intro price. */
+  regular?: string;
+  /** What the plan bills at after the intro period. */
+  then?: string;
   note?: string;
   features: string[];
   popular?: boolean;
@@ -33,7 +37,9 @@ function plans(annual: boolean): Plan[] {
     {
       id: "studio",
       name: "Studio",
-      price: annual ? "$72/yr" : "$8/mo",
+      price: annual ? "$72/yr" : "$1",
+      regular: annual ? undefined : "$8",
+      then: annual ? undefined : "then $8/mo",
       note: annual
         ? "Saves 25% against twelve months at the monthly rate."
         : "Intro: $1 first month, monthly billing, new customers.",
@@ -86,7 +92,13 @@ export default function PlanCards() {
           >
             {plan.popular ? <span className="hg-plan-badge">Most popular</span> : null}
             <h2>{plan.name}</h2>
-            <p className="hg-plan-price">{plan.price}</p>
+            <p className="hg-plan-price">
+              {plan.price}
+              {plan.regular ? (
+                <s className="hg-plan-regular">{plan.regular}</s>
+              ) : null}
+            </p>
+            {plan.then ? <p className="hg-plan-note">{plan.then}</p> : null}
             {plan.note ? <p className="hg-plan-note">{plan.note}</p> : null}
             <ul>
               {plan.features.map((feature) => (
