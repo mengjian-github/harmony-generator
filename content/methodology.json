@@ -164,7 +164,7 @@
         },
         {
           "title": "Balance each part and export WAV",
-          "body": "Set gain and pan one part at a time, A/B against bypass, and leave peak protection on. Export WAV when the exported preview balance is the one you want, then bring that file into your arrangement if you are finishing the song elsewhere. Processing is local in your browser, and your audio never leaves the device; the [privacy page](/privacy/) states the site's handling policy. Return to the [Harmony Generator](/) whenever you are ready to try another take."
+          "body": "Set gain and pan one part at a time, A/B against bypass, and leave peak protection on. Export WAV when the exported preview balance is the one you want, then bring that file into your arrangement if you are finishing the song elsewhere. If your take has a title or notes you want to keep with the file, name the export before you download it, because the tool does not rewrite your recording's own file metadata. Return to the [Harmony Generator](/) whenever you are ready to try another take."
         }
       ]
     }

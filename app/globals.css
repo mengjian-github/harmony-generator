@@ -317,7 +317,7 @@ h1, h2, h3, .hg-display {
 #tool .hg-key .select-wrap { width: 100%; min-width: 0 }
 #tool .hg-key select { width: 100%; min-height: 44px; line-height: 1.4; font-size: 1rem }
 #tool .hg-key-manual { margin-top: .55rem }
-#tool .hg-run:disabled { color: #384c60; background: #e6ebef; opacity: 1; cursor: not-allowed; border-color: transparent }
+#tool .hg-run:disabled, #tool .hg-run[aria-disabled="true"] { background: var(--accent); color: var(--on-accent); opacity: .55; cursor: not-allowed; border-color: transparent }
 #tool .hg-tool [data-shipsite-result]:empty { display: none }
 #tool .hg-result { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; padding-block-start: 1.1rem; border-block-start: 1px solid var(--hairline) }
 #tool .hg-result-head, #tool .hg-result-actions { display: flex; flex-wrap: wrap; gap: .7rem 1.25rem; align-items: center }
