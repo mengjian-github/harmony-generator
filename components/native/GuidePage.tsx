@@ -59,7 +59,7 @@ export default function GuidePage({
           </header>
         </div>
         {content.tool && (
-          <section className="hg-stage" aria-label="Harmony Generator">
+          <section id="tool" tabIndex={-1} className="hg-stage" aria-label="Harmony Generator">
             <div className="hg-shell">
               <HarmonyGenerator s={harmonyStringsFor(config.language)} />
             </div>

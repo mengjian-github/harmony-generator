@@ -2,7 +2,7 @@
   "title": "Pitch Shifted Vocals: From One Take to Clean Harmony",
   "description": "What pitch shifted vocals are, why shifted voices sound thin, shrill or out of key, and how to build clean diatonic harmony from one solo take in your browser.",
   "h1": "Pitch Shifted Vocals: What They Are and How to Make Them Clean",
-  "heroText": "Pitch shifted vocals are copies of one isolated vocal take whose notes move by a fixed interval while timing, lyrics, rests and phrasing stay untouched. Pitch is the only thing the shift itself is supposed to change. That simple definition explains both why shifted voices can make convincing harmony and why they can turn thin, shrill or out of key. This guide shows how to build a diatonic harmony stack from a solo take, check a worked example in G major, and correct problems in an order that avoids chasing the wrong cause. You can try each step in [Harmony Generator](/), which processes the vocal in your browser.",
+  "heroText": "Pitch shifted vocals let you hear a performance at a different pitch while keeping its recognizable words and gestures. A harmony effect puts related notes beside the original line. This guide explains why some shifts sound convincing, why others get thin and how to check a browser blend against the song.",
   "ctas": [
     {
       "label": "Open the harmony generator",
@@ -17,170 +17,170 @@
   "sections": [
     {
       "id": "what-pitch-shifting-changes",
-      "title": "Pitch shifted vocals change notes, not the performance's shape",
-      "body": "Imagine duplicating a recorded melody and moving the duplicate up or down. If the singer originally held a word for a long phrase, the copy holds it for the same phrase. If the original contains a breath, a rest or a late entrance, those events stay in place. A fixed shift moves every selected note by the same interval, although a diatonic setting can choose different semitone distances to remain inside a scale. The result is another vocal line derived from the same performance, not a new singer interpreting the melody.",
+      "title": "What moves when a voice changes pitch",
+      "body": "A singer holds a vowel for a moment and then closes the word. In a recording you can hear a pitched sound, the changing shape of the vowel and a short consonant at the end. Moving the pitch affects those details in different ways. A sustained sound may take on a new color. The unpitched noise at the end can turn into a second hiss. Listen to those moments separately when you evaluate pitch shifted vocals.",
       "items": [
         {
-          "title": "Why the untouched rhythm is useful for harmony",
-          "body": "Two parts that share consonants, word endings and rests can lock together without manual alignment. The lower or upper copy answers the lead with the same syllabic motion, which is why a shifted voice often reads immediately as harmony rather than as a separately performed part. That synchronization is also a limitation: a shifted duplicate will not create the phrasing differences, independent entrances or dynamic decisions of another singer."
+          "title": "Pitch is a relationship",
+          "body": "A shift of one semitone moves a note to the neighboring key on a piano, counting both white and black keys. A shift of twelve semitones changes the pitch by an octave. A fixed shifter uses the same ratio throughout the recording. The distance in semitones stays steady even as the original pitch rises or falls."
         },
         {
-          "title": "What the shift does not promise",
-          "body": "Changing pitch does not make a recording monophonic, repair an uncertain key or remove harshness from the source. It also does not decide which interval is musically appropriate. Those are musical and mixing decisions you make around the shift. Start with the cleanest solo take you have, and treat a clean result as a collaboration between suitable input, correct scale settings and restrained interval choices."
+          "title": "A harmony includes another voice",
+          "body": "A transposed solo moves the whole performance to a different register. If a singer is deciding which register is comfortable, use that version to try the new height before a recording session. For a supporting part, listen to the relationship between the shifted sound and the unaltered singer. A harmony keeps a reference line and adds other notes beside it. That difference matters when you use pitch shifted vocals in a mix. You may like the sound of a voice by itself and still dislike the interval it makes against the original."
         }
       ]
     },
     {
       "id": "shift-formants-and-stretching",
-      "title": "Keep pitch shifting, formant shifting and time stretching separate",
-      "body": "Many unnatural vocal results are diagnosed with the wrong name. A note is not merely 'too high' in a way that one control can fix; you need to know whether pitch, vocal-tract timbre or duration changed. These three operations answer different questions and can be combined, but confusing them makes troubleshooting much harder.",
+      "title": "Separate pitch, vowel color and duration",
+      "body": "Think about the difference between a high note sung by a familiar person and the same note sung by someone else. Pitch accounts for part of what you hear. The resonances that shape the vowel and the timing of the performance contribute too. When pitch shifted vocals sound unfamiliar, identify which of those properties changed before you decide what needs fixing.",
       "items": [
         {
-          "title": "Pitch shifting moves the notes",
-          "body": "A pitch shift raises or lowers the pitch of the vocal while leaving its length unchanged. The lyrics still arrive at the same moments. Use it when you want a harmony note above or below the melody and want that note to occupy the original note's time slot."
+          "title": "Pitch",
+          "body": "A shift can move a vocal up or down by a fixed amount. A correction process can move particular notes toward chosen targets. Decide whether you want a second line above the original, a lower register for the whole part or a repair to one pitch. Those three jobs call for different controls."
         },
         {
-          "title": "Formant changes alter timbre",
-          "body": "Formants are resonance patterns that help give a voice its vowel color and perceived vocal character. Changing formants alters that timbre without changing the musical notes. A shift with formant preservation is still a pitch shift, but it is trying to keep some of the source voice's resonance character from moving with the pitch. Preservation is not a guarantee of naturalness; it is a trade-off in how the shifted part sounds."
+          "title": "Formants",
+          "body": "The resonances of the vocal tract help a listener distinguish vowels. Moving them too far with the sung pitch can make a voice sound unusually small or dark. Listen to a sustained open vowel and ask whether it still sounds like the same word. For independent control of this color, choose an editor with a separate formant setting."
         },
         {
-          "title": "Time stretching changes length",
-          "body": "Time stretching makes a passage longer or shorter without changing its notes. It is useful for duration problems, not for building an interval above a lead. If your harmony has the right note but the wrong length, investigate timing or alignment. If its length is right but its pitch clashes, the problem belongs to the pitch, key or interval settings."
+          "title": "Time",
+          "body": "Playing a recording faster raises its pitch and shortens it. An editor can use a different process to keep the original duration. With pitch shifted vocals, check the timing inside the file as well as its full length. Two files can end at the same time and still feel different on the attacks and releases."
         }
       ]
     },
     {
       "id": "build-a-diatonic-stack",
-      "title": "Build a diatonic pitch shifted vocal harmony stack",
-      "body": "A diatonic stack uses notes from the song's major or minor scale rather than forcing every layer by the same fixed semitone amount. That distinction is central: a major third and a minor third are both thirds, even though they span different numbers of semitones. Diatonic interval choices follow the scale from each melody note, which helps successive harmony notes stay related to the key.",
+      "title": "Understand a harmony that follows the scale",
+      "body": "In a diatonic harmony, the supporting part moves through notes of the chosen scale. A third above one note can be a different number of semitones from a third above another. This is the main reason pitch shifted vocals can sound right in the first half of a phrase and rub in the second. A constant offset cannot follow every change a singer would make by ear.",
       "items": [
         {
-          "title": "1. Confirm the detected key instead of accepting it blindly",
-          "body": "Load an isolated take and read the detected tonic, mode and confidence figure together. Confidence is evidence about detection, not a promise that every interval will please your ear. Compare the result with where the melody rests, what it ends on and the quality of the third above the tonic. When your listening disagrees with the summary, use the manual tonic and mode controls to correct it, then listen again. The [key-finding guide](/guides/find-the-key-of-a-vocal/) gives a fuller ear method for takes that sit between keys."
+          "title": "Find the tonal center",
+          "body": "Start with the original lead and its accompaniment. Listen to the note that makes a complete phrase feel settled. Use the [vocal key guide](/guides/find-the-key-of-a-vocal/) if two candidates sound plausible. Keep the key of each section separate when a song changes center."
         },
         {
-          "title": "2. Draw intervals from the selected scale",
-          "body": "With a verified major or minor scale, choose harmony intervals from that scale's degrees. A third above a scale tone lands on another scale tone, but its semitone distance depends on where you start and on the mode. Begin with one part and learn its behavior before adding another. More voices are not automatically more harmonic; they only give the song more simultaneous pitch material to support."
+          "title": "Check the supporting chord",
+          "body": "A note can belong to a scale and still create tension against the chord playing underneath. Hold your attention on one important word and listen to the bass at the same time. Consider whether the added voice should reinforce that chord, hold a common tone or move toward the next change."
         },
         {
-          "title": "3. Give the detector one melodic line",
-          "body": "Harmony generation here expects monophonic input: one vocal line at a time, without a second singer, backing chords or doubled lead baked into the file. When several pitches sound together, the detected melody and key can jump between competing sources, and every shifted layer inherits that confusion. Use a clean solo recording or a cleanly isolated vocal stem. This tool does not perform vocal separation, so preparing a usable source belongs before the upload."
+          "title": "Compare two methods",
+          "body": "For a quick test, use a fixed harmony recipe on a short passage. For an arrangement that needs a different shift on each note, record the desired part or use an editor that can assign individual pitches. A short test with pitch shifted vocals can show you where to spend that extra work."
         },
         {
-          "title": "4. Judge out-of-key lead notes separately",
-          "body": "Bends, scoops, blue notes and chromatic passing tones can sit outside the scale without making the key wrong. Listen to whether such a note is brief and resolves into scale material, or sustained as a stable destination. A short ornamental note may sound surprising in a strict diatonic copy and still belong to the performance. A sustained clash repeated at important cadences is stronger evidence to revisit the tonic, mode or harmony choice."
+          "title": "Decide where the supporting part ends",
+          "body": "A backing singer might stop before the lead finishes a thought. The resulting space can give the next word more impact. Mark the end of the supporting phrase and try the dry lead from that point on. A useful harmony can be much shorter than the original performance."
         }
       ]
     },
     {
       "id": "g-major-worked-example",
-      "title": "Worked example: editable G major intervals and their cents readouts",
-      "body": "Open [Harmony Generator](/) and load the tool's own editable example take, which is in G major. Use it before testing your recording so that you can see how an interval control, the key setting and the cents readout relate. The example is editable, so you can change an interval and inspect the result again rather than treating these values as a preset to memorize. After making an edit, return the setting to what you want to compare and use bypass to hear the dry example beside it.",
+      "title": "Compare two isolated notes in G major",
+      "body": "Use a keyboard or a pitch reference for this small ear test. Consider one held note at a time, with a pause between examples. The question is whether the same shift can produce the scale third in both situations. You can make the comparison without uploading a song or recording a complete performance.",
       "items": [
         {
-          "title": "Diatonic third above the tonic: checked readout",
-          "body": "Choose the diatonic third-above setting for a note on the G major tonic. The checked interval readout is +4 semitones = +400 cents. That is a major third above G, landing on B. The value belongs to that scale degree; it is not a statement that every third-above choice in G major is four semitones."
+          "title": "A held G",
+          "body": "In G major, the scale third above G is B. The distance is four semitones. A quick way to verify that distance is to count every key from the one after G to B, including the black keys. Play both notes together and let the sound settle. This gives you a reference for the color of the interval before you judge a shifting effect. A fixed upward shift of three semitones from G reaches B flat instead. Listen to each choice against the same G. This is one reason a shift with the right general direction can give pitch shifted vocals an unexpected mood."
         },
         {
-          "title": "Third below: pair the direction with its editable interval",
-          "body": "Now switch from the above setting to the editable third-below interval. The checked readout for a minor third below the tonic is −3 semitones = −300 cents, taking G down to E. Pair the downward choice with its own interval control rather than typing a negative offset into an unrelated setting or assuming that 'below' preserves the upward interval's distance."
+          "title": "A held A",
+          "body": "The scale third above A in this example is C. Here the distance is three semitones. The same fixed shift that missed the first target now reaches the second. Both intervals are thirds in a scale. The number of semitones depends on the starting note."
         },
         {
-          "title": "Why thirds from other scale degrees differ",
-          "body": "G major contains both major and minor thirds. From G, a third above spans four semitones to B; from A, a diatonic third above spans three semitones to C. Both are scale-correct thirds, yet their cents distances differ. This is why a single chromatic transpose amount cannot reproduce a diatonic line across a whole melody. Inspect the interval from the current scale degree, not from a rule that all thirds have one size."
+          "title": "A browser comparison",
+          "body": "The three-part setting in the [harmony generator](/) uses a lower layer four semitones down and an upper layer three up. It keeps the lead in the middle. Choosing G as the key label identifies your reference. It leaves the recipe for those two layers in place."
         },
         {
-          "title": "Verification, limitations and troubleshooting",
-          "body": "Your verification has three parts: the cents readout matches the interval you selected, the harmony moves at the same rhythm as the source, and bypass produces an audible difference without changing the lead's timing. A readout mismatch points back to the selected interval or scale setting. Correct pitch with harsh color points to timbre or balance instead. A clash on only one short syllable may be a passing tone; a clash that persists across cadences calls for another key check. If the example becomes unstable or crowded, remove the extra part and restore a single third before changing several settings at once."
+          "title": "A practical edit",
+          "body": "If a supporting part needs a different note on the first held word, treat that word separately. Record a new harmony for it or return to the direct lead for a moment. Keep the existing pitch shifted vocals where the interval already suits the chord. Check the join with the backing turned on."
         }
       ]
     },
     {
       "id": "why-shifts-sound-wrong",
-      "title": "Why shifted vocals sound thin, shrill or out of key",
-      "body": "A shift can be mathematically correct and still unpleasant. The important distinction is between wrong notes and altered vocal color. Pitch is shown by the interval and scale behavior; thinness, shrillness and metallic color often remain even after the notes are right. Diagnose those symptoms separately instead of repeatedly changing the key.",
+      "title": "Listen for texture, tuning and timing problems",
+      "body": "A rough sound can have more than one cause. Before processing the same file again, play the original at a comfortable volume. Then switch to the processed version at a similar level. When pitch shifted vocals bring out a noise you can already hear in the source, fix the source first.",
       "items": [
         {
-          "title": "Timbre moves with pitch on larger shifts",
-          "body": "When processing moves pitch without fully preserving vocal resonance, the resonances move too. Large upward shifts can push that color toward the familiar bright, cartoon-like chipmunk effect. Larger downward shifts can make a voice darker or heavier in a way that no longer resembles the lead. The further the interval travels, the more conspicuous that change tends to become."
+          "title": "A thin high layer",
+          "body": "Try a smaller upward shift in your editor, or compare the five-part blend with three parts in the browser. Removing the highest layer can make a vowel feel more familiar. If the word sounds unnatural even on its own, check whether a more independent approach to vowel color would help."
         },
         {
-          "title": "Formant-preserving processing can sound thin",
-          "body": "Preserving resonance does not mean preserving the entire sense of a singer's body and weight. A processed layer may avoid the most obvious timbre shift while sounding narrower, less full or more artificial than the dry take. Judge that layer in the mix as well as alone. A part that sounds slightly strange in solo can sit usefully underneath a strong lead, while a bright solo sound can become exhausting when doubled."
+          "title": "A crowded low end",
+          "body": "A lower voice can add energy where a bass or guitar already sits. Mute the competing instrument for one pass. If the vocal becomes clear, decide which part deserves that space. Keep the lower stack for a section with fewer instruments or try the smaller setting throughout."
         },
         {
-          "title": "A wrong key or mode creates non-scale notes",
-          "body": "If the tonic or mode is wrong, diatonic intervals are drawn from the wrong collection. The shift may look correct and remain consistently wrong relative to the song, producing sour notes that repeat wherever the melody meets important scale degrees. This is different from an occasional clash caused by a bend or passing tone. Repeated structural clashes point to the key setting."
+          "title": "A rough or fluttering tail",
+          "body": "Some algorithms work on short overlapping pieces of sound. A long, breathy release can expose a change in texture near the end of the recording. When making pitch shifted vocals, leave space after the last syllable and listen through the entire tail. A correct duration alone cannot guarantee a natural release."
         },
         {
-          "title": "Every extra part multiplies artifacts",
-          "body": "Stacking more shifted copies does not divide the flaws among the voices. It adds another processed signal with its own pitch, timbre and possible tracking errors. Similar artifacts can reinforce one another, and closely related layers can make the lead harder to hear. A wide, messy stack is often less musical than one clean interval that supports the phrase."
+          "title": "A note that fights the backing",
+          "body": "Play the same spot without the harmony. If the original is steady against the chord, check the interval of the added note. Repeating the render with a different label will leave a fixed shift in place. Change the arrangement where the conflict occurs."
         }
       ]
     },
     {
       "id": "fixes-in-order",
-      "title": "Fix the stack in this order",
-      "body": "Work through these changes one at a time, listening after each decision. Keeping the sequence stable prevents you from compensating for a wrong key with EQ-like mix moves, or from blaming an interval for a gain problem. The controls in [Harmony Generator](/) let you make and undo these comparisons on the same take.",
+      "title": "Compare the smallest change that could help",
+      "body": "Keep an untouched source and make one short version for each idea you want to test. Give the files descriptive names before opening the next setting. For pitch shifted vocals, being able to identify the exact inputs matters as much as remembering the effect you chose.",
       "items": [
         {
-          "title": "1. Confirm or correct the key first",
-          "body": "Revisit tonic and mode before changing intervals or mix balance. Check the confidence figure, then compare detection with your ear at phrase endings and sustained notes. If manual correction resolves repeated cadence clashes, keep that correction and reassess the harmony with it. Do not use later processing to hide a key that still fails structural notes."
+          "title": "1. Isolate the voice",
+          "body": "Export a clean lead without an audible count in, guide melody or room conversation. The process cannot tell which sounds you meant to keep. Listen to a gap between words for a click that could become more obvious in a stack."
         },
         {
-          "title": "2. Treat bends and passing tones as intentional",
-          "body": "Decide which off-scale moments are expressive events rather than detection errors. Leave a verified key in place when a short blues bend or passing note resolves as expected. Then judge whether the harmony's behavior at that moment is acceptable in context. If an ornament is central to the melody, a slightly freer or simpler harmony choice may suit it better than demanding strict agreement on every syllable."
+          "title": "2. Match the two starts",
+          "body": "The browser blend needs a second file. Use the same start point for both recordings. Keep the best performance first. The second can contribute selected accents to the shifted material, so check any hard consonants that arrive late."
         },
         {
-          "title": "3. Prefer smaller intervals such as thirds",
-          "body": "A third or another modest scale-based interval often retains more of the source's familiar vocal character than a large displacement. Start with one close interval, then compare alternatives while listening for both note fit and color. Wider intervals can be a deliberate effect, but they should earn their place by sounding right rather than by making the stack bigger."
+          "title": "3. Start small",
+          "body": "Make a three-part version and listen against the original. If you are new to working with pitch shifted vocals, choose a phrase where the backing stays steady for a moment. That makes a change in the sound of the voice easier to hear."
         },
         {
-          "title": "4. Rebalance per-part gain and pan",
-          "body": "Use each part's gain and pan controls to decide what leads and what supports. Lowering a harmony part can preserve its pitch function while reducing its timbre artifacts and masking of lyrics. Panning can create separation, but keep enough energy near the center for a coherent mono fold-down and for listeners who hear little stereo width. Make small changes and listen to the blend, not only to one isolated layer."
+          "title": "4. Try a different count",
+          "body": "Four parts introduces a lower fifth. Five adds an upper fifth as well. Each setting also places the voices differently across the stereo field. If you want to hear how pitch shifted vocals affect a busy line, compare the same two seconds with each setting. Save a separate WAV for each pass and play them at the same listening level. Listen for the first version where an important syllable becomes difficult to follow. Ask what the extra layer contributes to this particular phrase before keeping the larger version."
         },
         {
-          "title": "5. A/B against the bypass",
-          "body": "Bypass removes the processed harmony from the comparison so you can hear what the stack actually contributes. Switch back and forth at the same musical passage, preferably around a cadence and a phrase with an ornament. If bypass consistently sounds clearer and the added part does not supply something musical, simplify or reduce the part rather than continuing to decorate it."
+          "title": "5. Compare the same word",
+          "body": "Listen to one vowel and one ending in every version. If two takes sound close, play the transition into the next line. A version that feels impressive in isolation can crowd a quiet entrance just a moment later."
         },
         {
-          "title": "6. Keep peak protection on",
-          "body": "Adding voices increases the signal that must fit into the output, even when each individual layer seems moderate. Leave peak protection enabled so the mix has protection against excessive output peaks. If protection is working hard because several layers are loud, revisit their gains; protection is a safeguard, not a substitute for a balanced mix."
+          "title": "6. Check the whole file",
+          "body": "Bring the result into the original session at the source marker. Match levels, mute the unprocessed lead and play past the end of the region. Listen through a single speaker too. A wide arrangement can feel surprisingly dense when the channels meet. If the lead still feels small, try the opposite approach and briefly remove the extra layers. The space just before pitch shifted vocals enter can make the change of texture easier to hear than an increase in level would."
         }
       ]
     },
     {
       "id": "hands-on-close",
-      "title": "Run the full check, then export your own harmony",
-      "body": "The shortest complete practice loop is to reuse the tool's editable example first, reset its interval and mix settings between comparisons, and then repeat the same sequence with your recording. This gives you a known reference for what a controlled interval change does before you attribute a result to your vocal.",
+      "title": "Make a file you can check outside the browser",
+      "body": "Use a short pair of recordings first. The goal is to decide where pitch shifted vocals help your particular performance. One useful answer might be a bigger response on a single word. Another might be a clear reason to record the next part by hand.",
       "items": [
         {
-          "title": "Upload a solo dry vocal and confirm the detected key",
-          "body": "Choose an isolated, monophonic performance without backing instruments or a doubled melody. Upload it in the working tool and read the detected tonic, mode and confidence figure. Correct the key manually only when listening evidence supports the change. If you need more detail on preparing the performance itself, continue with the [guide to harmonizing a recorded vocal](/guides/harmonize-a-recorded-vocal/) while keeping your edits in the tool."
+          "title": "Check what comes out",
+          "body": "A local browser test with a four-second lead produced a stereo WAV at 44.1 kHz with 16-bit samples. Changing the number of parts altered the audio without changing the duration. A different second recording also changed the result. The first file controlled the total time even when the other recording was shorter. If your own two files differ in length, check the point where the second one ends for a change in texture. Try the [two-take exercise](/guides/harmonize-a-recorded-vocal/) to make a comparison of your own."
         },
         {
-          "title": "Stack parts at equal musical intervals of a third",
-          "body": "Add harmony parts at matching diatonic interval roles—such as thirds above, or a consistent combination you have deliberately chosen—rather than mixing unrelated offsets. 'Equal intervals' here means the same interval function, not the same semitone count at every melody note. Listen through a complete phrase to confirm that the parts follow the scale and keep the original rests and word timing."
+          "title": "Preserve the session",
+          "body": "The rendered WAV includes the first performance. Keep your original tracks on hand if you want to rebuild the blend. Save the part count, the selected key label and the source file names together. Keep independent recordings separate when you need separate level controls."
         },
         {
-          "title": "Balance each part and export WAV",
-          "body": "Set gain and pan one part at a time, A/B against bypass, and leave peak protection on. Export WAV when the exported preview balance is the one you want, then bring that file into your arrangement if you are finishing the song elsewhere. If your take has a title or notes you want to keep with the file, name the export before you download it, because the tool does not rewrite your recording's own file metadata. Return to the [Harmony Generator](/) whenever you are ready to try another take."
+          "title": "Make one musical decision",
+          "body": "Choose a passage where the supporting voice makes the words feel stronger. Listen from the start of the section with that passage in place. If you miss the original expression, shorten the effect or bring back the direct performance. The final arrangement can use both sounds."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Does pitch shifting change tempo or length?",
-      "answer": "No. Pitch shifting changes the notes of the copied vocal without changing its duration, so tempo, phrasing, lyrics and rests remain aligned with the original take. If the duration changes, you are dealing with time stretching or an editing operation, not the pitch shift itself."
+      "question": "Does choosing a key automatically change each interval?",
+      "answer": "The key label provides a reference. The browser part count sets the available fixed shifts. Use a note editor or a separately sung line for a harmony that moves independently."
     },
     {
-      "question": "Can it pitch shift a full mix into clean harmonies?",
-      "answer": "It is not a reliable way to harmonize a full mix. Harmony generation here expects monophonic input, and drums, chords, backing vocals and the lead in a full mix supply competing pitches. Use an isolated solo vocal or a cleanly separated monophonic stem; the tool does not separate vocals for you."
+      "question": "Can I repair a pitch problem by adding more voices?",
+      "answer": "Check the original pitch first. Adding layers can make a tuning issue more noticeable. Repair or record the line again before creating a stack."
     },
     {
-      "question": "Does my audio leave the device?",
-      "answer": "No. The vocal is processed locally in your browser, and audio never leaves your device. You can read the site's handling commitments on the [privacy page](/privacy/) and open the working tool from the [Harmony Generator home page](/)."
+      "question": "Does the WAV contain separate tracks?",
+      "answer": "It is one stereo blend. Keep the original files for a session where you need to adjust individual parts or rewrite a line."
     }
   ]
 }

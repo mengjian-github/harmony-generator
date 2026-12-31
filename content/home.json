@@ -2,74 +2,92 @@
   "title": "Harmony Generator – Vocal Harmony from Your Own Take",
   "description": "Free Harmony Generator for an isolated vocal: build a vocal harmony by pitch shifting your own take, mix each part, export a WAV on your device.",
   "h1": "Harmony Generator",
-  "heroText": "Harmony Generator turns an isolated vocal into a vocal harmony built entirely from your own performance. Choose a shift such as a third above or below, balance the parts, and download a real WAV file; your lyrics, rests, and timing stay with the original take. It costs $0, exports are included, and no account is needed to try it.",
+  "heroText": "Bring two recordings of the same vocal line. Harmony Generator builds a stereo stack around your first take and uses short accents from the second. Try three, four or five parts, listen in your browser and download a WAV. Choose the sample in the tool if you want to hear the process first.",
   "ctas": [],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "A vocal harmony generator is easier to trust when its signal path is plain to follow. Here is how one recording moves from first load to a rendered file.",
+      "title": "Make a first harmony in one short pass",
+      "body": "Pick a phrase that has a clean beginning, a held vowel and an ending you can recognize. A vocal harmony generator is much easier to judge on a few familiar words than on a whole arrangement. Keep the accompaniment in your session so you can hear how the new voices fit against it later.",
       "steps": [
         {
-          "title": "Load one recording",
-          "body": "Start with the audio file of a lead line you have already recorded. Choose it from your device and let the work area decode it into a playable waveform. The input area begins empty, so you always know which performance is loaded. Give the waveform a quick look before going further: a clear phrase with its natural pauses makes later checks much easier than a file whose edges are cut off."
+          "title": "Choose the performance to keep",
+          "body": "Put your best lead in Your take. Harmony Generator carries that recording through the mix, so put the take with the right phrasing here even if the other file is louder. Leave a little silence at each end if you will need it to line up the result in an editor."
         },
         {
-          "title": "Review the key summary",
-          "body": "Once the recording is decoded, review the key detection and scale result shown with the work area. Treat this as a checkpoint between loading the file and choosing a musical shift: if the displayed key matches the song, continue; if it looks doubtful, use the key and scale explanation below to check the tonic, mode, and range before stacking parts on a wrong foundation."
+          "title": "Add a second recording",
+          "body": "Choose another pass of the same phrase in Second take. The button waits for both files. Record the second pass against the same timing reference and start the exports at the same point. Harmony Generator looks for brief accents in the second recording to use in the layers it builds."
         },
         {
-          "title": "Pick a shift direction",
-          "body": "Choose whether the added line sits above or below the melody, then pick a shift size such as a third. The tool derives that layer by pitch shifting your supplied performance rather than triggering another singer or composing a new part. Direction changes where the harmony sits against your voice, so try one clear direction first and listen before adding another layer on top."
+          "title": "Set the number of parts",
+          "body": "In Harmony Generator, open More options and begin with 3. That gives you the original line plus a lower and an upper part. Listen for one clear voice in the middle. Increase the count only if you can say what you want another voice to add."
         },
         {
-          "title": "Audition the stack",
-          "body": "Play the derived parts together with the lead and listen to the phrase as a whole before touching balance. Notice where the entrances line up and where stacked consonants draw too much attention. This first pass is about musical fit: a layer that sounds impressive alone can still crowd the words when the full vocal harmony plays over the section you actually want to thicken."
+          "title": "Blend and play",
+          "body": "Choose Blend the harmony. When the player appears, try the beginning and end of the phrase before judging the bigger middle note. If you hear a repeated consonant, return to the two recordings and compare the word endings. A different key label will leave that timing problem in place."
         },
         {
-          "title": "Render and download",
-          "body": "When the preview sounds right, render the processed chain into a downloadable file. Browsers can render an audio graph into a buffer without playing it in real time, a capability described in the [MDN browser audio rendering reference](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext). Rendering through the same processing chain you just heard keeps the export tied to your settings, and the result saves straight to your device."
+          "title": "Keep a reference",
+          "body": "Download the WAV before changing a setting. A useful name includes the line, the two take numbers and the part count. If you make another version in Harmony Generator, the suggested name may be the same. Give the first file a distinct name while the decision is fresh. The [MDN browser audio rendering reference](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext) explains the difference between calculating a buffer and playing it through your speakers."
         }
       ]
     },
     {
       "id": "scale-and-out-of-key-notes",
-      "title": "Scale and out of key notes",
-      "body": "The key summary is a checkpoint, not a verdict on the song. It gives the tonic, the mode, the detected range, and a confidence figure, so a wrong reading can be caught before any pitch shift is applied.",
+      "title": "What the key label tells you",
+      "body": "A key describes how a group of notes relates to a tonal center. A voice on its own can suggest several centers, especially if the singer stops before the phrase resolves. The Key label in Harmony Generator gives you a pitch name. You can leave it on Auto or choose a name manually to keep track of a key you already know.",
       "items": [
         {
-          "title": "Out of key notes",
-          "body": "Out of key notes are moments inside a take that fall outside the seven notes of the chosen scale, such as a blues bend, a passing tone, or a syllable that lands slightly flat. The tracker reads them where they were sung, and the shifted part follows the scale and interval you set, so its fit at those spots depends on the interval."
+          "title": "Check against the song",
+          "body": "Play the last line with its backing and listen for the pitch where the phrase feels settled. A backing chord can change how you hear the same note. If the label surprises you, use the [guide to finding a vocal key](/guides/find-the-key-of-a-vocal/) and keep your first conclusion open until you hear a second phrase."
         },
         {
-          "title": "Correct the tonic before the mode",
-          "body": "Change the named key when the pitch centre of the recording does not belong to it, and change the major or minor setting when the centre is right but the bright or dark colour is wrong. Replay the phrase after any edit, then carry the result through [finding the key of a vocal](/guides/find-the-key-of-a-vocal/)."
+          "title": "Listen for a clash",
+          "body": "Harmony Generator uses fixed pitch offsets for the added parts. Changing the label leaves those offsets in place. If a new voice works over one chord and rubs against the next, try a shorter stretch of harmony or record a separate line for that passage. A scale-aware arrangement may need different intervals on neighboring notes."
         }
       ]
     },
     {
       "id": "limits-and-privacy",
-      "title": "Limits and privacy",
-      "body": "Two boundaries decide whether a take can be handled cleanly and where it goes. Both are stated here so a private recording can be judged before it is processed.",
+      "title": "Prepare the recordings before you choose them",
+      "body": "Harmony Generator decodes and renders the audio in the browser. Choose files you can open on that device and keep a copy of both originals. Start small, especially on a phone. A long recording needs room for the decoded audio, several working copies and the finished stereo result at the same time.",
       "items": [
         {
-          "title": "One sung voice, or an honest warning",
-          "body": "The pitch tracker follows a single voice, so an isolated lead works. A double-tracked lead, a backing singer, guitar chords, or a piano part make the source polyphonic. That input loads with a warning, but pitch tracking becomes unreliable, because it may jump between the competing sounds; trimming to the solo vocal is the fix."
+          "title": "Keep speech and instruments separate",
+          "body": "A harmony generator applies its changes to the sound in the input. An audible metronome, background conversation or a loud piano can reach the added voices. Export the vocal alone. If all you have is a room recording, listen to the quietest gap for sounds you would rather leave out."
         },
         {
-          "title": "Processed on your device",
-          "body": "Analysis and the pitch shift both run in the browser through local processing. Nothing is uploaded for analysis, and no outside stock part or pre-rendered clip is substituted for a render. See the [privacy policy](/privacy/) for what is kept."
+          "title": "Test an unfamiliar format",
+          "body": "Give Harmony Generator a few seconds before exporting a whole set of files. If the browser cannot read a recording, open the original in your editor and make a standard PCM WAV. Renaming an extension leaves the audio encoding unchanged. Keep the original until you have heard both new files."
         },
         {
-          "title": "Documented method",
-          "body": "The [methodology page](/methodology/) sets out the signal chain, the scale-shift behaviour, and the render checks so someone who wants to inspect how a result is produced can do so."
+          "title": "Save the result locally",
+          "body": "Your browser holds the current take while you listen. Save the file before closing the tab, replacing an input or changing the number of parts. If you need to share a project with someone else, send only material you have permission to share and keep your source recordings in your own project folder."
         }
       ]
     },
     {
       "id": "choosing-harmony-intervals",
-      "title": "Choosing harmony intervals",
-      "body": "Diatonic harmony intervals move by steps inside a scale rather than by a fixed semitone count. That is why two thirds can differ in width even though both carry the same interval name.",
+      "title": "Decide where another voice belongs",
+      "body": "The table gives a music theory reference for thirds in C major. Listen to how the distance between two scale notes can change even when a singer still calls the interval a third. Harmony Generator uses a fixed recipe for each part count. Use the scale examples to judge where an individual harmony might need a different note.",
+      "steps": [
+        {
+          "title": "Start with three",
+          "body": "The three-part setting builds around the direct lead. The lower layer uses a shift of four semitones down and the upper layer uses three up. Try it on one sustained syllable, then play the phrase with its chords. Mark the first place where either side sounds unsettled. Use the [Open Music Theory interval reference](https://viva.pressbooks.pub/openmusictheory/chapter/intervals/) if you want to compare these two distances on a keyboard."
+        },
+        {
+          "title": "Try a lower foundation",
+          "body": "In the four-part setting, Harmony Generator adds a lower fifth, seven semitones below the source. Listen on a pair of speakers as well as headphones. If the bottom begins to compete with the bass, keep the smaller stack for that section."
+        },
+        {
+          "title": "Test the highest layer",
+          "body": "Five parts brings in an upper fifth too. This can change the brightness of the whole phrase. Try a long vowel followed by a quiet release. A bright top that sounds exciting on the vowel may draw too much attention to the next breath."
+        },
+        {
+          "title": "Keep the smallest useful stack",
+          "body": "Compare the three downloads with the same backing and at a comfortable listening level. The presets also change how the layers sit across the stereo field. The most convincing choice is often the one that makes a response feel fuller while leaving the lead easy to follow."
+        }
+      ],
       "table": {
         "caption": "Diatonic thirds around melody notes in C major",
         "columns": [
@@ -145,140 +163,122 @@
             "sourceUrl": "https://viva.pressbooks.pub/openmusictheory/chapter/intervals/"
           }
         ]
-      },
-      "steps": [
-        {
-          "title": "Sing a short motif",
-          "body": "Try this worked example on a phrase sung around C4: sing C4, E4, G4, then A4 and G4, keeping each note clear and separate. In a major scale the seven notes follow a fixed pattern of whole and half steps, and an interval's number counts the starting note as one. The [Open Music Theory interval reference](https://viva.pressbooks.pub/openmusictheory/chapter/intervals/) explains why interval quality depends on both staff position and semitone size."
-        },
-        {
-          "title": "Hear the thirds alternate",
-          "body": "A third above does not move every syllable by four semitones. Along the scale, major thirds span four semitones while minor thirds span three, and the pattern alternates according to the starting degree. Read down the third-above columns in the table to see the quality change even though the rule stays a third. This diatonic behaviour keeps the added line inside the key you confirmed."
-        },
-        {
-          "title": "Compare above and below",
-          "body": "Now listen to the same motif with a third below rather than a third above. Notes above the melody tend to add brightness and lift a chorus tag, while a lower third often adds body and supports the lead without competing for the same high register. Neither direction is universally better: choose above when the line needs height, and try below when an already bright vocal starts to sound crowded on top."
-        },
-        {
-          "title": "Apply it to your take",
-          "body": "When you return to your own phrase, start with one third and a short section of eight bars rather than harmonizing an entire song at once. Listen for syllables where two pitches fight for attention, then adjust the shift or leave that phrase out of the stack. The [guide to harmonizing a recorded vocal](/guides/harmonize-a-recorded-vocal/) covers carrying a working interval choice through a full chorus."
-        }
-      ]
+      }
     },
     {
       "id": "balancing-harmony-parts",
-      "title": "Balancing the parts",
-      "body": "Every derived layer is its own line in the mixer, and the dry vocal stays within reach for comparison. Small changes, judged in context one at a time, give a better balance.",
+      "title": "Balance the performance before and after the render",
+      "body": "Use the recordings themselves to influence what goes into Harmony Generator. The player gives you a combined result. For independent faders, separate note edits or a single harmony voice on its own, keep the original tracks in a recording session where each part has its own controls.",
       "items": [
         {
-          "title": "Solo and mute",
-          "body": "Solo plays one part alone so stray pitch jumps, rough consonants, or room noise are easy to spot. Mute takes a part out of the stack. Both are audition settings that help locate a fault before it gets buried in a full mix."
+          "title": "Keep the lead in charge",
+          "body": "Choose a direct, steady first take. Harmony Generator uses that line throughout the export. If the singer moves away from the microphone halfway through a word, correct the level in the original recording before processing. A large jump in volume can make the supporting voices move forward unexpectedly."
         },
         {
-          "title": "Gain",
-          "body": "Gain sets how loud one part sits against the others. Bring the harmony parts down until the lead is effortless to follow on a first listen, then raise a supporting layer only until the weight you missed comes back."
+          "title": "Check the second take in isolation",
+          "body": "Listen for loud S sounds, clicks, breaths and a chair moving between phrases. The second input contributes selected attacks to the material that gets shifted. If a click keeps coming back in the harmony, remove it from the second recording and make another pass."
         },
         {
-          "title": "Pan",
-          "body": "Pan places a part between left and right. Keep the lead in the centre and set derived parts slightly to either side, so width comes from separation rather than volume. Listen on a phone speaker too: a mix that relies on wide stereo collapses when both channels share a driver."
+          "title": "Make the comparison fair",
+          "body": "Turn the fuller track down a little if it seems better only because it is louder. Compare with the direct lead in the same part of the song. A vocal harmony generator can add energy across several frequencies. Set the level for the whole arrangement before judging how much harmony you need."
         },
         {
-          "title": "A/B and bypass",
-          "body": "A/B flips between comparison states so you can hear whether the harmony improves the section or only makes it denser. Bypass returns the unchanged dry vocal with the added chain out of the path. Use that clean reference after a few minutes, since ears adapt fast to density."
+          "title": "Leave space for a response",
+          "body": "Try a dry first line followed by a harmonized answer. Export the answer from Harmony Generator with the same starting silence as the original region. Place the two versions on separate tracks in your editor so you can move the handoff without processing either file again."
         },
         {
-          "title": "Peak protection",
-          "body": "Several moderate layers add up, and the sum can climb toward clipping while each part looks harmless alone. Peak protection limits the combined peaks to keep headroom through preview and render. It is a level safety net, not a remedy for a harsh interval, so lower the part gains first if it is working hard."
+          "title": "Listen through one speaker",
+          "body": "Combine the stereo channels in your editor and check whether the words stay audible. If the result feels crowded, return to the three-part version. Listen through the transition into the next line, where an extra tail can push a perfectly clear word out of the way."
         }
       ]
     },
     {
       "id": "free-core-and-upgrades",
-      "title": "Free tier and paid plans",
-      "body": "The Free tier costs $0 and runs through preview and download instead of stopping at a locked file. Its limits are these.",
+      "title": "Check the result before choosing a plan",
+      "body": "You can try Harmony Generator on a short pair of recordings and save a mixed WAV without signing in. Use a phrase from the project you actually need to finish. That will tell you more about the fit than a sample with a very different voice or arrangement.",
       "items": [
         {
-          "title": "Parts, length, and format",
-          "body": "Free covers up to 4 harmony parts, one file at a time, and a maximum file length of 10 minutes. The download is a 16-bit, 44.1 kHz WAV of the processed mix, with the same mix you heard in preview."
+          "title": "What to try first",
+          "body": "Load two short files, choose three parts and play the result on the device where you expect to use it. Check the downloaded audio outside the browser too. You should be able to decide whether the fixed shifts suit the line before you consider a longer job."
         },
         {
-          "title": "Repeat use without an account",
-          "body": "Free runs again whenever you open a new take, with no credit balance and no daily counter between runs."
+          "title": "What a part count means",
+          "body": "The lead is included in the number shown in Harmony Generator. Five total parts means the lead with four added layers. The download is one stereo mix. If you need a separate file for every voice, check that specific requirement before choosing a workflow."
         },
         {
-          "title": "What paid plans add",
-          "body": "Studio and Producer add cleaner pitch-shift separation, higher-resolution WAV export, longer recordings, multi-file batches, and saved sessions. The [pricing page](/pricing/) holds the prices, caps, and billing periods."
+          "title": "When a plan matters",
+          "body": "Review the [plan comparison](/pricing/) for the length, export quality and other features offered to your account. If you need batch work or a saved session, confirm that you can access it for the project in question. Keep the short test as a reference for the sound you expect."
         }
       ]
     },
     {
       "id": "using-the-wav-in-your-daw",
-      "title": "Using the exported WAV",
-      "body": "A DAW here is your multitrack recording software or editor, and the exported file belongs in the session where the lead was recorded.",
+      "title": "Put the stereo WAV back into a session",
+      "body": "A simple way to evaluate Harmony Generator is to put the finished file on a new stereo track directly below the original lead. Match the source start point and mute one track at a time. That lets you compare the same phrase with the same accompaniment while keeping both options available.",
       "steps": [
         {
-          "title": "Name the file for the session",
-          "body": "Save the render in a folder you can find again and name it with the section, key, and interval you used. That name settles which file belongs to which harmonic choice when you compare two or three choruses later."
+          "title": "Set a common start",
+          "body": "When preparing the two input files, export them from the same marker. If you cut the breath off one take and leave it on the other, their attacks can arrive at different times. Put the marker name in your notes for the return trip."
         },
         {
-          "title": "Align it with the lead",
-          "body": "Place the WAV on a track under your original recording at the same timeline position and play a few entrances and line endings to confirm the two sit together. Leave the new track unstretched and unquantised, because either edit rewrites the phrasing you just checked."
+          "title": "Check the length",
+          "body": "Harmony Generator uses the duration of the first take. In a browser test with a four-second first file and a two-second second file, the processed WAV lasted four seconds. Make the first recording long enough to contain the entire release you want to keep."
         },
         {
-          "title": "Set it as a group part",
-          "body": "The download is a single rendered mix of the stack, not separate live tracks, so treat that track like a group backing vocal and tuck it beneath the lead before adding reverb or EQ. The same room effect on lead and harmony helps them share a space when it does not blur consonants."
+          "title": "Give the mix its own space",
+          "body": "Start with the original lead muted. The file from Harmony Generator already carries the direct first take. If you turn that lead back on, do it deliberately and listen for a change in level or tone caused by hearing it twice."
         },
         {
-          "title": "Confirm your rights to the take",
-          "body": "The stack is rendered from the take you supplied, and your licence to use a recording is between you and its owners. The [terms of use](/terms/) state the service conditions."
+          "title": "Save two versions of the project",
+          "body": "Keep one edit with the rendered stack and one with the unprocessed lead. If a collaborator asks for fewer parts later, you can open the same two inputs in Harmony Generator and repeat the pass with a different count."
         }
       ]
     },
     {
       "id": "checking-your-render",
-      "title": "Checks before you download",
-      "body": "A layer is worth keeping when four checks of your own pass on your own material. Each one takes a few seconds and catches a different kind of fault.",
+      "title": "Check a take before you send it",
+      "body": "Leave time for one last listen in the place where the file will be heard. A short WAV can tell you about timing, balance, format and delivery. Those are separate checks. Passing one says very little about the rest.",
       "steps": [
         {
-          "title": "Measure a held pitch",
-          "body": "Hold one sustained, cleanly sung note and compare its pitch with the matching note of a shifted layer. The gap should equal the interval you chose in the key you set. One flat syllable among steady neighbours usually means that syllable was sliding or outside the scale, not that the shift rule failed."
+          "title": "Verify the first sound",
+          "body": "Start playback at the very beginning. If a consonant stutters, compare the source files at that point. If a word is missing altogether, check that the first file contains it. Harmony Generator uses the first performance to set the length of the result."
         },
         {
-          "title": "Follow the phrase edges",
-          "body": "Listen where a line starts after a breath and where a long note ends. The added part should enter and release with the sung phrase rather than resemble an unrelated loop, which is most obvious before a strong entrance that follows silence."
+          "title": "Listen to the chord change",
+          "body": "Pick a note that stretches over a change in the accompaniment. If the harmony feels right at first and then wrong, try ending the stack before the change. The [pitch shifting explanation](/methodology/) shows why a fixed interval can fit one chord better than another."
         },
         {
-          "title": "Compare one layer with the dry take",
-          "body": "Play a single derived part next to the dry vocal. Its pitch position should be clearly different while the phrasing stays recognisably your performance. Both observations together rule out a layer that is quietly bypassed."
+          "title": "Check the actual WAV",
+          "body": "In a four-second test with local calibration signals, Harmony Generator produced a stereo WAV with 176,400 frames at 44.1 kHz and 16 bits per sample. Changing from three to four parts changed the sound while keeping the frame count. This is a useful check of file structure and timing."
         },
         {
-          "title": "Judge the tone you will live with",
-          "body": "A pitch shift moves timbre along with pitch, so wide shifts on bright consonants or a resonant room can sound mechanical instead of like a second singer. If one phrase sounds wrong to you, render without that part rather than covering it with more layers."
+          "title": "Check the last sound",
+          "body": "Play the saved file in another player and let it run to the end. If the release cuts off, make a new export of the first input with a little more room after the last word. Keep the download that passes this check alongside its original recordings."
         }
       ]
     },
     {
       "id": "ready-to-harmonize",
-      "title": "Make your own harmony",
-      "body": "[Generate my harmonies](/) with your own recording in the tool above."
+      "title": "Make a version you can compare",
+      "body": "Start with the two takes you want to keep and try Harmony Generator on one phrase. For a detailed walkthrough, [harmonize a recorded vocal](/guides/harmonize-a-recorded-vocal/) with the tool beside the instructions. Save a three-part reference before trying a denser version."
     }
   ],
   "faq": [
     {
-      "question": "What happens if I upload an empty or corrupted file?",
-      "answer": "An empty, damaged, or unreadable file is stopped with an error message rather than turned into silence or an invented result. Export a fresh copy from your recording software, check that the file finished downloading or syncing, and try again. Nothing is rendered until usable audio is present."
+      "question": "Can I start with one file?",
+      "answer": "The blend button waits for two inputs. Record another pass of the same line or choose the sample to explore the controls before recording."
     },
     {
-      "question": "Can it write a brand-new harmony melody for my chorus?",
-      "answer": "Harmony Generator shifts the melody you supplied by the key and interval you chose. It does not compose a counter-melody, write backing chords, or arrange a new vocal line. For a different contour, sing that contour yourself and blend it with the shifted layers."
+      "question": "Does changing the key label rewrite the harmony?",
+      "answer": "The label records a pitch name. The added parts use fixed offsets for the selected count. Check the blend against the chords before you keep it."
     },
     {
-      "question": "How do I report a result that sounds wrong?",
-      "answer": "Send a note through the [contact form](/contact/) with your chosen key and major or minor setting, the shift interval, what you expected to hear, and what you heard instead. Saying whether the recording was dry or reverberant helps as well. No private details are needed."
+      "question": "Can I download the voices separately?",
+      "answer": "The tool saves one stereo WAV. Keep your original recordings if you need independent control in an editor."
     },
     {
-      "question": "Will a shifted layer sound like a different person singing?",
-      "answer": "Expect the tone and articulation of your own voice moved in pitch, not a guest singer's voice or timing feel. Because every layer comes from the same performance, the stack is rhythmically tight, but wide shifts can alter tone colour and consonants. Judge that character in the context of your song rather than assuming it will imitate another vocalist."
+      "question": "What should I send if a file will not open?",
+      "answer": "Use the [contact page](/contact/) with the browser name, file format, approximate length and the message you saw. Leave private recordings out of the report."
     }
   ],
   "schema": {
