@@ -112,7 +112,7 @@ h1, h2, h3, .hg-display {
 .hg-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
 /* ---- Pricing: billing toggle and the three plan cards, side by side. */
-.hg-plan-head { display: flex; justify-content: center; margin-block-start: var(--space-section); }
+.hg-plan-head { display: flex; justify-content: center; margin-block: 0; }
 .hg-billing-toggle { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--surface); }
 .hg-billing-toggle button { border: 0; background: none; font: inherit; font-weight: 600; padding: .42rem 1.05rem; border-radius: 999px; cursor: pointer; color: var(--text-muted); min-height: 40px; }
 .hg-billing-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
@@ -530,9 +530,8 @@ main.hg-page .hg-doc-lede {
   max-inline-size: 64ch;
   line-height: 1.65;
 }
-main.hg-page > .hg-prose-band { padding-block: var(--space-section) 0; }
-main.hg-page > .hg-prose-band:last-child { padding-block-end: var(--space-section); }
-main.hg-page:not(:has(.hg-plan-grid)) > .hg-prose-band > .hg-prose-col {
+main.hg-page > .hg-prose-band { padding-block: var(--space-section); }
+main.hg-page > .hg-prose-band > .hg-prose-col {
   max-inline-size: 72ch;
   margin-inline: auto;
 }
@@ -586,3 +585,11 @@ header.hg-stage:has(+ main.hg-page) .hg-menu-btn {
 .hg-page .hg-section { padding-block: var(--space-section); }
 .hg-page .hg-guide-prose > .hg-section:first-child { padding-block-start: 0; }
 .hg-page .hg-section > .hg-table-figure { max-inline-size: 100%; }
+
+/* Every prose band sets its copy to one measure (the column), with the
+   system's paragraph rhythm: headings, paragraphs, small print and tables
+   share the same right edge, and stacked paragraphs have room to read. */
+main.hg-page > .hg-prose-band .hg-measure { max-inline-size: none; }
+main.hg-page > .hg-prose-band .hg-table-figure { margin: var(--space-m) 0; }
+main.hg-page > .hg-prose-band p + p,
+main.hg-page > .hg-prose-band .hg-btn-row + p { margin-block-start: var(--space-s); }

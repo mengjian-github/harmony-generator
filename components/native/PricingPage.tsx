@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
-import { ProseSection, ProseFaq, inlineWithLinks } from "./Prose";
+import { ProseSection, ProseTable, ProseFaq, inlineWithLinks } from "./Prose";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import CheckoutLink from "./CheckoutLink";
@@ -142,6 +142,26 @@ export default function PricingPage({
               Monthly and yearly billing both start in checkout; you can switch
               the billing period later from your account.
             </p>
+            <ProseTable
+              table={{
+                caption: "Plan prices",
+                columns: ["Plan", "Monthly", "Yearly", "Intro offer"],
+                rows: [
+                  { cells: ["Free", "$0", "$0", "—"] },
+                  {
+                    cells: [
+                      "Studio",
+                      "$8/mo",
+                      "$72/yr",
+                      "$1 first month (new customers)",
+                    ],
+                  },
+                  {
+                    cells: ["Producer", "$20/mo", "$200/yr", "—"],
+                  },
+                ],
+              }}
+            />
             <p className="hg-smallprint">
               Already subscribed?{" "}
               <a href="/api/pay/portal" data-shipsite-billing-portal="true" style={{ fontWeight: 600 }}>
