@@ -30,7 +30,6 @@ export default function GuidePage({
               <Link href="/">Harmony Generator</Link> · Guide
             </p>
             <h1>{content.h1}</h1>
-            <p className="hg-lede hg-measure">{inlineWithLinks(content.heroText)}</p>
             {content.ctas && content.ctas.length > 0 && (
               <div className="hg-btn-row">
                 {content.ctas.map((cta) =>
@@ -65,6 +64,9 @@ export default function GuidePage({
             </div>
           </section>
         )}
+        <div className="hg-body hg-shell">
+          <p className="hg-lede hg-measure">{inlineWithLinks(content.heroText)}</p>
+        </div>
         {example && (
           <div className="hg-body hg-shell">
             <section id="worked-example" className="hg-section">
