@@ -55,7 +55,45 @@
           "title": "Allow for a section change",
           "body": "A verse can lead into a chorus that feels centered somewhere new. Make two notes in your session if the evidence changes at that boundary. Export a short pair of recordings for each section and compare them separately. One file containing both sections asks a single label to represent two different experiences. A written note about the change is more useful to a collaborator than forcing one answer."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Choosing major or minor from the recording",
+        "columns": [
+          "Clue",
+          "Points to major",
+          "Points to minor"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Third above the candidate centre",
+              "A natural third, C to E",
+              "A flat third, C to E flat"
+            ]
+          },
+          {
+            "cells": [
+              "Where the line resolves",
+              "Settles on the candidate centre",
+              "Settles on the relative centre, such as A under C"
+            ]
+          },
+          {
+            "cells": [
+              "A change of section",
+              "Check whether the new section keeps the centre",
+              "Treat the new section as its own key"
+            ]
+          },
+          {
+            "cells": [
+              "No clear third",
+              "Leave the mode undecided",
+              "Leave the mode undecided"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tool-check",
@@ -93,7 +131,45 @@
           "title": "Keep the part that changes your mind",
           "body": "A perfectly steady vowel can be easy to measure while telling you very little about the key of the song. A phrase that moves and resolves contains more evidence. Keep a second excerpt with the note that makes you question your first answer. If you are sharing this with a remote collaborator, send the two time ranges alongside the file name so they can repeat your comparison. If both excerpts still suggest the same center, you can explain that conclusion to another person and point to the relevant moments."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Shaping an excerpt the key estimate can trust",
+        "columns": [
+          "What gets in the way",
+          "What to do",
+          "Why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Count-in, speech or a chair",
+              "Start just before the first sung phrase, keep room for the first consonant",
+              "The listener hears the sung note, not the noise"
+            ]
+          },
+          {
+            "cells": [
+              "Ending",
+              "Keep the whole release, cut unrelated conversation",
+              "Nothing you want to judge is missing"
+            ]
+          },
+          {
+            "cells": [
+              "Backing, another singer, echoes",
+              "Export a clean lead without backing, delay or long reverb",
+              "A single exposed voice shows where one pitch finishes"
+            ]
+          },
+          {
+            "cells": [
+              "A perfectly steady vowel",
+              "Keep a second excerpt with the note that changed your mind",
+              "A phrase that moves and resolves holds more evidence"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "out-of-key-and-range",
@@ -112,7 +188,45 @@
           "title": "Follow the backing across a boundary",
           "body": "If the next phrase prefers a different center, listen through the change with the bass audible. A single borrowed chord can add color before resolving to the original key. A new center that persists through a whole section deserves a separate entry in your notes. Keep the two readings and identify the exact place where your choice changes. In a shared session, place a marker on that word. One person can listen to the voice while another checks the backing. Comparing the two notes afterward helps you catch an interpretation that depended entirely on the sound of one instrument."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Unusual note or change of key?",
+        "columns": [
+          "What you hear",
+          "First check",
+          "What settles it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A slide into a pitch",
+              "Listen through the whole vowel",
+              "Two singers can share the arrival and differ in the approach"
+            ]
+          },
+          {
+            "cells": [
+              "A note outside the scale",
+              "Listen to what comes immediately after",
+              "It resolves with the accompaniment and repeats in another take"
+            ]
+          },
+          {
+            "cells": [
+              "A note held across a change in the backing",
+              "Listen with the bass audible",
+              "A borrowed chord resolves; a new center lasts a whole section"
+            ]
+          },
+          {
+            "cells": [
+              "A passage high or low in the range",
+              "Match the note in a comfortable octave; measure the lowest and highest stable notes",
+              "The key label alone does not show how far the voice travelled"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "next-step-build-harmony",
@@ -127,7 +241,45 @@
           "title": "Keep the lead and the decision separate",
           "body": "Save the original, your listening notes and any stereo WAV you want to try in the session. If the supporting line needs to change intervals as the song moves, record a separate harmony or use an editor with note controls. The [pitch shifted vocals](/methodology/) explains how a fixed interval differs from a part that follows the scale."
         }
-      ]
+      ],
+      "table": {
+        "caption": "A note another musician can check",
+        "columns": [
+          "Entry",
+          "Example",
+          "Why it helps"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Phrase times",
+              "Start and end of the phrase you judged",
+              "The next person listens to the same moment"
+            ]
+          },
+          {
+            "cells": [
+              "Pitch name and likely mode",
+              "“C feels settled at the end of the verse. The third is unclear until the backing returns.”",
+              "Leaves a specific place to listen"
+            ]
+          },
+          {
+            "cells": [
+              "The detail that would change your mind",
+              "The note or chord that would confirm the mode",
+              "Keeps an unresolved mode open"
+            ]
+          },
+          {
+            "cells": [
+              "A short harmony test",
+              "Three parts on the recorded vocal walkthrough",
+              "A fixed shift that clashes on one word shows the estimate is still open"
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [

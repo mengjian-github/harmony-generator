@@ -45,7 +45,45 @@
           "title": "Listen for a clash",
           "body": "Harmony Generator uses fixed pitch offsets for the added parts. Changing the label leaves those offsets in place. If a new voice works over one chord and rubs against the next, try a shorter stretch of harmony or record a separate line for that passage. A scale-aware arrangement may need different intervals on neighboring notes."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the key label does and does not tell you",
+        "columns": [
+          "What you hear",
+          "What it suggests",
+          "Next check"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The phrase settles on one pitch over the backing",
+              "A likely centre for that line",
+              "Keep it as a candidate and test a second phrase"
+            ]
+          },
+          {
+            "cells": [
+              "A fixed interval fits one chord and clashes on the next",
+              "A shifted copy can collide with a chord change",
+              "Shorten the harmony or place that passage by hand"
+            ]
+          },
+          {
+            "cells": [
+              "The label gives a key you did not expect",
+              "A solo voice can suggest more than one centre",
+              "Run the ear checks in the vocal key guide"
+            ]
+          },
+          {
+            "cells": [
+              "No pitch feels settled",
+              "The take may be spoken, whispered or masked by effects",
+              "Use a clean, unprocessed phrase first"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "limits-and-privacy",
@@ -190,7 +228,52 @@
           "title": "Listen through one speaker",
           "body": "Combine the stereo channels in your editor and check whether the words stay audible. If the result feels crowded, return to the three-part version. Listen through the transition into the next line, where an extra tail can push a perfectly clear word out of the way."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Before and after the render: what to listen for",
+        "columns": [
+          "Stage",
+          "What to listen for",
+          "Why it matters"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Lead take",
+              "A steady distance from the microphone",
+              "This file carries through the whole mix and sets the export length"
+            ]
+          },
+          {
+            "cells": [
+              "Second take",
+              "Loud S sounds, clicks, breaths and chair noise",
+              "Selected accents from it are shifted into the harmony"
+            ]
+          },
+          {
+            "cells": [
+              "Comparison",
+              "Matched loudness between versions",
+              "A louder version can sound better for the wrong reason"
+            ]
+          },
+          {
+            "cells": [
+              "Arrangement",
+              "A dry lead followed by a harmonized answer",
+              "Space between lines makes the new voice easy to hear"
+            ]
+          },
+          {
+            "cells": [
+              "Final check",
+              "Words stay audible in mono",
+              "Catches crowding before you deliver the file"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "free-core-and-upgrades",
@@ -209,7 +292,38 @@
           "title": "When a plan matters",
           "body": "Review the [plan comparison](/pricing/) for the length, export quality and other features offered to your account. If you need batch work or a saved session, confirm that you can access it for the project in question. Keep the short test as a reference for the sound you expect."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the free test shows before you choose a plan",
+        "columns": [
+          "Step",
+          "What you do",
+          "What it tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Try it free",
+              "Two short files of the same phrase, three parts, played on the device you will use",
+              "Whether the fixed shifts follow your line"
+            ]
+          },
+          {
+            "cells": [
+              "Add parts",
+              "A lead plus four added layers reads as five parts",
+              "All voices land in the same stereo mix"
+            ]
+          },
+          {
+            "cells": [
+              "Compare the plans",
+              "Read the plan comparison for length and export",
+              "Whether longer files or the output format fit the project"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "using-the-wav-in-your-daw",
@@ -232,7 +346,45 @@
           "title": "Save two versions of the project",
           "body": "Keep one edit with the rendered stack and one with the unprocessed lead. If a collaborator asks for fewer parts later, you can open the same two inputs in Harmony Generator and repeat the pass with a different count."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Lining the rendered WAV up with the lead",
+        "columns": [
+          "Setting",
+          "What to do",
+          "Reason"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Start point",
+              "Export both inputs from the same marker",
+              "The attacks arrive together"
+            ]
+          },
+          {
+            "cells": [
+              "Length",
+              "Make the first take cover the whole release",
+              "The result takes the duration of the first take"
+            ]
+          },
+          {
+            "cells": [
+              "Original lead",
+              "Keep it muted under the rendered stack",
+              "You avoid hearing the lead twice"
+            ]
+          },
+          {
+            "cells": [
+              "Sessions",
+              "Save one session with the stack and one with the unprocessed lead",
+              "A different part count starts from the same inputs"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "checking-your-render",
@@ -255,7 +407,45 @@
           "title": "Check the last sound",
           "body": "Play the saved file in another player and let it run to the end. If the release cuts off, make a new export of the first input with a little more room after the last word. Keep the download that passes this check alongside its original recordings."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Checks on a finished take, and what a failure means",
+        "columns": [
+          "Check",
+          "Listen for",
+          "If it fails"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The first sound",
+              "A stuttering consonant or a missing word",
+              "Compare the two source files at that point"
+            ]
+          },
+          {
+            "cells": [
+              "The chord change",
+              "A harmony that fits at first, then clashes",
+              "End the stack before the change"
+            ]
+          },
+          {
+            "cells": [
+              "The file itself",
+              "A four-second test gave 176,400 frames at 44.1 kHz, 16-bit",
+              "The frame count held when the part count went from three to four"
+            ]
+          },
+          {
+            "cells": [
+              "The last sound",
+              "A release that cuts off",
+              "Export the first input with more room after the last word"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ready-to-harmonize",

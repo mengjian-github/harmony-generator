@@ -59,8 +59,8 @@ export function ProseSection({ section }: { section: PageSection }) {
             <p>{inlineWithLinks(item.body)}</p>
           </div>
         ))}
-        {section.table && <ProseTable table={section.table as PageTableShape} />}
       </div>
+      {section.table && <ProseTable table={section.table as PageTableShape} />}
     </section>
   );
 }

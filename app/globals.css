@@ -188,7 +188,7 @@ h1, h2, h3, .hg-display {
 
 /* ---- Sections and prose measure. */
 .hg-section { padding: var(--space-section) 0; }
-.hg-measure { max-width: 72ch; }
+.hg-measure { max-width: 64ch; }
 
 /* ---- Tables. */
 .hg-table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--surface); }
@@ -347,7 +347,7 @@ h1, h2, h3, .hg-display {
 #tool .hg-seek { height: 44px; min-width: 72px; flex: 1 1 8rem; accent-color: #12233a }
 #tool .hg-download, #tool .hg-play { min-height: 44px; text-align: center }
 #tool .hg-again { justify-self: start; padding-inline: 0 }
-#tool .hg-lede.hg-measure { color: #eef1f6; font-size: 1rem; line-height: 1.62; margin: 1.4rem 0 0; text-wrap: pretty }
+#tool .hg-lede.hg-measure { color: #eef1f6; font-size: 1rem; line-height: 1.62; margin: 1.4rem 0 0; text-wrap: balance }
 .hg-page .hg-body.hg-shell { max-inline-size: 54rem }
 .hg-page .hg-prose-band { padding-block: var(--space-section) }
 .hg-page .hg-body .hg-section { padding-block: var(--space-section); border-bottom: 1px solid #d7d3c7 }
@@ -355,7 +355,7 @@ h1, h2, h3, .hg-display {
   font-weight: 700; font-size: clamp(1.5rem,2.3vw,2.1rem); line-height: 1.22;
   letter-spacing: -.02em; margin: 0 0 .85rem; text-wrap: balance;
 }
-.hg-page .hg-section .hg-measure { max-inline-size: 72ch; line-height: 1.68 }
+.hg-page .hg-section .hg-measure { max-inline-size: 64ch; line-height: 1.68 }
 .hg-page .hg-section :is(.hg-step-block,.hg-item-block,.hg-faq-entry) { margin-block-start: 1.35rem }
 .hg-page .hg-section :is(h3,dt) { font-weight: 650; font-size: 1.13rem; line-height: 1.4; margin: 0 0 .4rem }
 .hg-page .hg-section :is(p,dd) { margin: 0; text-wrap: pretty }
@@ -395,7 +395,7 @@ h1, h2, h3, .hg-display {
   padding-block: clamp(28px, 4vw, 56px);
   overflow-wrap: anywhere;
 }
-.hg-page .hg-guide-head {min-width: 0; padding-bottom: 28px; border-bottom: 1px solid var(--hairline)}
+.hg-page .hg-guide-head {min-width: 0; padding-bottom: var(--space-section); border-bottom: 1px solid var(--hairline)}
 .hg-guide-head .hg-eyebrow {
   margin: 0 0 12px;
   font-weight: 650;
@@ -527,7 +527,7 @@ main.hg-page .hg-doc-h1 {
   letter-spacing: -.025em;
 }
 main.hg-page .hg-doc-lede {
-  max-inline-size: 76ch;
+  max-inline-size: 64ch;
   line-height: 1.65;
 }
 main.hg-page > .hg-prose-band { padding-block: var(--space-section) 0; }
@@ -575,3 +575,14 @@ header.hg-stage:has(+ main.hg-page) .hg-menu-btn {
 @media (max-width: 22rem) {
   header.hg-stage:has(+ main.hg-page) > div > a[aria-label] { gap: .375rem; }
 }
+
+/* One section rhythm and reading measure across every page. */
+.hg-page :is(h1, h2, h3) { text-wrap: balance; }
+.hg-page :is(p, li, dd) { text-wrap: pretty; }
+.hg-page :is(.hg-lede, .hg-doc-lede) {
+  max-inline-size: min(880px, 64ch);
+  text-wrap: balance;
+}
+.hg-page .hg-section { padding-block: var(--space-section); }
+.hg-page .hg-guide-prose > .hg-section:first-child { padding-block-start: 0; }
+.hg-page .hg-section > .hg-table-figure { max-inline-size: 100%; }
