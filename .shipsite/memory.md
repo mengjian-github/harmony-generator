@@ -14,7 +14,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2027-01-01 · Homepage "Listen to the chord change" step now links to /methodology/ with anchor "pitch shifted vocals" (daily growth pick strat-2027-01-01-67866d5f). — why: Daily growth pick strat-2027-01-01-67866d5f: in-context homepage link to /methodology with desired anchor text. (from run_d19ca177-5dd)
 
 ## Open issues
 - 2026-12-28 · trial_task production measurement cannot be settled: the harmony tool runs entirely in the browser (backend-contract forbids metered routes), so the Worker never sees a logical job — no server evidence, so no trial_task  — why: Task prj_5b51996c-6b9 trial_task settlement; SERVER_ONLY_EVENTS in backend/api.mjs now includes trial_task; no completion-reporting endpoint with reliable server evidence exists. (from run_2b729dc5-c47)
