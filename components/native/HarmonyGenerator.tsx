@@ -489,7 +489,21 @@ export default function HarmonyGenerator({ s }: HarmonyToolProps) {
     const picker = id === "a" ? fileARef.current : fileBRef.current;
     try {
       if (!picker) throw new Error("picker-unavailable");
-      picker.click();
+      // macOS Safari silently blocks a synthetic click() on a hidden file
+      // input (no dialog, and no exception to catch). showPicker() is the
+      // supported path there (Safari 16+); older engines fall back to click().
+      const maybeShowPicker = picker as HTMLInputElement & { showPicker?: () => void };
+      if (typeof maybeShowPicker.showPicker === "function") {
+        try {
+          maybeShowPicker.showPicker();
+        } catch {
+          // Not allowed here (not a user gesture, or already shown) — retry
+          // with the synthetic click before giving up.
+          picker.click();
+        }
+      } else {
+        picker.click();
+      }
     } catch {
       setFailedTake(id);
       setError(s.error);
