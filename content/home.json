@@ -469,6 +469,10 @@
     {
       "question": "What should I send if a file will not open?",
       "answer": "Use the [contact page](/contact/) with the browser name, file format, approximate length and the message you saw. Leave private recordings out of the report."
+    },
+    {
+      "question": "Can I convert and harmonize a vocal online?",
+      "answer": "Yes. To convert harmonize online work into a usable stack, load two passes of the same line here, pick a part count and render the blend in your browser — nothing uploads and the WAV downloads straight to your device. For why a fixed interval can fit one chord better than another, read [convert harmonize online](/methodology#build-a-diatonic-stack) in the methodology guide."
     }
   ],
   "schema": {
